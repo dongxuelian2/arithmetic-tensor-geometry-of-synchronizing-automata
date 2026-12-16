@@ -19,7 +19,7 @@ $$2\cos\theta = 4\lambda^2 \alpha^{-(n - 3/2)} - \bigl(\alpha^{1/2} + \alpha^{-1
    $$\lim_{n \to \infty} n^3\bigl(1 - \rho_2(\mathcal C_n)\bigr) = \frac{\pi^2}{8} \approx 1.23370055, \qquad \lim_{n \to \infty} u^5\Bigl(1 - \rho_2(\mathcal C_n) - \frac{\pi^2}{8 u^3}\Bigr) = \frac{\pi^4}{192} \approx 0.50733902.$$
 
 *Proof.*
-1. **Exact eigenvector reduction.** Because $\mathcal C_n$ is synchronizing and $B_2(\mathcal C_n)$ is irreducible on $\binom{Q}{2}$ (every pair can reach $\{0, n-1\}$ and every pair is reachable from $\{0, 1\}$ via cyclic shifts and backward $a$-lifts), $P = \frac{1}{2}B_2^T$ has a unique strictly positive Perron–Frobenius eigenvector $v > 0$ with eigenvalue $\lambda = \rho_2(\mathcal C_n)$. Since $\mathbf 1^T P e_{\{0,1\}} = \frac{1}{2} + \frac{1}{2} = 1$? Wait: $\{0, 1\} b = \{1, 2\}$, $\{0, 1\} a = \{0, 1\}$, while $\{n-1, 0\} a$ merges, and $\{0, 1\} b^{n-1} a$ merges; in fact $\lambda > \frac{1}{2}$ holds for all $n \ge 3$ (even at $n=3$, $\lambda \approx 0.91964 > \frac{1}{2}$ because $B_2(\mathcal C_n)$ contains the $n$-cycle $b$ minus one step, wait: $b$ alone is a permutation of pairs, so $\frac{1}{2}B_2 \ge \frac{1}{2} P_{\text{perm}}$, forcing $\lambda > \frac{1}{2}$).
+1. **Exact eigenvector reduction.** Because $\mathcal C_n$ is synchronizing and $B_2(\mathcal C_n)$ is irreducible on $\binom{Q}{2}$ (every pair reaches $\{n - 1, 0\}$ under cyclic shifts and $a$-lifts, and $\{0, 1\}$ generates all pairs), $P = \frac{1}{2}B_2^T$ has a unique strictly positive Perron–Frobenius eigenvector $v > 0$ with eigenvalue $\lambda = \rho_2(\mathcal C_n) < 1$. Moreover, since $b$ permutes $\binom{Q}{2}$ in cycles of length dividing $n$ and $a$ fixes every pair disjoint from $n - 1$ (e.g. $\{0, 1\} a = \{0, 1\}$ for $n \ge 3$), $P \ge \frac{1}{2} P_b$ entrywise with strict inequality at $\{0, 1\}$, so Perron–Frobenius monotonicity gives $\lambda > \frac{1}{2}$.
 
    For each cyclic distance $d \in \{1, \dots, n - 1\}$ and starting state $i \in \mathbb Z/n\mathbb Z$, write $f_d(i) := v_{\{i, (i+d)\bmod n\}}$, so $f_d(i) = f_{n-d}(i + d)$ identically. Under $b$, $\{i, i+d\} \mapsto \{i+1, i+1+d\}$. Under $a$ ($n - 1 \mapsto 0$, all other states fixed), $\{i, i+d\}$ is fixed unless $i = n - 1$ or $(i+d)\bmod n = n - 1$ (i.e., $i = n - 1 - d \pmod n$). Hence for all $i \notin \{n - 1, n - 1 - d\}$:
    $$\lambda f_d(i) = \frac{1}{2}\bigl(f_d(i+1) + f_d(i)\bigr) \implies f_d(i) = \alpha f_d(i + 1), \qquad \alpha = \frac{1}{2\lambda - 1} > 1.$$
@@ -29,34 +29,28 @@ $$2\cos\theta = 4\lambda^2 \alpha^{-(n - 3/2)} - \bigl(\alpha^{1/2} + \alpha^{-1
    $$2\lambda \alpha^{-(d - 1)} y_{n - d} = y_d + y_{d - 1}. \tag{1}$$
    Replacing $d$ by $n - d$ in (1) gives $2\lambda \alpha^{-(n - d - 1)} y_d = y_{n - d} + y_{n - d - 1}$ for $1 \le d \le n - 1$. Substituting (1) at $d$ and $d + 1$ into this equation (for $1 \le d \le n - 2$) cancels $d$ from the exponent of $\alpha$:
    $$4\lambda^2 \alpha^{-(n - 2)} y_d = (y_d + y_{d - 1}) + \alpha(y_{d + 1} + y_d). \tag{2}$$
-   Wait: at $d = n - 1$, (1) at $d = 1$ gives $2\lambda y_{n-1} = y_1$ while (1) at $d = n - 1$ gives $2\lambda \alpha^{-(n-2)} y_1 = y_{n-1} + y_{n-2}$, so $4\lambda^2 \alpha^{-(n-2)} y_{n-1} = y_{n-1} + y_{n-2}$. Comparing with (2) extended to $d = n - 1$ defines $y_n := -y_{n-1}$!
+   At the boundary $d = n - 1$, (1) at $d = 1$ gives $2\lambda y_{n-1} = y_1$ while (1) at $d = n - 1$ gives $2\lambda \alpha^{-(n-2)} y_1 = y_{n-1} + y_{n-2}$, so $4\lambda^2 \alpha^{-(n-2)} y_{n-1} = y_{n-1} + y_{n-2}$; extending (2) to $d = n - 1$ therefore holds upon setting $y_n := -y_{n-1}$.
 
    Now substitute $y_d = \alpha^{-d/2} \psi_d$ ($0 \le d \le n$). Multiplying (2) by $\alpha^{(d-1)/2}$ transforms it into the constant-coefficient Chebyshev recurrence
    $$\psi_{d+1} - (2\cos\theta)\psi_d + \psi_{d-1} = 0 \qquad (1 \le d \le n - 1),$$
-   with $2\cos\theta = 4\lambda^2 \alpha^{-(n-3/2)} - (\alpha^{1/2} + \alpha^{-1/2})$ and boundary conditions $\psi_0 = 0$ and $\psi_n + \sqrt{\alpha}\psi_{n-1} = 0$. Since $v > 0$, $\psi_d > 0$ for all $1 \le d \le n - 1$. If $2\cos\theta \ge 2$, then $\psi_d$ is strictly convex/increasing from $\psi_0 = 0$, making $\psi_n + \sqrt{\alpha}\psi_{n-1} > 0$, impossible. Thus $|2\cos\theta| < 2$ with $\theta \in (0, \pi)$ and $\psi_d = C\sin(d\theta)$. Positivity of $\psi_1, \dots, \psi_{n-1}$ forces $d\theta \in (0, \pi)$ for $d \le n - 1$, while $\psi_n = -\sqrt{\alpha}\psi_{n-1} < 0$ forces $n\theta \in (\pi, 2\pi)$, hence $\theta \in (\frac{\pi}{n}, \frac{\pi}{n-1})$ and
+   with $2\cos\theta = 4\lambda^2 \alpha^{-(n-3/2)} - (\alpha^{1/2} + \alpha^{-1/2})$ and boundary conditions $\psi_0 = 0$ and $\psi_n + \sqrt{\alpha}\psi_{n-1} = 0$. Since $v > 0$, $\psi_d > 0$ for all $1 \le d \le n - 1$. If $2\cos\theta \ge 2$, then $\psi_d$ is strictly convex and increasing from $\psi_0 = 0$, making $\psi_n + \sqrt{\alpha}\psi_{n-1} > 0$, impossible. Thus $|2\cos\theta| < 2$ with $\theta \in (0, \pi)$ and $\psi_d = C\sin(d\theta)$. Positivity of $\psi_1, \dots, \psi_{n-1}$ forces $d\theta \in (0, \pi)$ for $d \le n - 1$, while $\psi_n = -\sqrt{\alpha}\psi_{n-1} < 0$ forces $n\theta \in (\pi, 2\pi)$, hence $\theta \in (\frac{\pi}{n}, \frac{\pi}{n-1})$ and
    $$\sin(n\theta) + \sqrt{\alpha}\sin((n - 1)\theta) = 0.$$
    Writing $n\theta = (n - \frac{1}{2})\theta + \frac{\theta}{2}$ and $(n - 1)\theta = (n - \frac{1}{2})\theta - \frac{\theta}{2}$ and expanding $\sin(A \pm B)$ gives $\tan((n - \frac{1}{2})\theta) = \frac{\sqrt{\alpha} - 1}{\sqrt{\alpha} + 1}\tan(\frac{\theta}{2})$.
 
-2. **Asymptotic expansion.** Put $u = n - \frac{1}{2} \to \infty$ and $\delta := 1 - \lambda > 0$. Since $\theta \in (\frac{\pi}{n}, \frac{\pi}{n-1})$, $\theta = \frac{\pi}{u} + O(u^{-2})$. Moreover, $2\lambda - 1 = 1 - 2\delta \implies \alpha = 1 + 2\delta + 4\delta^2 + O(\delta^3)$, so $\alpha^{1/2} = 1 + \delta + \frac{3}{2}\delta^2 + O(\delta^3)$ and $\alpha^{1/2} + \alpha^{-1/2} = 2 + \delta^2 + O(\delta^3)$.
-   On the one hand, from the secular equation,
+2. **Asymptotic expansion.** Put $u := n - \frac{1}{2} \to \infty$ and $\delta := 1 - \lambda > 0$. Since $\theta \in (\frac{\pi}{n}, \frac{\pi}{n-1})$, we have $\theta = \frac{\pi}{u} + O(u^{-2})$. Moreover, $\delta = O(u^{-2})$: indeed, if $\delta u \to \infty$ then $\alpha^{-(u - 1)} \to 0$ and $2\cos\theta \to -(\alpha^{1/2} + \alpha^{-1/2}) \le -2$, contradicting $|2\cos\theta| < 2$, so $\delta u = O(1)$ and in fact $\delta = o(1)$. Expanding $\alpha = (1 - 2\delta)^{-1} = 1 + 2\delta + 4\delta^2 + O(\delta^3)$ gives $\alpha^{1/2} = 1 + \delta + \frac{3}{2}\delta^2 + O(\delta^3)$ and $\alpha^{1/2} + \alpha^{-1/2} = 2 + \delta^2 + O(\delta^3)$.
+   From the secular equation,
    $$\tan(u\theta) = \frac{\sqrt{\alpha} - 1}{\sqrt{\alpha} + 1}\tan\frac{\theta}{2} = \Bigl(\frac{\delta}{2} + O(\delta^2)\Bigr)\Bigl(\frac{\theta}{2} + O(\theta^3)\Bigr) = O(\delta/u),$$
-   Wait: since $\delta = O(u^{-3})$ (checked self-consistently below: first suppose $\delta = o(u^{-1})$, actually $\lambda = 1 - \delta$ and $\alpha^{-(n-3/2)} = \exp(-(u - 1)\log\alpha) = 1 - 2\delta u + O(\delta + \delta^2 u^2)$!), so $\theta = \frac{\pi}{u} + O(\delta/u) = \frac{\pi}{u} + O(u^{-4})$. Expanding $2\cos\theta = 2 - \theta^2 + \frac{\theta^4}{12} + O(\theta^6)$ and comparing with
-   $$4(1 - \delta)^2 \alpha^{-(u - 1)} - \bigl(\alpha^{1/2} + \alpha^{-1/2}\bigr) = 2 - 8\delta u + 4\delta(u - \text{?})$$
-   Wait—let's compute the coefficient of $\delta u$ cleanly!
-   - $4\lambda^2 = 4(1 - 2\delta + \delta^2) = 4 - 8\delta + 4\delta^2$.
-   - $\alpha^{-(u - 1)} = \exp(-(u - 1)(2\delta + 2\delta^2 + O(\delta^3))) = 1 - 2\delta(u - 1) + 2\delta^2 u^2 - 2\delta^2 u + O(\delta^2 + \delta^3 u^3)$.
-   - Multiplying: $4\lambda^2 \alpha^{-(u - 1)} = 4 - 8\delta u + 8\delta^2 u^2 + 8\delta u \cdot O(u^{-1}) + \dots$: specifically, the $\delta^1$ term is $-8\delta - 8\delta(u - 1) = -8\delta u$! The $-8\delta$ and $+8\delta$ CANCEL!!
-   - And the $\delta^2 u^2$ term is $4(2\delta^2 u^2) = 8\delta^2 u^2$!
-   - Subtracting $\alpha^{1/2} + \alpha^{-1/2} = 2 + O(\delta^2)$ gives
-     $$2\cos\theta = 2 - 8\delta u + 8\delta^2 u^2 + O(\delta^2 u + \delta^3 u^3).$$
-   Equating $2 - \theta^2 + \frac{\theta^4}{12} + O(u^{-6}) = 2 - 8\delta u + 8\delta^2 u^2 + O(u^{-5})$ with $\theta = \frac{\pi}{u} + O(u^{-4})$ gives first
-   $$8\delta u = \frac{\pi^2}{u^2} + O(u^{-4}) \implies \delta = \frac{\pi^2}{8 u^3} + O(u^{-5}).$$
-   Now substitute $\delta = \frac{\pi^2}{8 u^3} + c_2 u^{-5} + O(u^{-6})$ back into both sides up to $O(u^{-5})$ (checking all $O(u^{-4})$ terms!):
-   - LHS: $\theta = \frac{\pi}{u} + O(\delta/u) = \frac{\pi}{u} + O(u^{-4})$, so $\theta^2 = \frac{\pi^2}{u^2} + O(u^{-5})$ and $\frac{\theta^4}{12} = \frac{\pi^4}{12 u^4} + O(u^{-6})$. Wait: what is the $u^{-4}$ term in $2 - \theta^2 + \frac{\theta^4}{12}$? It is $+\frac{\pi^4}{12 u^4}$!
-   - RHS: $8\delta^2 u^2 = 8\bigl(\frac{\pi^2}{8 u^3}\bigr)^2 u^2 = \frac{\pi^4}{8 u^4} + O(u^{-6})$, and all other terms ($\delta^2 u \sim u^{-5}$, $\delta^3 u^3 \sim u^{-6}$) are $O(u^{-5})$!
-   - Wait: check the $O(\delta^2 u)$ term carefully: $\alpha^{-(u-1)} = 1 - 2\delta(u - 1) + 2\delta^2(u - 1)^2 - 2\delta^2(u - 1) + \dots$; $4(1-2\delta)\alpha^{-(u-1)} = 4 - 8\delta u + 8\delta^2 u^2 + O(u^{-5})$.
-   - Equating $u^{-4}$ coefficients:
-     $$-\frac{\pi^4}{12} = -8 c_2 + \frac{\pi^4}{8} \implies 8 c_2 = \pi^4\Bigl(\frac{1}{8} - \frac{1}{12}\Bigr) = \frac{\pi^4}{24} \implies c_2 = \frac{\pi^4}{192}!! \qquad \square$$
+   so $u\theta = \pi + O(\delta/u)$ and $\theta = \frac{\pi}{u} + O(\delta u^{-2})$. Using $\log\alpha = -\log(1 - 2\delta) = 2\delta + 2\delta^2 + O(\delta^3)$ and $n - \frac{3}{2} = u - 1$:
+   - $4\lambda^2 = 4(1 - 2\delta + \delta^2)$;
+   - $\alpha^{-(u - 1)} = \exp\bigl(-(u - 1)(2\delta + 2\delta^2 + O(\delta^3))\bigr) = 1 - 2\delta(u - 1) + 2\delta^2(u - 1)^2 - 2\delta^2(u - 1) + O(\delta^2 + \delta^3 u^3)$.
+   Multiplying these two expansions, the linear $-8\delta$ and $+8\delta$ terms cancel identically, leaving
+   $$4\lambda^2 \alpha^{-(u - 1)} = 4 - 8\delta u + 8\delta^2 u^2 + O(\delta^2 u + \delta^3 u^3).$$
+   Subtracting $\alpha^{1/2} + \alpha^{-1/2} = 2 + O(\delta^2)$ yields
+   $$2\cos\theta = 2 - 8\delta u + 8\delta^2 u^2 + O(\delta^2 u + \delta^3 u^3).$$
+   Comparing with $2\cos\theta = 2 - \theta^2 + \frac{\theta^4}{12} + O(u^{-6}) = 2 - \frac{\pi^2}{u^2} + O(\delta u^{-3} + u^{-4})$ forces $8\delta u = \frac{\pi^2}{u^2} + O(u^{-4})$, hence $\delta = \frac{\pi^2}{8 u^3} + O(u^{-5})$. Substituting $\theta = \frac{\pi}{u} + O(u^{-5})$ back into both sides up to $O(u^{-5})$ gives
+   $$2 - \frac{\pi^2}{u^2} + \frac{\pi^4}{12 u^4} + O(u^{-5}) = 2 - 8\delta u + \frac{\pi^4}{8 u^4} + O(u^{-5}),$$
+   so $8\delta u = \frac{\pi^2}{u^2} + \frac{\pi^4}{24 u^4} + O(u^{-5})$ and therefore
+   $$\delta = 1 - \rho_2(\mathcal C_n) = \frac{\pi^2}{8 u^3} + \frac{\pi^4}{192 u^5} + O(n^{-6}). \qquad \square$$
 
 **[Computational Evidence]** (`experiments/results/cerny_topology_and_secular.json`):
 - For $n = 3, 4, 5, 6, 8, 10, 12, 16, 20, 24$, the secular root `cerny_secular_rho2(n)` matches `np.linalg.eigvals(B_2)/2` to $< 3 \times 10^{-15}$!
@@ -75,7 +69,7 @@ $$\rho_{\text{mix}}(\mathcal A) \le \rho_2(\mathcal A).$$
 *Proof.*
 Run two copies $(X_t, Y_t)$ of the Markov chain $P_1$ coupled by the **same** i.i.d. uniform letter $a_t \in \Sigma$ at every step $t \ge 1$. For any initial states $x \ne y \in Q$,
 $$\|P_1^L(x, \cdot) - P_1^L(y, \cdot)\|_{\text{TV}} \le \mathbb P\bigl[X_L \ne Y_L \mid X_0 = x, Y_0 = y\bigr] = \frac{1}{k^L} \mathbf 1^T B_2^L e_{\{x, y\}}.$$
-Let $\lambda \in \operatorname{Spec}(P_1) \setminus \{1\}$ be any subdominant eigenvalue with $|\lambda| = \rho_{\text{mix}}(\mathcal A)$, and let $u \in \mathbb C^n$ be a corresponding right eigenvector ($P_1 u = \lambda u$). Because $P_1^T \mathbf 1 = \mathbf 1$? Wait: $P_1$ is column-stochastic ($\mathbf 1^T P_1 = \mathbf 1^T$), so $\mathbf 1^T u = \mathbf 1^T P_1 u = \lambda \mathbf 1^T u$; since $\lambda \ne 1$, we have $\sum_{i \in Q} u_i = 0$! Wait: actually let $v$ be a **left** eigenvector ($v^T P_1 = \lambda v^T$): since $P_1 \pi = \pi$ and $\lambda \ne 1$, $v^T \pi = 0$, OR take a right eigenvector $u$ ($\sum_i u_i = 0$) and pick two states $x, y$? Even cleaner: take a **left** eigenvector $v^T P_1 = \lambda v^T$ ($v$ is nonconstant because $\mathbf 1^T P_1 = \mathbf 1^T$ has eigenvalue $1 \ne \lambda$!). Pick $x, y \in Q$ with $v_x \ne v_y$. Then for every $L \ge 1$:
+Let $\lambda \in \operatorname{Spec}(P_1) \setminus \{1\}$ be any subdominant eigenvalue with $|\lambda| = \rho_{\text{mix}}(\mathcal A)$, and let $v \in \mathbb C^n$ be a corresponding left eigenvector ($v^T P_1 = \lambda v^T$). Because $P_1$ is column-stochastic ($\mathbf 1^T P_1 = \mathbf 1^T$) and $\lambda \ne 1$, $v$ is not a scalar multiple of $\mathbf 1$, so we may pick $x, y \in Q$ with $v_x \ne v_y$. Then for every $L \ge 1$:
 $$|\lambda|^L |v_x - v_y| = |v^T(P_1^L e_x - P_1^L e_y)| \le \|v\|_\infty \|P_1^L e_x - P_1^L e_y\|_1 = 2\|v\|_\infty \|P_1^L e_x - P_1^L e_y\|_{\text{TV}} \le 2\|v\|_\infty \cdot \frac{1}{k^L} \mathbf 1^T B_2^L e_{\{x, y\}}.$$
 Taking $L$-th roots and letting $L \to \infty$, Gelfand's spectral radius formula gives
 $$\rho_{\text{mix}}(\mathcal A) = |\lambda| \le \lim_{L \to \infty} \Bigl(\frac{1}{k^L}\mathbf 1^T B_2^L \mathbf 1\Bigr)^{1/L} = \rho\Bigl(\frac{1}{k} B_2\Bigr) = \rho_2(\mathcal A). \qquad \square$$

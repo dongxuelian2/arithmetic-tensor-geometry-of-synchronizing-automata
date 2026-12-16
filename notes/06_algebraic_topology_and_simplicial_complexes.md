@@ -56,14 +56,14 @@ Given a DFA $\mathcal A$, target state $q \in Q$, and depth $L \ge 0$, define th
 $$\mathcal B_L(\mathcal A, q) := \bigl\{T \subseteq Q : T \ne \varnothing,\ \exists w \in \Sigma^{\le L}\text{ with } T \subseteq w^{-1}(\{q\})\bigr\}.$$
 Observe the fundamental bridge between $\mathcal B_L(\mathcal A, q)$ and the Tensor-Krylov hierarchy:
 - The $r$-skeleton (faces of cardinality $\le r$) of $\mathcal B_L(\mathcal A, q)$ indexes precisely the coordinates in $\mathcal I_{\le r}(Q)$ on which $\phi_{\le r}(\chi_{w^{-1}(q)})$ ($|w| \le L$) is not identically zero!
-- Wait: **span vs. support**! Even when the $(r-1)$-skeleton of $\mathcal B_L(\mathcal A, q)$ equals the full $(r-1)$-skeleton of $\Delta^{n-1}$ (every $r$-subset appears inside some preimage), $\mathbf 1_{\le r}$ need NOT lie in $K_L^{(r)}$ (and conversely, homology of $\mathcal B_L$ measures topological obstruction on the *complex*, not linear span directly).
+- **Span vs. support:** Even when the $(r-1)$-skeleton of $\mathcal B_L(\mathcal A, q)$ equals the full $(r-1)$-skeleton of $\Delta^{n-1}$ (every $r$-subset appears inside some preimage), $\mathbf 1_{\le r}$ need not lie in $K_L^{(r)}$, and conversely homology of $\mathcal B_L$ measures topological obstruction on the downward-closed complex rather than linear span directly.
 
 For the Černý family $\mathcal C_n$ at $q = 0$, every reached preimage is a cyclic interval $I_{i, k}$ (Note 03 Theorem 3.4 Step 1), so $\mathcal B_L(\mathcal C_n, 0)$ satisfies exact topological phase transitions:
 
 **Theorem 6.3 [Proved Unconditionally] (Exact Homology Phase Transitions of $\mathcal B_L(\mathcal C_n, 0)$).**
 Let $n \ge 3$ and consider $\mathcal B_L := \mathcal B_L(\mathcal C_n, 0)$ over any field $\mathbb K$:
 1. *(Tree / contractible phase, $0 \le L \le n - 1$)* For $0 \le L \le n - 1$, $\mathcal B_L$ is contractible ($\tilde\beta_k^{\mathbb K}(\mathcal B_L) = 0$ for all $k \ge 0$).
-2. *(First cycle phase, $L = n$)* At $L = n$, every cyclic pair $\{i, (i+1)\bmod n\}$ is reached while no triple is reached (wait: for $n \ge 4$, $L = n$ has size-2 intervals only; at $n = 3$, $L = 3 = n$ has all 3 edges and no triangle!). Thus $\mathcal B_n$ is homotopy equivalent to the $n$-cycle $C_n \simeq S^1$, so $\tilde\beta_1^{\mathbb K}(\mathcal B_n) = 1$ and $\tilde\beta_k^{\mathbb K}(\mathcal B_n) = 0$ for $k \ne 1$.
+2. *(First cycle phase, $L = n$)* At $L = n$, every cyclic pair $\{i, (i+1)\bmod n\}$ has been reached (for $n \ge 4$, no $3$-subset is reached yet since the earliest $3$-interval enters at $n + 1$; for $n = 3$, $L = 3$ reaches all three $2$-subsets while $Q$ enters at $4$). Thus $\mathcal B_n$ is the $1$-dimensional $n$-cycle graph $C_n \simeq S^1$, so $\tilde\beta_1^{\mathbb K}(\mathcal B_n) = 1$ and $\tilde\beta_k^{\mathbb K}(\mathcal B_n) = 0$ for $k \ne 1$.
 3. *(Penultimate $(n - 2)$-sphere phase, $L = (n - 1)^2 - 1$)* At $L = (n - 1)^2 - 1$, every proper cyclic interval $I_{i, k}$ ($1 \le k \le n - 1$) has been reached, including all $n$ cyclic intervals of size $n - 1$ (every $(n - 1)$-element subset of $Q$), while $Q$ itself is not yet reached. Therefore
    $$\mathcal B_{(n-1)^2 - 1}(\mathcal C_n, 0) = \partial\Delta^{n-1} \simeq S^{n-2},$$
    so $\tilde\beta_{n-2}^{\mathbb K}(\mathcal B_{(n-1)^2 - 1}) = 1$ and $\tilde\beta_k^{\mathbb K}(\mathcal B_{(n-1)^2 - 1}) = 0$ for all $k \ne n - 2$.
