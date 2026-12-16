@@ -1,0 +1,596 @@
+{
+  "cyclic_interval_homotopy": [
+    {
+      "n": 3,
+      "k": 2,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          2,
+          1
+        ]
+      ],
+      "theoretical": [
+        2,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "m": 3,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          3,
+          1
+        ]
+      ],
+      "theoretical": [
+        3,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "m": 4,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "m": 3,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          2,
+          2
+        ]
+      ],
+      "theoretical": [
+        2,
+        2
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          4,
+          1
+        ]
+      ],
+      "theoretical": [
+        4,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "m": 5,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "m": 4,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "m": 3,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          3,
+          1
+        ]
+      ],
+      "theoretical": [
+        3,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          5,
+          1
+        ]
+      ],
+      "theoretical": [
+        5,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "m": 6,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "m": 5,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "m": 4,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "m": 3,
+      "nonzero_reduced_betti": [
+        [
+          2,
+          3
+        ]
+      ],
+      "theoretical": [
+        2,
+        3
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          3,
+          1
+        ]
+      ],
+      "theoretical": [
+        3,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          6,
+          1
+        ]
+      ],
+      "theoretical": [
+        6,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "m": 7,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "m": 6,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "m": 5,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "m": 4,
+      "nonzero_reduced_betti": [
+        [
+          1,
+          1
+        ]
+      ],
+      "theoretical": [
+        1,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "m": 3,
+      "nonzero_reduced_betti": [
+        [
+          3,
+          1
+        ]
+      ],
+      "theoretical": [
+        3,
+        1
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "m": 2,
+      "nonzero_reduced_betti": [
+        [
+          4,
+          2
+        ]
+      ],
+      "theoretical": [
+        4,
+        2
+      ],
+      "exact_match": true
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "m": 1,
+      "nonzero_reduced_betti": [
+        [
+          7,
+          1
+        ]
+      ],
+      "theoretical": [
+        7,
+        1
+      ],
+      "exact_match": true
+    }
+  ],
+  "cerny_rho_mix_asymptotics": [
+    {
+      "n": 6,
+      "rho_mix": 0.8551673911195304,
+      "one_minus_rho_mix": 0.14483260888046956,
+      "u2_gap": 4.381186418634204,
+      "u3_residual": -3.044886800507613
+    },
+    {
+      "n": 10,
+      "rho_mix": 0.9486149899176304,
+      "one_minus_rho_mix": 0.05138501008236962,
+      "u2_gap": 4.637497159933858,
+      "u3_residual": -2.8243978858027954
+    },
+    {
+      "n": 20,
+      "rho_mix": 0.9873804759193379,
+      "one_minus_rho_mix": 0.012619524080662137,
+      "u2_gap": 4.7985740316717775,
+      "u3_residual": -2.6564492930215744
+    },
+    {
+      "n": 50,
+      "rho_mix": 0.998006993820135,
+      "one_minus_rho_mix": 0.0019930061798649756,
+      "u2_gap": 4.883363392214156,
+      "u3_residual": -2.5462210123608506
+    },
+    {
+      "n": 100,
+      "rho_mix": 0.9995040930979205,
+      "one_minus_rho_mix": 0.0004959069020794571,
+      "u2_gap": 4.909602307312145,
+      "u3_residual": -2.5073893766371746
+    },
+    {
+      "n": 200,
+      "rho_mix": 0.9998763240605313,
+      "one_minus_rho_mix": 0.0001236759394687148,
+      "u2_gap": 4.922333309839717,
+      "u3_residual": -2.4875436956401518
+    },
+    {
+      "n": 500,
+      "rho_mix": 0.9999802411169685,
+      "one_minus_rho_mix": 1.9758883031517627e-05,
+      "u2_gap": 4.929846256084406,
+      "u3_residual": -2.4754942579064316
+    },
+    {
+      "n": 1000,
+      "rho_mix": 0.9999950627344584,
+      "one_minus_rho_mix": 4.9372655416268785e-06,
+      "u2_gap": 4.932329510401637,
+      "u3_residual": -2.4714537979705575
+    }
+  ],
+  "cerny_gamma2_convergence": [
+    {
+      "n": 3,
+      "L": 50,
+      "theoretical_gamma2": 0.05584621141595939,
+      "finite_L_slope": 0.07252804084437986,
+      "ratio": 1.2987101363809477
+    },
+    {
+      "n": 3,
+      "L": 200,
+      "theoretical_gamma2": 0.05584621141595939,
+      "finite_L_slope": 0.060046731213141705,
+      "ratio": 1.0752158416959672
+    },
+    {
+      "n": 3,
+      "L": 500,
+      "theoretical_gamma2": 0.05584621141595939,
+      "finite_L_slope": 0.05056358139303194,
+      "ratio": 0.9054075488920665
+    },
+    {
+      "n": 4,
+      "L": 50,
+      "theoretical_gamma2": 0.022182442309680254,
+      "finite_L_slope": 0.04342197501517824,
+      "ratio": 1.9574929761557056
+    },
+    {
+      "n": 4,
+      "L": 200,
+      "theoretical_gamma2": 0.022182442309680254,
+      "finite_L_slope": 0.02809447469451823,
+      "ratio": 1.2665185511271682
+    },
+    {
+      "n": 4,
+      "L": 500,
+      "theoretical_gamma2": 0.022182442309680254,
+      "finite_L_slope": 0.024550062684052094,
+      "ratio": 1.106733980925925
+    },
+    {
+      "n": 5,
+      "L": 50,
+      "theoretical_gamma2": 0.011011768261284485,
+      "finite_L_slope": 0.034870612912277166,
+      "ratio": 3.166667885200267
+    },
+    {
+      "n": 5,
+      "L": 200,
+      "theoretical_gamma2": 0.011011768261284485,
+      "finite_L_slope": 0.018361254583467202,
+      "ratio": 1.6674210851332811
+    },
+    {
+      "n": 5,
+      "L": 500,
+      "theoretical_gamma2": 0.011011768261284485,
+      "finite_L_slope": 0.014026601192953899,
+      "ratio": 1.2737828167224565
+    },
+    {
+      "n": 6,
+      "L": 50,
+      "theoretical_gamma2": 0.006249185180388447,
+      "finite_L_slope": 0.0326035419951262,
+      "ratio": 5.2172468976346735
+    },
+    {
+      "n": 6,
+      "L": 200,
+      "theoretical_gamma2": 0.006249185180388447,
+      "finite_L_slope": 0.014495110737470264,
+      "ratio": 2.319520116472089
+    },
+    {
+      "n": 6,
+      "L": 500,
+      "theoretical_gamma2": 0.006249185180388447,
+      "finite_L_slope": 0.009815147353271672,
+      "ratio": 1.5706283411274373
+    }
+  ]
+}

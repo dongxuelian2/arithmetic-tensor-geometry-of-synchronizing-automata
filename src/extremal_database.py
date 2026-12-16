@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from automata import (
     TransitionTable,
@@ -214,6 +214,112 @@ def torsion_deg2_f2() -> TransitionTable:
 def torsion_deg2_f3() -> TransitionTable:
     """5-state binary DFA with tau_2^{Q}(1) = 5 < 6 = tau_2^{F_3}(1) = tau_2^{Z}(1)."""
     return [[0, 2, 1, 1, 0], [2, 4, 3, 0, 1]]
+
+
+def pure_prime_power_n6() -> TransitionTable:
+    """Sharp 6-state strongly connected DFA (rt=4) with global pure prime-power torsion:
+    tau_1^{Q} = sup_p tau_1^{F_p} = 1 < 2 = tau_1^{Z_2} = tau_1^{Z} (Thm 16.1).
+    """
+    rows = [
+        [0, 0, 1, 1, 1],
+        [1, 1, 0, 0, 1],
+        [1, 0, 1, 0, 0],
+        [0, 1, 0, 1, 0],
+        [1, 0, 0, 1, 0],
+    ]
+    trans: TransitionTable = []
+    for j, r in enumerate(rows):
+        row = [0] * 6
+        row[0] = (j % 5) + 1
+        for i in range(5):
+            s = i + 1
+            row[s] = 0 if r[i] == 1 else (1 + ((s + j) % 5))
+        trans.append(row)
+    return trans
+
+
+def padic_depth_family(p: int, k: int) -> TransitionTable:
+    """Strongly connected synchronizing DFA P_{p,k} on n = 2*p^k + 3 states
+    separating Z/p^k Z from Z/p^{k+1} Z globally: tau_1^{Q} = sup_l tau_1^{F_l} = tau_1^{Z/p^k Z} = 1
+    while tau_1^{Z/p^{k+1} Z} = tau_1^{Z_p} = tau_1^{Z} = 2 (Thm 16.2).
+    """
+    if p < 2 or k < 1:
+        raise ValueError("Require prime p >= 2 and depth k >= 1.")
+    m = p ** k
+    size = 2 * m + 2
+    n = size + 1
+    # Build M_m = [[C_m, I_{m+1}], [C_m, J_{m+1}]] of dimension size x size
+    trans: TransitionTable = []
+    for j in range(size):
+        row = [0] * n
+        row[0] = 1 + (j % size)
+        for s in range(1, n):
+            r_idx = s - 1
+            if j < m + 1:
+                in_pre = (r_idx % (m + 1)) != j
+            else:
+                c_idx = j - (m + 1)
+                in_pre = (r_idx == c_idx) if r_idx < m + 1 else True
+            row[s] = 0 if in_pre else (1 + ((s + j) % size))
+        trans.append(row)
+    return trans
+
+
+def phase_subdivide(trans: Sequence[Sequence[int]], d: int) -> TransitionTable:
+    """d-fold phase-subdivision functor A^[d] on Q x Z/dZ (N = n*d states) with phase-breaker a_*.
+
+    For T_p^[d], yields tau_1^{Q}((0,0)) = 2d and tau_1^{F_p}((0,0)) = tau_1^{Z}((0,0)) = 3d (Thm 16.3).
+    """
+    if d < 1:
+        raise ValueError("Require d >= 1.")
+    n = validate_automaton(trans)
+    if d == 1:
+        # Still adjoin breaker if desired, or return original when d == 1
+        return [list(r) for r in trans]
+    N = n * d
+
+    def idx(q: int, t: int) -> int:
+        return q * d + t
+
+    new_trans: TransitionTable = []
+    for row in trans:
+        nrow = [0] * N
+        for q in range(n):
+            for t in range(d):
+                nrow[idx(q, t)] = idx(q, t + 1) if t < d - 1 else idx(row[q], 0)
+        new_trans.append(nrow)
+    breaker = new_trans[0][:]
+    breaker[idx(0, 0)] = idx(0, 0)
+    new_trans.append(breaker)
+    return new_trans
+
+
+def binary_deg1_torsion_n7() -> TransitionTable:
+    """Strongly connected 7-state binary DFA (rt = 7) with tau_1^{Q}(0) = 4 < 6 = tau_1^{F_2}(0) = tau_1^{Z}(0)."""
+    return [[0, 4, 5, 0, 5, 6, 4], [6, 5, 1, 0, 3, 2, 3]]
+
+
+def coupled_circulant_rankdrop_n6() -> TransitionTable:
+    """Strongly connected 6-state 3-letter DFA (rt = 7) with coupled 2-word rank drop
+    rank_{F_2}(M_0 M_1^T) = 2 < 3 = rank_Q(M_0 M_1^T) and SNF = [1, 1, 2] (Thm 15.3).
+    """
+    return [[0, 0, 2, 2, 4, 4], [4, 0, 0, 2, 2, 4], [1, 2, 3, 4, 5, 2]]
+
+
+def get_round3_extended_atlas() -> List[Dict[str, Any]]:
+    """Return the Round 3 extended atlas adding pure prime-power, binary torsion, and coupled-rank DFAs."""
+    entries = get_core_atlas() + [
+        {"name": "PurePP_n6", "trans": pure_prime_power_n6(), "family": "Pure-PrimePower-Torsion"},
+        {"name": "PadicDepth_2_1", "trans": padic_depth_family(2, 1), "family": "Pure-PrimePower-Torsion"},
+        {"name": "PadicDepth_2_2", "trans": padic_depth_family(2, 2), "family": "Pure-PrimePower-Torsion"},
+        {"name": "BinaryTorsion_n7", "trans": binary_deg1_torsion_n7(), "family": "Arithmetic-Torsion"},
+        {"name": "CoupledRankDrop_n6", "trans": coupled_circulant_rankdrop_n6(), "family": "Bipartite-ATG"},
+    ]
+    for e in entries:
+        n = validate_automaton(e["trans"])
+        e["n"] = n
+        e["k"] = len(e["trans"])
+    return entries
 
 
 def get_core_atlas() -> List[Dict[str, Any]]:

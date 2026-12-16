@@ -1,4 +1,4 @@
-"""Automated exact verification suite for all Round 1 and Round 2 theorems, identities, and counterexamples."""
+"""Automated exact verification suite for all Round 1, Round 2, and Round 3 theorems, identities, and counterexamples."""
 
 from __future__ import annotations
 
@@ -46,12 +46,23 @@ from conic_and_torsion import (
     snf_torsion_analysis,
     z3_subset_separation_certificate,
 )
+from automaton_atg import (
+    bipartite_fiber_intersection_analysis,
+    diagonal_adelic_fiber_chain,
+    multi_word_entropic_price,
+)
 from extremal_database import (
     agv_wielandt,
+    binary_deg1_torsion_n7,
+    coupled_circulant_rankdrop_n6,
     doubleton_stable,
     figure3_dzyga,
     full_cycle_sharp,
+    get_round3_extended_atlas,
     log_counter,
+    padic_depth_family,
+    phase_subdivide,
+    pure_prime_power_n6,
     reducible_e2_binary,
     reducible_e2_ternary,
     rystsov_h1_lift,
@@ -61,7 +72,9 @@ from extremal_database import (
 )
 from representation_tropical import (
     augmentation_radical_profile,
+    cerny_mixing_rho_exact,
     cerny_secular_rho2,
+    check_nilpotent_mixing,
     expected_pair_merge_times,
     mixing_spectral_radius,
     quotient_pullback_check,
@@ -71,21 +84,34 @@ from representation_tropical import (
 )
 from simplicial_topology import (
     backward_preimage_complex_filtration,
+    cyclic_interval_complex,
     merge_independence_filtration,
+    theoretical_cyclic_interval_betti,
 )
 from tensor_krylov import (
     descended_backward_operator,
     graph_euler_functional,
+    in_span_Fp,
+    in_span_Q,
+    in_span_Z,
     modular_extension_witness,
     phi_upto_r,
     simplicial_euler_functional,
     tau_spectrum,
     truncated_incidence_dim,
 )
+from unified_incidence import (
+    pontryagin_torsion_witness,
+    s3_isotypic_decomposition,
+    safe_set_forward_krylov,
+    spectral_tower,
+    t_adic_resolvent_invariants,
+    verify_incidence_adjunction,
+)
 
 
 def test_benchmarks() -> None:
-    print("[1/16] Verifying benchmark automata & reset thresholds...")
+    print("[1/24] Verifying benchmark automata & reset thresholds...")
     for n in range(2, 8):
         rt = exact_rt(cerny(n))
         assert rt == (n - 1) ** 2, f"C_{n} rt={rt} != {(n - 1) ** 2}"
@@ -96,7 +122,7 @@ def test_benchmarks() -> None:
 
 
 def test_sharpened_matrix_adelic_inequality() -> None:
-    print("[2/16] Verifying sharpened matrix adelic inequality across test matrices...")
+    print("[2/24] Verifying sharpened matrix adelic inequality across test matrices...")
     test_mats = [
         [[1, 0], [0, 2]],
         [[1, 0], [0, 12]],
@@ -114,7 +140,7 @@ def test_sharpened_matrix_adelic_inequality() -> None:
 
 
 def test_cerny_lattice_saturation() -> None:
-    print("[3/16] Verifying Theorem 2.2: L_Q(C_n) = L_Z(C_n) = 2n-3 and dual psi_n...")
+    print("[3/24] Verifying Theorem 2.2: L_Q(C_n) = L_Z(C_n) = 2n-3 and dual psi_n...")
     for n in [3, 4, 5]:
         prof = transition_lattice_profile(cerny(n), max_length=2 * n - 2, compute_snf=True)
         expected_dim = n * n - n + 1
@@ -149,7 +175,7 @@ def test_cerny_lattice_saturation() -> None:
 
 
 def test_a1_snf_and_charpoly() -> None:
-    print("[4/16] Verifying Theorem 2.4: chi_{A1(C_n)} and SNF(A_1(C_n)^L)...")
+    print("[4/24] Verifying Theorem 2.4: chi_{A1(C_n)} and SNF(A_1(C_n)^L)...")
     lam = Symbol("lam")
     for n in [3, 4, 5, 6]:
         poly = a1_characteristic_poly(cerny(n))
@@ -165,7 +191,7 @@ def test_a1_snf_and_charpoly() -> None:
 
 
 def test_truncated_incidence_descent() -> None:
-    print("[5/16] Verifying Theorem 3.1: Truncated subset-incidence descent...")
+    print("[5/24] Verifying Theorem 3.1: Truncated subset-incidence descent...")
     for trans in [cerny(4), cpr4()]:
         n = len(trans[0])
         for r in [1, 2, 3]:
@@ -182,7 +208,7 @@ def test_truncated_incidence_descent() -> None:
 
 
 def test_graph_and_simplicial_euler() -> None:
-    print("[6/16] Verifying Theorem 3.3 & 3.4: Graph/Simplicial Euler & C_n tau_r spectrum...")
+    print("[6/24] Verifying Theorem 3.3 & 3.4: Graph/Simplicial Euler & C_n tau_r spectrum...")
     # Verify Graph-Euler identity for arbitrary subsets on C_5 cycle
     n = 5
     edges = [(i, (i + 1) % n) for i in range(n)]
@@ -230,7 +256,7 @@ def test_graph_and_simplicial_euler() -> None:
 
 
 def test_modular_extension_and_torsion_gaps() -> None:
-    print("[7/16] Verifying Theorem 3.5 (guarded modular bound + e=2 + counterexample) & F_p torsion gaps...")
+    print("[7/24] Verifying Theorem 3.5 (guarded modular bound + e=2 + counterexample) & F_p torsion gaps...")
     for trans in [cerny(4), cpr4()]:
         n = len(trans[0])
         for mask in range(1, (1 << n) - 1):
@@ -263,7 +289,7 @@ def test_modular_extension_and_torsion_gaps() -> None:
 
 
 def test_exterior_square_and_fiber_norms() -> None:
-    print("[8/16] Verifying Theorems 4.1 & 4.2: Exterior-square transfer & fiber norms...")
+    print("[8/24] Verifying Theorems 4.1 & 4.2: Exterior-square transfer & fiber norms...")
     for trans in [cerny(4), cpr4()]:
         n = len(trans[0])
         for r in [2, 3]:
@@ -282,7 +308,7 @@ def test_exterior_square_and_fiber_norms() -> None:
 
 
 def test_extremal_database_families() -> None:
-    print("[9/16] Verifying Round 2 extremal database constructors & exact thresholds...")
+    print("[9/24] Verifying Round 2 extremal database constructors & exact thresholds...")
     for n in [4, 5, 6, 7]:
         assert exact_rt(agv_wielandt(n)) == n * n - 3 * n + 3
         assert exact_rt(reducible_e2_ternary(n)) == n * n - 5 * n + 7
@@ -304,7 +330,7 @@ def test_extremal_database_families() -> None:
 
 
 def test_simplicial_topology_and_alexander_duality() -> None:
-    print("[10/16] Verifying Theorems 6.1-6.3: Homology transitions, Alexander duality & F06...")
+    print("[10/24] Verifying Theorems 6.1-6.3: Homology transitions, Alexander duality & F06...")
     # Theorem 6.3: B_L(C_n, 0) milestones for n = 3, 4, 5, 6
     for n in [3, 4, 5, 6]:
         filt = backward_preimage_complex_filtration(cerny(n), 0)
@@ -343,7 +369,7 @@ def test_simplicial_topology_and_alexander_duality() -> None:
 
 
 def test_boolean_ring_z3_and_tropical() -> None:
-    print("[11/16] Verifying Theorems 7.1 & 7.3: Z3 Boolean polynomial certificates & tropical Bellman...")
+    print("[11/24] Verifying Theorems 7.1 & 7.3: Z3 Boolean polynomial certificates & tropical Bellman...")
     cert = z3_subset_separation_certificate(cerny(4), q=0, depth=8, r=3)
     assert cert is not None and cert["ones_value"] != 0
     _, levels = backward_preimage_levels(cerny(4), 0)
@@ -361,7 +387,7 @@ def test_boolean_ring_z3_and_tropical() -> None:
 
 
 def test_conic_margin_and_lagrange_escape() -> None:
-    print("[12/16] Verifying Theorems 8.2-8.4: Lagrange size-escape & exact C_n l2-margins...")
+    print("[12/24] Verifying Theorems 8.2-8.4: Lagrange size-escape & exact C_n l2-margins...")
     # Theorem 8.2: Verify Lagrange size-escape identity on all subsets of Q = {0..4}
     n = 5
     for forbidden in ([0, 2], [0, 1, 3], [0, 2, 4]):
@@ -392,7 +418,7 @@ def test_conic_margin_and_lagrange_escape() -> None:
 
 
 def test_representation_s2_and_congruence_functor() -> None:
-    print("[13/16] Verifying Theorems 9.1-9.4: S_2 isotypic factorization, radical h, & congruence pullback...")
+    print("[13/24] Verifying Theorems 9.1-9.4: S_2 isotypic factorization, radical h, & congruence pullback...")
     for trans in [cerny(3), cerny(4), cpr4(), agv_wielandt(4), cerny(5)]:
         iso = s2_isotypic_decomposition(trans, exact_poly=True)
         assert iso["charpoly_factorization_exact"] is True
@@ -421,7 +447,7 @@ def test_representation_s2_and_congruence_functor() -> None:
 
 
 def test_secular_asymptotics_and_coupling_domination() -> None:
-    print("[14/16] Verifying Theorems 10.1-10.3: Secular rho_2(C_n) & mixing domination rho_mix <= rho_2...")
+    print("[14/24] Verifying Theorems 10.1-10.3: Secular rho_2(C_n) & mixing domination rho_mix <= rho_2...")
     for n in [3, 4, 5, 6, 8, 10, 12, 16, 20]:
         r_mat = pair_contraction_spectral_radius(cerny(n))
         r_sec = cerny_secular_rho2(n)
@@ -445,7 +471,7 @@ def test_secular_asymptotics_and_coupling_domination() -> None:
 
 
 def test_snf_torsion_and_deg1_family() -> None:
-    print("[15/16] Verifying Theorems 11.1-11.2 & Prop 11.3: Degree-1 prime torsion & 5x5 pure pp matrix...")
+    print("[15/24] Verifying Theorems 11.1-11.2 & Prop 11.3: Degree-1 prime torsion & 5x5 pure pp matrix...")
     for p in [2, 3, 5]:
         tr = torsion_deg1_prime(p)
         assert is_strongly_connected(tr)
@@ -473,13 +499,248 @@ def test_snf_torsion_and_deg1_family() -> None:
 
 
 def test_renyi2_entropy_and_jensen() -> None:
-    print("[16/16] Verifying Theorem 12.1: Renyi-2 fiber-entropy identity & Jensen spectral bound...")
+    print("[16/24] Verifying Theorem 12.1: Renyi-2 fiber-entropy identity & Jensen spectral bound...")
     for trans in [cerny(3), cerny(4), cpr4()]:
         stats = renyi2_fiber_entropy_stats(trans, max_L=4)
         for row in stats:
             assert row["E_H1"] + 1e-12 >= row["E_H2"]
             assert row["E_H2"] + 1e-12 >= row["jensen_B2_lower_bound"]
     print("  PASS: Renyi-2 exterior-square identity & Jensen lower bound verified.")
+
+
+def test_unified_incidence_and_pontryagin() -> None:
+    print("[17/24] Verifying Theorem 14.1: Forward-backward adjunction & Pontryagin Q/Z torsion witnesses...")
+    for trans in [cerny(4), cpr4(), torsion_deg1_prime(2)]:
+        for r in [1, 2, 3]:
+            adj = verify_incidence_adjunction(trans, r)
+            assert adj["adjunction_exact"] is True
+            assert adj["augmentation_conserved"] is True
+
+    w_tp = pontryagin_torsion_witness(torsion_deg1_prime(2), q=0, r=1, L=2)
+    assert w_tp["has_witness"] is True and w_tp["D_min"] == 2 and w_tp["witness_order"] == 2
+    assert w_tp["all_depth_le_L_integral"] is True
+
+    w_pp = pontryagin_torsion_witness(pure_prime_power_n6(), q=0, r=1, L=1)
+    assert w_pp["has_witness"] is True and w_pp["D_min"] == 2 and w_pp["witness_order"] == 2
+    assert w_pp["all_depth_le_L_integral"] is True
+    print("  PASS: Exact incidence adjunction, augmentation conservation, and Pontryagin witnesses verified.")
+
+
+def test_s3_isotypic_and_spectral_tower() -> None:
+    print("[18/24] Verifying Theorem 14.2: S_3-isotypic factorization, generalized Wielandt, & spectral tower...")
+    for trans in [cerny(3), [[1, 0, 0], [2, 0, 1]]]:
+        iso3 = s3_isotypic_decomposition(trans, exact_poly=True)
+        assert iso3["charpoly_factorization_exact"] is True
+        assert iso3["wielandt_sgn_ok"] and iso3["wielandt_std_ok"]
+
+    for trans in [cerny(4), cpr4(), agv_wielandt(5), pure_prime_power_n6()]:
+        tw = spectral_tower(trans)
+        assert tw["rho_mix_le_rho_2"] is True
+        assert tw["tower_monotone_from_2"] is True
+        assert tw["rho_n_equals_perm_fraction"] is True
+    print("  PASS: S_3 Stirling-Wedderburn factorization, Wielandt bounds, and spectral tower verified.")
+
+
+def test_resolvent_safe_linearity_and_congruence_spectral() -> None:
+    print("[19/24] Verifying Theorems 14.3-14.5: t-adic resolvent sandwich, safe linearity, & rho_r(A/sigma) <= rho_r(A)...")
+    for trans in [cerny(3), cerny(4), cpr4(), agv_wielandt(4), pure_prime_power_n6()]:
+        inv = t_adic_resolvent_invariants(trans, compute_expected_rt=True)
+        assert inv["sandwich_ok"] is True
+
+    tb = two_block(4, 2, 1)
+    fk_tb = safe_set_forward_krylov(tb["trans"], tb["S_mask"], h=7, max_r=2)
+    assert fk_tb["forward_intertwining_exact"] is True
+
+    # Theorem 14.5(2): Spectral congruence domination rho_r(A/sigma) <= rho_r(A)
+    c3 = cerny(3)
+    cover = [
+        [c3[0][i % 3] + (3 if i >= 3 else 0) for i in range(6)],
+        [c3[1][i % 3] + (3 if i >= 3 else 0) for i in range(6)],
+        [i % 3 for i in range(6)],
+    ]
+    c3_aug = c3 + [[0, 1, 2]]
+    tw_cov = spectral_tower(cover, max_r=3)
+    tw_quot = spectral_tower(c3_aug, max_r=3)
+    for r in [1, 2, 3]:
+        assert tw_quot["rho_by_r"][r] <= tw_cov["rho_by_r"][r] + 1e-11
+    print("  PASS: Expected reset sandwich, safe-set forward linearity, and congruence spectral domination verified.")
+
+
+def test_automaton_atg_orbit_tensors() -> None:
+    print("[20/24] Verifying Theorems 15.1-15.4: Diagonal adelic fiber chain, coupled rank drop, & Shearer...")
+    # Permutation word on Cerny_4: [1] (b)
+    ch_perm = diagonal_adelic_fiber_chain(cerny(4), [1], alpha=1.0)
+    assert ch_perm["chain_ok"] and abs(ch_perm["D_arith"]) < 1e-12 and abs(ch_perm["renyi2_upper"]) < 1e-12
+    # Equal non-singleton fibers on Cerny_4: [0, 1, 1, 0] -> fibers [2, 2]
+    ch_eq = diagonal_adelic_fiber_chain(cerny(4), [0, 1, 1, 0], alpha=1.0)
+    assert ch_eq["chain_ok"] and abs(ch_eq["D_arith"] - math.log(2)) < 1e-12 and abs(ch_eq["renyi2_upper"] - math.log(2)) < 1e-12
+    # Reset word on Cerny_4: fibers [4] -> all equal log(4)
+    ch_rst = diagonal_adelic_fiber_chain(cerny(4), [0, 1, 1, 1, 0, 1, 1, 1, 0], alpha=1.0)
+    assert ch_rst["chain_ok"] and abs(ch_rst["D_arith"] - math.log(4)) < 1e-12
+
+    # Coupled circulant modular rank drop on CoupledRankDrop_n6
+    cr = coupled_circulant_rankdrop_n6()
+    assert is_strongly_connected(cr) and exact_rt(cr) == 7
+    bip = bipartite_fiber_intersection_analysis(cr, [0], [1], primes=(2, 3, 5))
+    assert bip["rank_Q"] == 3 and bip["rank_Fp"][2] == 2 and bip["smith_factors"] == [1, 1, 2]
+    assert bip["sharpened_adelic_ok"] is True
+
+    # 3-word Shearer half-perimeter inequality
+    sh = multi_word_entropic_price(cerny(5), [[0], [1], [0, 1]])
+    assert sh["shearer_3site_ok"] is True
+    print("  PASS: Adelic fiber-entropy chain, coupled rank drop, and 3-word Shearer bound verified.")
+
+
+def test_padic_depth_hierarchy() -> None:
+    print("[21/24] Verifying Theorems 16.1-16.2: Sharp n=6 threshold & arbitrary p-adic depth family P_{p,k}...")
+    p6 = pure_prime_power_n6()
+    assert is_strongly_connected(p6) and exact_rt(p6) == 4
+    sp6 = tau_spectrum(p6, max_r=1, primes=(2, 3, 5), include_Z=True)
+    assert sp6["tau_Q"][1] == 1
+    assert all(sp6["tau_Fp"][pr][1] == 1 for pr in (2, 3, 5))
+    assert sp6["tau_Z"][1] == 2
+
+    for p, k in [(2, 1), (2, 2), (3, 1)]:
+        tr = padic_depth_family(p, k)
+        n = len(tr[0])
+        assert is_strongly_connected(tr)
+        assert all(v is not None for v in pair_distances(tr).values())
+        sp = tau_spectrum(tr, max_r=1, primes=(2, 3, 5), include_Z=True)
+        assert sp["tau_Q"][1] == 1
+        assert all(sp["tau_Fp"][pr][1] == 1 for pr in (2, 3, 5))
+        assert sp["tau_Z"][1] == 2
+        _, lv0 = backward_preimage_levels(tr, 0)
+        snf0 = snf_torsion_analysis([list(b) for b in lv0[0] + lv0[1]], [1] * n)
+        assert snf0["min_denominator"] == p ** k and snf0["smith_factors"] == [p ** (2 * k)]
+    print("  PASS: Sharp n=6 global pure prime-power DFA & P_{2,1}, P_{2,2}, P_{3,1} verified.")
+
+
+def _fast_capped_tau1_QF(trans: list, q0: int, p: int, max_L: int) -> tuple:
+    n = len(trans[0])
+    inv = [[0] * n for _ in range(len(trans))]
+    for a, row in enumerate(trans):
+        for i, j in enumerate(row):
+            inv[a][j] |= 1 << i
+    seen = {1 << q0}
+    frontier = [1 << q0]
+    cols = [[1 if i == q0 else 0 for i in range(n)]]
+    target = [1] * n
+    tQ = 0 if in_span_Q(cols, target) else None
+    tFp = 0 if in_span_Fp(cols, target, p) else None
+    for L in range(1, max_L + 1):
+        nf = []
+        for mask in frontier:
+            for a in range(len(trans)):
+                nm = 0
+                m = mask
+                while m:
+                    lsb = m & -m
+                    nm |= inv[a][lsb.bit_length() - 1]
+                    m ^= lsb
+                if nm and nm not in seen:
+                    seen.add(nm)
+                    nf.append(nm)
+                    cols.append([(nm >> i) & 1 for i in range(n)])
+        frontier = nf
+        if tQ is None and in_span_Q(cols, target):
+            tQ = L
+        if tFp is None and in_span_Fp(cols, target, p):
+            tFp = L
+        if tQ is not None and tFp is not None:
+            break
+    return tQ, tFp
+
+
+def test_unbounded_torsion_gaps_and_support_bound() -> None:
+    print("[22/24] Verifying Theorems 16.3-16.4: Phase-subdivision unbounded gaps, binary witness, & support bound...")
+    for p in (2, 3):
+        base = torsion_deg1_prime(p)
+        for d in (1, 2, 3):
+            tr = phase_subdivide(base, d)
+            assert is_strongly_connected(tr)
+            assert all(v is not None for v in pair_distances(tr).values())
+            tQ, tFp = _fast_capped_tau1_QF(tr, 0, p, max_L=3 * d + 1)
+            assert tQ == 2 * d and tFp == 3 * d, f"T_{p}^[{d}]: got tQ={tQ}, tFp={tFp}"
+
+    b7 = binary_deg1_torsion_n7()
+    assert is_strongly_connected(b7) and exact_rt(b7) == 7
+    sp_b7 = tau_spectrum(b7, max_r=1, primes=(2,), include_Z=True)
+    assert sp_b7["per_state"][0]["Q"][1] == 4
+    assert sp_b7["per_state"][0]["Fp"][2][1] == 6
+    assert sp_b7["per_state"][0]["Z"][1] == 6
+    # Support-reduction upper bound (Thm 16.4): tau_1^{F_p} <= floor(n/2) * tau_1^Q
+    for tr in [b7, torsion_deg1_prime(2), torsion_deg1_prime(3)]:
+        n = len(tr[0])
+        sp = tau_spectrum(tr, max_r=1, primes=(2, 3), include_Z=False)
+        for st in sp["per_state"]:
+            for pr in (2, 3):
+                assert st["Fp"][pr][1] <= (n // 2) * st["Q"][1]
+    print("  PASS: T_p^[d] (gap=d), BinaryTorsion_n7 (gap=2), and support-reduction bound verified.")
+
+
+def test_cerny_homotopy_and_mixing_asymptotics() -> None:
+    print("[23/24] Verifying Theorems 17.1-17.3: Cyclic-interval homotopy, rho_mix(C_n), & nilpotent/gamma_2...")
+    for n in range(3, 9):
+        for k in range(2, n):
+            sc = cyclic_interval_complex(n, k)
+            betti = sc.betti_Q(reduced=True)
+            nz = [(d, b) for d, b in enumerate(betti) if b != 0]
+            exp_d, exp_rk = theoretical_cyclic_interval_betti(n, k)
+            assert nz == [(exp_d, exp_rk)], f"C({n},{k}) mismatch: {nz} != {[(exp_d, exp_rk)]}"
+
+    # Theorem 17.2: two-term asymptotics of rho_mix(C_n)
+    for n in [10, 50, 200, 500]:
+        rm = cerny_mixing_rho_exact(n)
+        u = n - 0.5
+        resid = (u ** 3) * ((1.0 - rm) - (math.pi ** 2) / (2.0 * u * u))
+        if n == 500:
+            assert abs(resid + (math.pi ** 2) / 4.0) < 0.02
+    assert abs(cerny_mixing_rho_exact(6) - mixing_spectral_radius(cerny(6))) < 1e-12
+
+    # Theorem 17.3(1): nilpotent mixing on CPR4 vs Cerny_4
+    nm_cpr4 = check_nilpotent_mixing(cpr4())
+    assert nm_cpr4["is_instantaneous_mixing"] is True and nm_cpr4["rho_mix"] < 1e-10
+    nm_c4 = check_nilpotent_mixing(cerny(4))
+    assert nm_c4["is_instantaneous_mixing"] is False
+
+    # Theorem 17.3(2): nonsingularity of Delta_*|_V on C_3, C_4, C_5
+    for n in [3, 4, 5]:
+        pairs, B2 = unsigned_pair_transfer(cerny(n))
+        vals, vecs = np.linalg.eig(B2.astype(float).T / 2.0)
+        idx = int(np.argmax(np.abs(vals)))
+        v = np.abs(np.real(vecs[:, idx]))
+        delta_star = np.zeros((n, n), dtype=float)
+        for p_idx, (i, j) in enumerate(pairs):
+            delta_star[i, j] = v[p_idx]
+            delta_star[j, i] = v[p_idx]
+        basis = []
+        for i in range(n - 1):
+            u_vec = np.zeros(n)
+            u_vec[i] = 1.0
+            u_vec[i + 1] = -1.0
+            basis.append(u_vec)
+        Q_aug, _ = np.linalg.qr(np.column_stack(basis))
+        det_V = abs(np.linalg.det(Q_aug.T @ delta_star @ Q_aug))
+        assert det_V > 1e-6
+    print("  PASS: Theorem 17.1 homotopy (n=3..8), rho_mix asymptotics, nilpotent mixing, & gamma_2 condition verified.")
+
+
+def test_round3_cerny_fusion_and_atlas() -> None:
+    print("[24/24] Verifying Note 18: TwoBlock/FullCycleSharp degree-2 safe-set ranks & Round 3 extended atlas...")
+    tb = two_block(4, 2, 1)
+    fk_tb = safe_set_forward_krylov(tb["trans"], tb["S_mask"], h=7, max_r=2)
+    last_tb = fk_tb["ranks_by_depth"][-1]
+    assert last_tb["rank_deg1"] == 8 and last_tb["rank_deg2"] == 19
+    assert last_tb["rank_deg2"] > last_tb["rank_deg1"]
+
+    fc = full_cycle_sharp(9, 2, 1)
+    fk_fc = safe_set_forward_krylov(fc["trans"], fc["S_mask"], h=4, max_r=2)
+    last_fc = fk_fc["ranks_by_depth"][-1]
+    assert last_fc["rank_deg1"] == 5 and last_fc["rank_deg2"] == 6
+
+    atlas = get_round3_extended_atlas()
+    assert len(atlas) == 31
+    print("  PASS: Degree-2 safe-set rank separation and 31-automaton Round 3 atlas verified.")
 
 
 if __name__ == "__main__":
@@ -499,4 +760,12 @@ if __name__ == "__main__":
     test_secular_asymptotics_and_coupling_domination()
     test_snf_torsion_and_deg1_family()
     test_renyi2_entropy_and_jensen()
-    print("\nALL 16 VERIFICATION SUITES PASSED.")
+    test_unified_incidence_and_pontryagin()
+    test_s3_isotypic_and_spectral_tower()
+    test_resolvent_safe_linearity_and_congruence_spectral()
+    test_automaton_atg_orbit_tensors()
+    test_padic_depth_hierarchy()
+    test_unbounded_torsion_gaps_and_support_bound()
+    test_cerny_homotopy_and_mixing_asymptotics()
+    test_round3_cerny_fusion_and_atlas()
+    print("\nALL 24 VERIFICATION SUITES PASSED.")

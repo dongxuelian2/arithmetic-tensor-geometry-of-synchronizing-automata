@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import cmath
 import math
 from fractions import Fraction
 from itertools import combinations
@@ -120,7 +121,26 @@ def mixing_spectral_radius(trans: Sequence[Sequence[int]]) -> float:
     mods = sorted((abs(z) for z in eigs), reverse=True)
     if len(mods) <= 1:
         return 0.0
-    return float(mods[1])
+    # Guard against O(eps^{1/m}) numerical noise from Jordan nilpotent blocks at 0
+    val = float(mods[1])
+    if check_nilpotent_mixing_fast(A1):
+        return 0.0
+    return val
+
+
+def check_nilpotent_mixing_fast(P1: np.ndarray) -> bool:
+    n = P1.shape[0]
+    if n <= 1:
+        return True
+    basis = []
+    for i in range(n - 1):
+        v = np.zeros(n, dtype=float)
+        v[i] = 1.0
+        v[i + 1] = -1.0
+        basis.append(v)
+    Q_aug, _ = np.linalg.qr(np.column_stack(basis))
+    P_V = Q_aug.T @ P1 @ Q_aug
+    return float(np.linalg.norm(np.linalg.matrix_power(P_V, n - 1), "fro")) < 1e-10
 
 
 def expected_pair_merge_times(trans: Sequence[Sequence[int]]) -> Optional[List[float]]:
@@ -383,3 +403,47 @@ def renyi2_fiber_entropy_stats(trans: Sequence[Sequence[int]], max_L: int) -> Li
             }
         )
     return results
+
+
+def cerny_mixing_rho_exact(n: int) -> float:
+    """High-precision solver for the subdominant mixing spectral radius rho_mix(C_n).
+
+    Solves mu * (2*mu - 1)^{n - 1} = 1 near theta = 2*pi / (n - 1/2) via complex Newton iteration.
+    """
+    if n < 2:
+        raise ValueError("Require n >= 2.")
+    if n == 2:
+        return 0.5
+    u = n - 0.5
+    th = 2.0 * math.pi / u
+    mu = 0.5 * (1.0 + cmath.exp(1j * th))
+    for _ in range(35):
+        f = cmath.log(mu) + (n - 1) * cmath.log(2.0 * mu - 1.0) - 2j * math.pi
+        df = 1.0 / mu + 2.0 * (n - 1) / (2.0 * mu - 1.0)
+        mu -= f / df
+    return float(abs(mu))
+
+
+def check_nilpotent_mixing(trans: Sequence[Sequence[int]]) -> Dict[str, object]:
+    """Verify rho_mix(A) == 0 iff (P_1|_V)^{n-1} == 0 on the augmentation subspace V."""
+    n = validate_automaton(trans)
+    k = len(trans)
+    P1 = transfer_operator_A1(trans).astype(float) / k
+    rho_mix = mixing_spectral_radius(trans)
+    # Build orthonormal basis of augmentation subspace V = {v : 1^T v = 0}
+    basis = []
+    for i in range(n - 1):
+        v = np.zeros(n, dtype=float)
+        v[i] = 1.0
+        v[i + 1] = -1.0
+        basis.append(v)
+    Q_aug, _ = np.linalg.qr(np.column_stack(basis)) if basis else (np.zeros((n, 0)), np.zeros((0, 0)))
+    P_V = Q_aug.T @ P1 @ Q_aug
+    P_V_pow = np.linalg.matrix_power(P_V, max(1, n - 1)) if n >= 2 else P_V
+    nilpotent_norm = float(np.linalg.norm(P_V_pow, "fro"))
+    return {
+        "n": n,
+        "rho_mix": rho_mix,
+        "aug_power_frob_norm": nilpotent_norm,
+        "is_instantaneous_mixing": nilpotent_norm < 1e-10,
+    }

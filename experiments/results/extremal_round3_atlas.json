@@ -1,0 +1,299 @@
+{
+  "atlas_summary": [
+    {
+      "name": "Cerny_3",
+      "family": "Cerny",
+      "n": 3,
+      "k": 2
+    },
+    {
+      "name": "CernyPartner_3",
+      "family": "Slow-Binary",
+      "n": 3,
+      "k": 2
+    },
+    {
+      "name": "Cerny_4",
+      "family": "Cerny",
+      "n": 4,
+      "k": 2
+    },
+    {
+      "name": "CPR4",
+      "family": "Slow-Binary",
+      "n": 4,
+      "k": 2
+    },
+    {
+      "name": "AGV_W4",
+      "family": "AGV-Wielandt",
+      "n": 4,
+      "k": 2
+    },
+    {
+      "name": "RedE2_Ternary4",
+      "family": "Reducible-E2",
+      "n": 4,
+      "k": 3
+    },
+    {
+      "name": "ShortRet_Irred4",
+      "family": "Irred-E2-ShortReturn",
+      "n": 4,
+      "k": 2
+    },
+    {
+      "name": "Doubleton_4",
+      "family": "Doubleton-Stable",
+      "n": 4,
+      "k": 2
+    },
+    {
+      "name": "TorsionDeg1_p2",
+      "family": "Arithmetic-Torsion",
+      "n": 4,
+      "k": 3
+    },
+    {
+      "name": "Cerny_5",
+      "family": "Cerny",
+      "n": 5,
+      "k": 2
+    },
+    {
+      "name": "AGV_W5",
+      "family": "AGV-Wielandt",
+      "n": 5,
+      "k": 2
+    },
+    {
+      "name": "RedE2_Ternary5",
+      "family": "Reducible-E2",
+      "n": 5,
+      "k": 3
+    },
+    {
+      "name": "TorsionDeg2_F2_5",
+      "family": "Arithmetic-Torsion",
+      "n": 5,
+      "k": 2
+    },
+    {
+      "name": "TorsionDeg2_F3_5",
+      "family": "Arithmetic-Torsion",
+      "n": 5,
+      "k": 2
+    },
+    {
+      "name": "TorsionDeg1_p3",
+      "family": "Arithmetic-Torsion",
+      "n": 5,
+      "k": 4
+    },
+    {
+      "name": "Cerny_6",
+      "family": "Cerny",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "Kari6",
+      "family": "Kari",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "AGV_W6",
+      "family": "AGV-Wielandt",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "RedE2_Ternary6",
+      "family": "Reducible-E2",
+      "n": 6,
+      "k": 3
+    },
+    {
+      "name": "RedE2_Binary6",
+      "family": "Reducible-E2",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "Rystsov_h1_6",
+      "family": "Reducible-E2",
+      "n": 6,
+      "k": 4
+    },
+    {
+      "name": "ShortRet_Irred6",
+      "family": "Irred-E2-ShortReturn",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "Doubleton_6",
+      "family": "Doubleton-Stable",
+      "n": 6,
+      "k": 2
+    },
+    {
+      "name": "LogCounter_7",
+      "family": "Optimal-History",
+      "n": 7,
+      "k": 4
+    },
+    {
+      "name": "TwoBlock_9",
+      "family": "Two-Block",
+      "n": 9,
+      "k": 2
+    },
+    {
+      "name": "Figure3_9",
+      "family": "Dzyga-Figure3",
+      "n": 9,
+      "k": 2
+    },
+    {
+      "name": "PurePP_n6",
+      "family": "Pure-PrimePower-Torsion",
+      "n": 6,
+      "k": 5
+    },
+    {
+      "name": "PadicDepth_2_1",
+      "family": "Pure-PrimePower-Torsion",
+      "n": 7,
+      "k": 6
+    },
+    {
+      "name": "PadicDepth_2_2",
+      "family": "Pure-PrimePower-Torsion",
+      "n": 11,
+      "k": 10
+    },
+    {
+      "name": "BinaryTorsion_n7",
+      "family": "Arithmetic-Torsion",
+      "n": 7,
+      "k": 2
+    },
+    {
+      "name": "CoupledRankDrop_n6",
+      "family": "Bipartite-ATG",
+      "n": 6,
+      "k": 3
+    }
+  ],
+  "safe_set_forward_krylov": {
+    "TwoBlock_4_2_1": {
+      "n": 9,
+      "s": 6,
+      "h": 7,
+      "forward_intertwining_exact": true,
+      "ranks_by_depth": [
+        {
+          "t": 0,
+          "num_images": 1,
+          "rank_deg1": 1,
+          "rank_deg2": 1,
+          "stanley_reisner_dim": 32
+        },
+        {
+          "t": 1,
+          "num_images": 2,
+          "rank_deg1": 2,
+          "rank_deg2": 2,
+          "stanley_reisner_dim": 36
+        },
+        {
+          "t": 2,
+          "num_images": 3,
+          "rank_deg1": 3,
+          "rank_deg2": 3,
+          "stanley_reisner_dim": 38
+        },
+        {
+          "t": 3,
+          "num_images": 4,
+          "rank_deg1": 4,
+          "rank_deg2": 4,
+          "stanley_reisner_dim": 40
+        },
+        {
+          "t": 4,
+          "num_images": 6,
+          "rank_deg1": 5,
+          "rank_deg2": 6,
+          "stanley_reisner_dim": 42
+        },
+        {
+          "t": 5,
+          "num_images": 9,
+          "rank_deg1": 6,
+          "rank_deg2": 9,
+          "stanley_reisner_dim": 43
+        },
+        {
+          "t": 6,
+          "num_images": 13,
+          "rank_deg1": 7,
+          "rank_deg2": 13,
+          "stanley_reisner_dim": 44
+        },
+        {
+          "t": 7,
+          "num_images": 20,
+          "rank_deg1": 8,
+          "rank_deg2": 19,
+          "stanley_reisner_dim": 45
+        }
+      ]
+    },
+    "FullCycleSharp_9_2_1": {
+      "n": 9,
+      "s": 7,
+      "h": 4,
+      "forward_intertwining_exact": true,
+      "ranks_by_depth": [
+        {
+          "t": 0,
+          "num_images": 1,
+          "rank_deg1": 1,
+          "rank_deg2": 1,
+          "stanley_reisner_dim": 41
+        },
+        {
+          "t": 1,
+          "num_images": 2,
+          "rank_deg1": 2,
+          "rank_deg2": 2,
+          "stanley_reisner_dim": 42
+        },
+        {
+          "t": 2,
+          "num_images": 3,
+          "rank_deg1": 3,
+          "rank_deg2": 3,
+          "stanley_reisner_dim": 43
+        },
+        {
+          "t": 3,
+          "num_images": 4,
+          "rank_deg1": 4,
+          "rank_deg2": 4,
+          "stanley_reisner_dim": 44
+        },
+        {
+          "t": 4,
+          "num_images": 6,
+          "rank_deg1": 5,
+          "rank_deg2": 6,
+          "stanley_reisner_dim": 45
+        }
+      ]
+    }
+  }
+}
