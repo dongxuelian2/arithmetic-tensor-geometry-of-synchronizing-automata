@@ -1,0 +1,1935 @@
+{
+  "secular_checks": [
+    {
+      "n": 3,
+      "rho2_matrix": 0.9196433776070805,
+      "rho2_secular": 0.9196433776070806,
+      "abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "n": 4,
+      "rho2_matrix": 0.9708565171393211,
+      "rho2_secular": 0.9708565171393192,
+      "abs_diff": 1.887379141862766e-15
+    },
+    {
+      "n": 5,
+      "rho2_matrix": 0.9863295901299142,
+      "rho2_secular": 0.9863295901299157,
+      "abs_diff": 1.5543122344752192e-15
+    },
+    {
+      "n": 6,
+      "rho2_matrix": 0.9925290252972019,
+      "rho2_secular": 0.9925290252972028,
+      "abs_diff": 8.881784197001252e-16
+    },
+    {
+      "n": 8,
+      "rho2_matrix": 0.997061688198074,
+      "rho2_secular": 0.9970616881980758,
+      "abs_diff": 1.887379141862766e-15
+    },
+    {
+      "n": 10,
+      "rho2_matrix": 0.998556362424045,
+      "rho2_secular": 0.9985563624240456,
+      "abs_diff": 5.551115123125783e-16
+    },
+    {
+      "n": 12,
+      "rho2_matrix": 0.9991868982023121,
+      "rho2_secular": 0.9991868982023149,
+      "abs_diff": 2.7755575615628914e-15
+    },
+    {
+      "n": 16,
+      "rho2_matrix": 0.9996682404205764,
+      "rho2_secular": 0.9996682404205757,
+      "abs_diff": 7.771561172376096e-16
+    },
+    {
+      "n": 20,
+      "rho2_matrix": 0.9998334644027076,
+      "rho2_secular": 0.9998334644027069,
+      "abs_diff": 6.661338147750939e-16
+    },
+    {
+      "n": 24,
+      "rho2_matrix": 0.999904876009945,
+      "rho2_secular": 0.9999048760099449,
+      "abs_diff": 1.1102230246251565e-16
+    }
+  ],
+  "secular_asymptotics": [
+    {
+      "n": 10,
+      "gap": 0.0014436375759544484,
+      "u3_gap": 1.2377387667,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.36444904,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 20,
+      "gap": 0.00016653559729307155,
+      "u3_gap": 1.234840637,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.43351802,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 30,
+      "gap": 4.807605032253193e-05,
+      "u3_gap": 1.2342263924,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.45761423,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 50,
+      "gap": 1.0173320436068778e-05,
+      "u3_gap": 1.2338953307,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.47726114,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 75,
+      "gap": 2.9838146380356534e-06,
+      "u3_gap": 1.233788331,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.48720579,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 100,
+      "gap": 1.252443137311765e-06,
+      "u3_gap": 1.2337502669,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.49220871,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 150,
+      "gap": 3.6922747637113673e-07,
+      "u3_gap": 1.2337227974,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.49723108,
+      "c2_pi4_over_192": 0.50733902
+    },
+    {
+      "n": 200,
+      "gap": 1.5537655151387497e-07,
+      "u3_gap": 1.2337131061,
+      "c1_pi2_over_8": 1.2337005501,
+      "u5_residual": 0.49972974,
+      "c2_pi4_over_192": 0.50733902
+    }
+  ],
+  "cerny_backward_homology": {
+    "C_3": [
+      {
+        "L": 0,
+        "f_vector": [
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0
+        ],
+        "reduced_betti_F2": [
+          0
+        ]
+      },
+      {
+        "L": 1,
+        "f_vector": [
+          2,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 2,
+        "f_vector": [
+          3,
+          2
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 3,
+        "f_vector": [
+          3,
+          3
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          1
+        ]
+      },
+      {
+        "L": 4,
+        "f_vector": [
+          3,
+          3,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "C_4": [
+      {
+        "L": 0,
+        "f_vector": [
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0
+        ],
+        "reduced_betti_F2": [
+          0
+        ]
+      },
+      {
+        "L": 1,
+        "f_vector": [
+          2,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 2,
+        "f_vector": [
+          3,
+          2
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 3,
+        "f_vector": [
+          4,
+          3
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 4,
+        "f_vector": [
+          4,
+          4
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          1
+        ]
+      },
+      {
+        "L": 5,
+        "f_vector": [
+          4,
+          5,
+          1
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 6,
+        "f_vector": [
+          4,
+          6,
+          2
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 7,
+        "f_vector": [
+          4,
+          6,
+          3
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 8,
+        "f_vector": [
+          4,
+          6,
+          4
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "L": 9,
+        "f_vector": [
+          4,
+          6,
+          4,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "C_5": [
+      {
+        "L": 0,
+        "f_vector": [
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0
+        ],
+        "reduced_betti_F2": [
+          0
+        ]
+      },
+      {
+        "L": 1,
+        "f_vector": [
+          2,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 2,
+        "f_vector": [
+          3,
+          2
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 3,
+        "f_vector": [
+          4,
+          3
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 4,
+        "f_vector": [
+          5,
+          4
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 5,
+        "f_vector": [
+          5,
+          5
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          1
+        ]
+      },
+      {
+        "L": 6,
+        "f_vector": [
+          5,
+          6,
+          1
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 7,
+        "f_vector": [
+          5,
+          7,
+          2
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 8,
+        "f_vector": [
+          5,
+          8,
+          3
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 9,
+        "f_vector": [
+          5,
+          9,
+          4
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 10,
+        "f_vector": [
+          5,
+          10,
+          5
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 11,
+        "f_vector": [
+          5,
+          10,
+          7,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 12,
+        "f_vector": [
+          5,
+          10,
+          9,
+          2
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 13,
+        "f_vector": [
+          5,
+          10,
+          10,
+          3
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 14,
+        "f_vector": [
+          5,
+          10,
+          10,
+          4
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 15,
+        "f_vector": [
+          5,
+          10,
+          10,
+          5
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "L": 16,
+        "f_vector": [
+          5,
+          10,
+          10,
+          5,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "C_6": [
+      {
+        "L": 0,
+        "f_vector": [
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0
+        ],
+        "reduced_betti_F2": [
+          0
+        ]
+      },
+      {
+        "L": 1,
+        "f_vector": [
+          2,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 2,
+        "f_vector": [
+          3,
+          2
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 3,
+        "f_vector": [
+          4,
+          3
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 4,
+        "f_vector": [
+          5,
+          4
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 5,
+        "f_vector": [
+          6,
+          5
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0
+        ]
+      },
+      {
+        "L": 6,
+        "f_vector": [
+          6,
+          6
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          1
+        ]
+      },
+      {
+        "L": 7,
+        "f_vector": [
+          6,
+          7,
+          1
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 8,
+        "f_vector": [
+          6,
+          8,
+          2
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 9,
+        "f_vector": [
+          6,
+          9,
+          3
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 10,
+        "f_vector": [
+          6,
+          10,
+          4
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 11,
+        "f_vector": [
+          6,
+          11,
+          5
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 12,
+        "f_vector": [
+          6,
+          12,
+          6
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 13,
+        "f_vector": [
+          6,
+          13,
+          8,
+          1
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 14,
+        "f_vector": [
+          6,
+          14,
+          10,
+          2
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 15,
+        "f_vector": [
+          6,
+          15,
+          12,
+          3
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 16,
+        "f_vector": [
+          6,
+          15,
+          14,
+          4
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 17,
+        "f_vector": [
+          6,
+          15,
+          16,
+          5
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 18,
+        "f_vector": [
+          6,
+          15,
+          18,
+          6
+        ],
+        "chi": 3,
+        "reduced_betti_Q": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "L": 19,
+        "f_vector": [
+          6,
+          15,
+          19,
+          9,
+          1
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 20,
+        "f_vector": [
+          6,
+          15,
+          20,
+          12,
+          2
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 21,
+        "f_vector": [
+          6,
+          15,
+          20,
+          14,
+          3
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 22,
+        "f_vector": [
+          6,
+          15,
+          20,
+          15,
+          4
+        ],
+        "chi": 0,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "L": 23,
+        "f_vector": [
+          6,
+          15,
+          20,
+          15,
+          5
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "L": 24,
+        "f_vector": [
+          6,
+          15,
+          20,
+          15,
+          6
+        ],
+        "chi": 2,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "L": 25,
+        "f_vector": [
+          6,
+          15,
+          20,
+          15,
+          6,
+          1
+        ],
+        "chi": 1,
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reduced_betti_F2": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "merge_independence_filtrations": {
+    "Cerny_4": [
+      {
+        "h": 0,
+        "num_edges": 0,
+        "f_vector": [
+          4,
+          6,
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": []
+      },
+      {
+        "h": 1,
+        "num_edges": 1,
+        "f_vector": [
+          4,
+          5,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 2,
+        "num_edges": 2,
+        "f_vector": [
+          4,
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 3,
+        "num_edges": 3,
+        "f_vector": [
+          4,
+          3
+        ],
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 4,
+        "num_edges": 4,
+        "f_vector": [
+          4,
+          2
+        ],
+        "reduced_betti_Q": [
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          1
+        ]
+      },
+      {
+        "h": 5,
+        "num_edges": 5,
+        "f_vector": [
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          2,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          2
+        ]
+      },
+      {
+        "h": 6,
+        "num_edges": 6,
+        "f_vector": [
+          4
+        ],
+        "reduced_betti_Q": [
+          3
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          3
+        ]
+      }
+    ],
+    "CPR4": [
+      {
+        "h": 0,
+        "num_edges": 0,
+        "f_vector": [
+          4,
+          6,
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": []
+      },
+      {
+        "h": 1,
+        "num_edges": 1,
+        "f_vector": [
+          4,
+          5,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 2,
+        "num_edges": 2,
+        "f_vector": [
+          4,
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 3,
+        "num_edges": 3,
+        "f_vector": [
+          4,
+          3
+        ],
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0
+        ]
+      },
+      {
+        "h": 4,
+        "num_edges": 4,
+        "f_vector": [
+          4,
+          2
+        ],
+        "reduced_betti_Q": [
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          1
+        ]
+      },
+      {
+        "h": 5,
+        "num_edges": 5,
+        "f_vector": [
+          4,
+          1
+        ],
+        "reduced_betti_Q": [
+          2,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          2
+        ]
+      },
+      {
+        "h": 6,
+        "num_edges": 6,
+        "f_vector": [
+          4
+        ],
+        "reduced_betti_Q": [
+          3
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          3
+        ]
+      }
+    ],
+    "Cerny_5": [
+      {
+        "h": 0,
+        "num_edges": 0,
+        "f_vector": [
+          5,
+          10,
+          10,
+          5,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": []
+      },
+      {
+        "h": 1,
+        "num_edges": 1,
+        "f_vector": [
+          5,
+          9,
+          7,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 2,
+        "num_edges": 2,
+        "f_vector": [
+          5,
+          8,
+          5,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 3,
+        "num_edges": 3,
+        "f_vector": [
+          5,
+          7,
+          3
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 4,
+        "num_edges": 4,
+        "f_vector": [
+          5,
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "h": 5,
+        "num_edges": 5,
+        "f_vector": [
+          5,
+          5
+        ],
+        "reduced_betti_Q": [
+          0,
+          1
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "h": 6,
+        "num_edges": 6,
+        "f_vector": [
+          5,
+          4
+        ],
+        "reduced_betti_Q": [
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 7,
+        "num_edges": 7,
+        "f_vector": [
+          5,
+          3
+        ],
+        "reduced_betti_Q": [
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "h": 8,
+        "num_edges": 8,
+        "f_vector": [
+          5,
+          2
+        ],
+        "reduced_betti_Q": [
+          2,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "h": 9,
+        "num_edges": 9,
+        "f_vector": [
+          5,
+          1
+        ],
+        "reduced_betti_Q": [
+          3,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "h": 10,
+        "num_edges": 10,
+        "f_vector": [
+          5
+        ],
+        "reduced_betti_Q": [
+          4
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          4
+        ]
+      }
+    ],
+    "Kari6": [
+      {
+        "h": 0,
+        "num_edges": 0,
+        "f_vector": [
+          6,
+          15,
+          20,
+          15,
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": []
+      },
+      {
+        "h": 1,
+        "num_edges": 1,
+        "f_vector": [
+          6,
+          14,
+          16,
+          9,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 2,
+        "num_edges": 2,
+        "f_vector": [
+          6,
+          13,
+          13,
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 3,
+        "num_edges": 3,
+        "f_vector": [
+          6,
+          12,
+          10,
+          3
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 4,
+        "num_edges": 4,
+        "f_vector": [
+          6,
+          11,
+          8,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 5,
+        "num_edges": 5,
+        "f_vector": [
+          6,
+          10,
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 6,
+        "num_edges": 7,
+        "f_vector": [
+          6,
+          8,
+          2
+        ],
+        "reduced_betti_Q": [
+          0,
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "h": 7,
+        "num_edges": 9,
+        "f_vector": [
+          6,
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          0,
+          0,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "h": 8,
+        "num_edges": 11,
+        "f_vector": [
+          6,
+          4
+        ],
+        "reduced_betti_Q": [
+          1,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "h": 9,
+        "num_edges": 13,
+        "f_vector": [
+          6,
+          2
+        ],
+        "reduced_betti_Q": [
+          3,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "h": 10,
+        "num_edges": 14,
+        "f_vector": [
+          6,
+          1
+        ],
+        "reduced_betti_Q": [
+          4,
+          0
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      {
+        "h": 11,
+        "num_edges": 15,
+        "f_vector": [
+          6
+        ],
+        "reduced_betti_Q": [
+          5
+        ],
+        "dual_reduced_betti_Q": [
+          0,
+          0,
+          0,
+          5
+        ]
+      }
+    ]
+  }
+}

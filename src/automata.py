@@ -241,3 +241,250 @@ def enumerate_canonical_binary_sync(n: int) -> List[Tuple[TransitionTable, int]]
                     seen.add(c)
                     results.append(([list(c[0]), list(c[1])], rt))
     return results
+
+
+def strongly_connected_components(trans: Sequence[Sequence[int]]) -> List[List[int]]:
+    """Return strongly connected components of the underlying digraph in topological order."""
+    n = validate_automaton(trans)
+    adj: List[List[int]] = [list(dict.fromkeys(row[i] for row in trans)) for i in range(n)]
+    index_counter = 0
+    indices = [-1] * n
+    lowlink = [0] * n
+    stack: List[int] = []
+    on_stack = [False] * n
+    sccs: List[List[int]] = []
+
+    def strongconnect(v: int) -> None:
+        nonlocal index_counter
+        indices[v] = index_counter
+        lowlink[v] = index_counter
+        index_counter += 1
+        stack.append(v)
+        on_stack[v] = True
+        for w in adj[v]:
+            if indices[w] == -1:
+                strongconnect(w)
+                if lowlink[w] < lowlink[v]:
+                    lowlink[v] = lowlink[w]
+            elif on_stack[w]:
+                if indices[w] < lowlink[v]:
+                    lowlink[v] = indices[w]
+        if lowlink[v] == indices[v]:
+            comp: List[int] = []
+            while True:
+                w = stack.pop()
+                on_stack[w] = False
+                comp.append(w)
+                if w == v:
+                    break
+            sccs.append(sorted(comp))
+
+    for v in range(n):
+        if indices[v] == -1:
+            strongconnect(v)
+    # Tarjan produces reverse topological order; reverse so sinks appear last
+    sccs.reverse()
+    return sccs
+
+
+def is_strongly_connected(trans: Sequence[Sequence[int]]) -> bool:
+    """Return True iff the automaton digraph is strongly connected."""
+    return len(strongly_connected_components(trans)) == 1
+
+
+def sink_scc(trans: Sequence[Sequence[int]]) -> Optional[List[int]]:
+    """Return the unique sink strongly connected component if one exists, else None."""
+    n = validate_automaton(trans)
+    sccs = strongly_connected_components(trans)
+    comp_of = [0] * n
+    for cid, comp in enumerate(sccs):
+        for v in comp:
+            comp_of[v] = cid
+    sinks: List[List[int]] = []
+    for cid, comp in enumerate(sccs):
+        is_sink = True
+        for v in comp:
+            for row in trans:
+                if comp_of[row[v]] != cid:
+                    is_sink = False
+                    break
+            if not is_sink:
+                break
+        if is_sink:
+            sinks.append(comp)
+    if len(sinks) == 1:
+        return sinks[0]
+    return None
+
+
+def congruence_generated(
+    trans: Sequence[Sequence[int]], pairs: Sequence[Tuple[int, int]]
+) -> List[Tuple[int, ...]]:
+    """Compute the smallest automaton congruence containing the given state pairs."""
+    n = validate_automaton(trans)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x: int, y: int) -> bool:
+        rx, ry = find(x), find(y)
+        if rx == ry:
+            return False
+        if rx < ry:
+            parent[ry] = rx
+        else:
+            parent[rx] = ry
+        return True
+
+    work = deque()
+    for u, v in pairs:
+        if union(u, v):
+            work.append((u, v))
+    while work:
+        u, v = work.popleft()
+        for row in trans:
+            nu, nv = row[u], row[v]
+            if union(nu, nv):
+                work.append((nu, nv))
+
+    groups: Dict[int, List[int]] = {}
+    for q in range(n):
+        groups.setdefault(find(q), []).append(q)
+    return [tuple(g) for g in sorted(groups.values())]
+
+
+def quotient_automaton(
+    trans: Sequence[Sequence[int]], classes: Sequence[Sequence[int]]
+) -> TransitionTable:
+    """Build the quotient DFA A/sigma given a congruence partition of Q."""
+    n = validate_automaton(trans)
+    class_of = [-1] * n
+    for cid, cls in enumerate(classes):
+        for q in cls:
+            if class_of[q] != -1:
+                raise ValueError("Classes must form a partition of Q.")
+            class_of[q] = cid
+    if any(c == -1 for c in class_of):
+        raise ValueError("Classes must cover all states of Q.")
+    quot: TransitionTable = []
+    for row in trans:
+        qrow = []
+        for cls in classes:
+            rep = cls[0]
+            target_cid = class_of[row[rep]]
+            for q in cls[1:]:
+                if class_of[row[q]] != target_cid:
+                    raise ValueError("Partition is not a congruence for all letters.")
+            qrow.append(target_cid)
+        quot.append(qrow)
+    return quot
+
+
+def corank_profile(trans: Sequence[Sequence[int]], max_len: int) -> List[int]:
+    """Compute D(L) = max_{|w| <= L} (n - |Qw|) for 0 <= L <= max_len via subset BFS."""
+    n = validate_automaton(trans)
+    full = (1 << n) - 1
+    seen = {full}
+    frontier = [full]
+    best = 0
+    profile = [0]
+    for _ in range(1, max_len + 1):
+        nf: List[int] = []
+        for mask in frontier:
+            for row in trans:
+                nmask = 0
+                x = mask
+                while x:
+                    lsb = x & -x
+                    i = lsb.bit_length() - 1
+                    nmask |= 1 << row[i]
+                    x ^= lsb
+                if nmask not in seen:
+                    seen.add(nmask)
+                    nf.append(nmask)
+                    corank = n - nmask.bit_count()
+                    if corank > best:
+                        best = corank
+        frontier = nf
+        profile.append(best)
+    return profile
+
+
+def pure_compression_length(trans: Sequence[Sequence[int]], subset_mask: int) -> Optional[int]:
+    """Compute c(S) = min{|w| : |Sw| < |S|} via BFS on reachable subsets from S."""
+    n = validate_automaton(trans)
+    s_size = subset_mask.bit_count()
+    if s_size <= 1:
+        return 0
+    queue = deque([(subset_mask, 0)])
+    seen = {subset_mask}
+    while queue:
+        mask, dist = queue.popleft()
+        if mask.bit_count() < s_size:
+            return dist
+        for row in trans:
+            nmask = 0
+            x = mask
+            while x:
+                lsb = x & -x
+                i = lsb.bit_length() - 1
+                nmask |= 1 << row[i]
+                x ^= lsb
+            if nmask not in seen:
+                seen.add(nmask)
+                queue.append((nmask, dist + 1))
+    return None
+
+
+def avoid_or_compress_length(
+    trans: Sequence[Sequence[int]], subset_mask: int, protected_mask: int
+) -> Optional[int]:
+    """Compute ac(S, A) = min{|w| : |Sw| < |S| or A not subseteq Sw}."""
+    n = validate_automaton(trans)
+    s_size = subset_mask.bit_count()
+    if (subset_mask & protected_mask) != protected_mask:
+        return 0
+    if s_size <= 1:
+        return 0
+    queue = deque([(subset_mask, 0)])
+    seen = {subset_mask}
+    while queue:
+        mask, dist = queue.popleft()
+        if mask.bit_count() < s_size or (mask & protected_mask) != protected_mask:
+            return dist
+        for row in trans:
+            nmask = 0
+            x = mask
+            while x:
+                lsb = x & -x
+                i = lsb.bit_length() - 1
+                nmask |= 1 << row[i]
+                x ^= lsb
+            if nmask not in seen:
+                seen.add(nmask)
+                queue.append((nmask, dist + 1))
+    return None
+
+
+def compress_with_another(trans: Sequence[Sequence[int]], state: int) -> Optional[int]:
+    """Compute mu(q) = min{|w| : qw = rw for some r != q}."""
+    n = validate_automaton(trans)
+    if not (0 <= state < n):
+        raise ValueError("State out of range.")
+    dists = pair_distances(trans)
+    vals = [
+        dists[(min(state, r), max(state, r))]
+        for r in range(n)
+        if r != state and dists[(min(state, r), max(state, r))] is not None
+    ]
+    return min(vals) if vals else None
+
+
+def short_pair_graph(trans: Sequence[Sequence[int]], h: int) -> List[Tuple[int, int]]:
+    """Return sorted list of unordered pairs {u < v} mergeable in <= h letters (edges of P_h)."""
+    dists = pair_distances(trans)
+    return sorted(p for p, d in dists.items() if d is not None and d <= h)
