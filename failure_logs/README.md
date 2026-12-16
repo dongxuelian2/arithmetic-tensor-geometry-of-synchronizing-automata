@@ -1,6 +1,6 @@
 # Failure Logs & Dead-End Index
 
-This directory systematically preserves failed mathematical routes, invalidated hypotheses, and structural obstructions encountered during Round 1, so future research can inherit every negative lesson without repeating identical dead ends.
+This directory systematically preserves failed mathematical routes, invalidated hypotheses, and structural obstructions encountered across Rounds 1 and 2, so future research can inherit every negative lesson without repeating identical dead ends.
 
 | ID | Route | Status | Core Obstruction | Revival Condition | Record |
 | --- | --- | --- | --- | --- | --- |
@@ -8,3 +8,6 @@ This directory systematically preserves failed mathematical routes, invalidated 
 | `F02` | Linear transition lattice $\mathcal L_{\le L}(\mathcal A)$ & $p$-adic torsion | Invalidated for $\operatorname{rt}$ | Saturates at $2n - 3 \ll (n-1)^2$ with zero torsion on $\mathcal C_n$ | Pass to nonlinear/degree-$r$ Tensor-Krylov modules $\mathcal I_{\le r}(Q)$ | [F02](F02_linear_lattice_saturation.md) |
 | `F03` | Exact vs border price of $R_{r, L}$ / $C_{2, L}$ | Invalidated for $H$; partially revived | Exact $H(R_{r, L}) \ge \max\|x_i-x_j\|\log n$ while border $k^{-L}R_{r,L} \to$ rank $1$ | Track local $p$-adic Smith loss & adelic slope gap $\gamma_2(\mathcal A)$ | [F03](F03_border_vs_exact_rank_R_L.md) |
 | `F04` | Triangle / sunflower-style word filtering on $\Sigma^L$ | Blocked | Word-count entropy $L\log|\Sigma|$ overwhelms geometric margin $O(\log n)$ | Compress word labels to bounded-state / finite-memory summaries | [F04](F04_triangle_sunflower_filtering.md) |
+| `F05` | State-compressed 3-site triple-merge tensor $T_h^{(3)}$ | Blocked | Independent $s$-cliques produce rank-$1$ $\mathbf 1_S^{\otimes 3}$ (inverted polarity) | Invert via diagonal-preserving complement/edge filters or $\mathbb F_p$ linear projections | [F05](F05_state_compressed_3site_tensor.md) |
+| `F06` | Simplicial homology of $\mathcal B_{\operatorname{rt}-1}(\mathcal A, q)$ as universal $\operatorname{rt}$ lower bound | Invalidated | `AGV_W4..W6`, `RedE2_Binary6`, `Rystsov_h1_6` have contractible $\mathcal B_{\operatorname{rt}-1}$ ($\tilde\beta = 0$) | Use relative homology $H_*(\Delta^{n-1}, \mathcal B_L)$ or restrict to $\operatorname{rt} = (n-1)^2$ extremals | [F06](F06_preimage_complex_homology_obstruction.md) |
+| `F07` | Random small-$n$ search for pure prime-power ($\mathbb Z_p$ vs $\mathbb F_p$) torsion | Blocked at $n \le 4$; open for $n \ge 5$ | Hadamard $\{0,1\}$-det bound forbids $p^2 \mid s_i$ at $n \le 4, r = 1$; $0$ random DFA hits at $n \le 6$ | Plant Proposition 11.3's $5 \times 5$ matrix directly into a multi-letter DFA, or test $r = 2, n \ge 4$ | [F07](F07_small_n_pure_prime_power_torsion.md) |
