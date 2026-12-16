@@ -1,0 +1,264 @@
+{
+  "spectral_and_resolvent_table": [
+    {
+      "name": "Cerny_3",
+      "n": 3,
+      "k": 2,
+      "rt": 4,
+      "pair_diam": 3,
+      "rho_mix": 0.5000000000000003,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0000000000000004,
+        "2": 0.9196433776070805,
+        "3": 0.5
+      },
+      "inv_gap_rho2": 12.444525046240784,
+      "max_expected_pair_merge": 14.0,
+      "expected_reset_time": 16.0,
+      "sum_expected_pair_merge": 34.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "CernyPartner_3",
+      "n": 3,
+      "k": 2,
+      "rt": 4,
+      "pair_diam": 3,
+      "rho_mix": 0.4999999999999995,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0000000000000004,
+        "2": 0.9196433776070805,
+        "3": 0.5
+      },
+      "inv_gap_rho2": 12.444525046240784,
+      "max_expected_pair_merge": 14.0,
+      "expected_reset_time": 16.0,
+      "sum_expected_pair_merge": 34.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "Cerny_4",
+      "n": 4,
+      "k": 2,
+      "rt": 9,
+      "pair_diam": 6,
+      "rho_mix": 0.6781015328131476,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0,
+        "2": 0.9708565171393211,
+        "3": 0.877438833123346,
+        "4": 0.5
+      },
+      "inv_gap_rho2": 34.31298876597978,
+      "max_expected_pair_merge": 40.0,
+      "expected_reset_time": 50.0,
+      "sum_expected_pair_merge": 192.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "CPR4",
+      "n": 4,
+      "k": 2,
+      "rt": 9,
+      "pair_diam": 6,
+      "rho_mix": 2.2509328732595424e-06,
+      "instantaneous_mixing": true,
+      "rho_by_r": {
+        "1": 0.9999999999999998,
+        "2": 0.9787672148074336,
+        "3": 0.9196433776070805,
+        "4": 0.5
+      },
+      "inv_gap_rho2": 47.09697719497008,
+      "max_expected_pair_merge": 51.99999999999996,
+      "expected_reset_time": 67.0,
+      "sum_expected_pair_merge": 255.99999999999974,
+      "sandwich_ok": true
+    },
+    {
+      "name": "AGV_W4",
+      "n": 4,
+      "k": 2,
+      "rt": 7,
+      "pair_diam": 5,
+      "rho_mix": 0.878546815113479,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0,
+        "2": 0.9424854098837427,
+        "3": 0.7718445063460382,
+        "4": 0.5
+      },
+      "inv_gap_rho2": 17.38689257766851,
+      "max_expected_pair_merge": 21.0,
+      "expected_reset_time": 26.0,
+      "sum_expected_pair_merge": 102.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "Cerny_5",
+      "n": 5,
+      "k": 2,
+      "rt": 16,
+      "pair_diam": 10,
+      "rho_mix": 0.7911735918402283,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 0.9999999999999998,
+        "2": 0.9863295901299142,
+        "3": 0.9434782884668844,
+        "4": 0.8524513880208231
+      },
+      "inv_gap_rho2": 73.15069624856254,
+      "max_expected_pair_merge": 88.0,
+      "expected_reset_time": 112.0,
+      "sum_expected_pair_merge": 680.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "AGV_W5",
+      "n": 5,
+      "k": 2,
+      "rt": 13,
+      "pair_diam": 9,
+      "rho_mix": 0.9431221520636138,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 0.999999999999998,
+        "2": 0.972788581129508,
+        "3": 0.889479393713104,
+        "4": 0.7255425460273599
+      },
+      "inv_gap_rho2": 36.7492781159014,
+      "max_expected_pair_merge": 45.0,
+      "expected_reset_time": 56.99999999999999,
+      "sum_expected_pair_merge": 350.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "Cerny_6",
+      "n": 6,
+      "k": 2,
+      "rt": 25,
+      "pair_diam": 15,
+      "rho_mix": 0.8551673911195306,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 0.9999999999999993,
+        "2": 0.9925290252972019,
+        "3": 0.9693813230641104,
+        "4": 0.9211116117908739
+      },
+      "inv_gap_rho2": 133.85134333616045,
+      "max_expected_pair_merge": 162.0,
+      "expected_reset_time": 210.0,
+      "sum_expected_pair_merge": 1850.0,
+      "sandwich_ok": true
+    },
+    {
+      "name": "Kari6",
+      "n": 6,
+      "k": 2,
+      "rt": 25,
+      "pair_diam": 11,
+      "rho_mix": 0.6901387845488076,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 0.9999999999999998,
+        "2": 0.9950668488142494,
+        "3": 0.9838203623749358,
+        "4": 0.9624683081803318
+      },
+      "inv_gap_rho2": 202.71018712917385,
+      "max_expected_pair_merge": 217.99999999999991,
+      "expected_reset_time": 328.62933930571114,
+      "sum_expected_pair_merge": 2857.9999999999995,
+      "sandwich_ok": true
+    },
+    {
+      "name": "PurePP_n6",
+      "n": 6,
+      "k": 5,
+      "rt": 4,
+      "pair_diam": 2,
+      "rho_mix": 0.518410558477234,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0000000000000004,
+        "2": 0.8490721109263102,
+        "3": 0.4821077609891454,
+        "4": 0.2
+      },
+      "inv_gap_rho2": 6.625680688555618,
+      "max_expected_pair_merge": 7.914231221082861,
+      "expected_reset_time": 10.851926190127113,
+      "sum_expected_pair_merge": 98.14285610686471,
+      "sandwich_ok": true
+    },
+    {
+      "name": "CoupledRankDrop_n6",
+      "n": 6,
+      "k": 3,
+      "rt": 7,
+      "pair_diam": 5,
+      "rho_mix": 0.4788749556687837,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 1.0,
+        "2": 0.9778050033585775,
+        "3": 0.9106836025229583,
+        "4": 0.3333333333333333
+      },
+      "inv_gap_rho2": 45.055199428762194,
+      "max_expected_pair_merge": 50.333333333333144,
+      "expected_reset_time": 62.16666666666642,
+      "sum_expected_pair_merge": 541.8277777777757,
+      "sandwich_ok": true
+    },
+    {
+      "name": "BinaryTorsion_n7",
+      "n": 7,
+      "k": 2,
+      "rt": 7,
+      "pair_diam": 4,
+      "rho_mix": 0.6766049820996611,
+      "instantaneous_mixing": false,
+      "rho_by_r": {
+        "1": 0.9999999999999999,
+        "2": 0.9466882233793961,
+        "3": 0.8581560236812328,
+        "4": 0.5000000000000004
+      },
+      "inv_gap_rho2": 18.757581596211818,
+      "max_expected_pair_merge": 22.18348623853211,
+      "expected_reset_time": 30.2322768974145,
+      "sum_expected_pair_merge": 374.0642201834862,
+      "sandwich_ok": true
+    }
+  ],
+  "s3_isotypic": {
+    "Cerny_3": {
+      "n": 3,
+      "k": 2,
+      "charpoly_factorization_exact": true,
+      "rho_B3": 0.5,
+      "rho_E3_signed": 0.5,
+      "rho_E3_std": 0.5,
+      "wielandt_sgn_ok": true,
+      "wielandt_std_ok": true
+    },
+    "CernyPartner_3": {
+      "n": 3,
+      "k": 2,
+      "charpoly_factorization_exact": true,
+      "rho_B3": 0.5,
+      "rho_E3_signed": 0.5,
+      "rho_E3_std": 0.5,
+      "wielandt_sgn_ok": true,
+      "wielandt_std_ok": true
+    }
+  }
+}

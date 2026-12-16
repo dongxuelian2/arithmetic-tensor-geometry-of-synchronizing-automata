@@ -1,0 +1,85 @@
+{
+  "degree1_prime_torsion_family": [
+    {
+      "p": 2,
+      "n": 4,
+      "rt": 2,
+      "q0_tau1_Q": 2,
+      "q0_tau1_Fp": 3,
+      "q0_tau1_Z": 3
+    },
+    {
+      "p": 3,
+      "n": 5,
+      "rt": 2,
+      "q0_tau1_Q": 2,
+      "q0_tau1_Fp": 3,
+      "q0_tau1_Z": 3
+    },
+    {
+      "p": 5,
+      "n": 7,
+      "rt": 2,
+      "q0_tau1_Q": 2,
+      "q0_tau1_Fp": 3,
+      "q0_tau1_Z": 3
+    },
+    {
+      "p": 7,
+      "n": 9,
+      "rt": 2,
+      "q0_tau1_Q": 2,
+      "q0_tau1_Fp": 3,
+      "q0_tau1_Z": null
+    }
+  ],
+  "pure_prime_power_search": {
+    "seed": 20261217,
+    "total_sync_checked": 120,
+    "max_min_denominator": 2,
+    "denominator_histogram": {
+      "1": 937,
+      "2": 7
+    },
+    "pure_prime_power_witnesses": []
+  },
+  "theorem35_e2_examples": [
+    {
+      "name": "Cerny_6",
+      "S_size": 4,
+      "p": 2,
+      "e": 2,
+      "bound": 9,
+      "witness_word": "a",
+      "witness_len": 1,
+      "witness_preimage_size": 5
+    },
+    {
+      "name": "Kari6",
+      "S_size": 4,
+      "p": 2,
+      "e": 2,
+      "bound": 9,
+      "witness_word": "b",
+      "witness_len": 1,
+      "witness_preimage_size": 5
+    }
+  ],
+  "theorem35_non_sc_counterexample": {
+    "trans": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "rt": 1,
+    "S_mask": 6,
+    "witness": null
+  }
+}
