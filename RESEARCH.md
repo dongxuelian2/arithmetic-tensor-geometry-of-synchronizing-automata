@@ -1,46 +1,36 @@
-# Research programme
+# Research Programme
 
 ## Target
 
-Determine whether placed-tensor geometry and arithmetic comparison can produce new quantitative bounds for synchronizing finite automata, with the Černý conjecture as the principal long-term target.
+Determine whether placed-tensor geometry, arithmetic comparison, and algebraic/spectral tensor invariants can produce new quantitative bounds or structural theorems for synchronizing finite automata, with the **Černý conjecture** as the long-term target.
 
-## 1. Establish the mathematical bridge
+---
 
-Read the original arithmetic tensor geometry and adelic comparison preprints, including the December 14 follow-up listed in the upstream release history. Record exact definitions, theorem hypotheses, proof dependencies, and the status of independent verification.
+## Round 1 Status & Milestones
 
-Construct a placement of tensor legs that reflects the transition structure rather than an arbitrary drawing of states. Determine which operations in the transition semigroup correspond to admissible tensor operations and how their geometric costs relate to word length. A lower bound on a representation cost alone does not imply an upper bound on reset length.
+### 1. Mathematical Bridge & Literature Audit — **Completed**
+- Audited the four core OpenAI 2026 ETG/ATG preprints (Nov 24, Dec 11, Dec 14) and documented their independent verification status (`notes/01_atg_literature_audit.md`).
+- Proved an unconditional sharpening of the integer-matrix adelic comparison inequality by $-\frac{\lambda}{2}\log q$ (Proposition 1.1).
+- Constructed the automaton-to-placed-tensor dictionary and verified all integrality and restriction hypotheses.
 
-## 2. Seek an effective compression estimate
+### 2. Obstruction Analysis & Failure Preservation — **Completed**
+- Diagnosed and proved why naive word-indexed tensors $\mathcal T_{\mathcal A}^{(L)}$ fail due to monotonicity polarity (`F01`, Theorem 2.1), why linear transition lattices $\mathcal L_{\le L}(\mathcal C_n)$ saturate at $2n - 3$ (`F02`, Theorem 2.2), why $H(R_{r,L})$ exhibits a border-vs-exact rank dichotomy (`F03`, Theorem 2.5), and why uniform sunflower-style word filtering hits the $\Sigma^L$ entropy barrier (`F04`).
 
-Study the exterior-power action on subset basis vectors and the avoid-or-compress projection in [the foundations](notes/foundations.md).
+### 3. New Algebraic & Spectral Frameworks — **Completed**
+- **Tensor-Krylov Hierarchy (`notes/03_tensor_krylov_hierarchy.md`)**: Defined $\tau_r^R(\mathcal A, q)$ and $\sigma_R(\mathcal A)$; proved truncated subset-incidence descent $\mathcal I_{\le r}(Q)$, the Graph/Simplicial-Euler obstruction theorem $\Omega_{G, v}$ / $\Omega_{K, v}$, the exact spectrum of $\mathcal C_n$ ($\sigma = 3$), separation of `CPR4` ($\sigma = 4$) and `Kari6` ($\sigma = 6$), prime-specific torsion gaps, and $\mathbb Z/p^e\mathbb Z$ modular extension bounds $e(n-2)+1$.
+- **Exterior-Square Positivity & Adelic Slope (`notes/04_exterior_square_and_spectral_geometry.md`)**: Eliminated exterior-power sign cancellation via $(\bigwedge^r M_a)^{\otimes 2}|_{\mathcal D_r} = B_r$, proved the Elementary Symmetric Fiber Norm Identity, and established the Adelic Slope Gap $\gamma_2(\mathcal A) \ge \frac{n-1}{n}\log(1/\rho_2(\mathcal A)) > 0$.
 
-For \(S\subseteq Q\), seek a computable nonnegative potential \(F(S)\) that distinguishes equal-cardinality subsets with different compression distances. A sufficient certificate for the full conjecture is:
+### 4. Computational Baselines & Exact Verification — **Completed**
+- Implemented exact Rational, $\mathbb F_p$, and Smith Normal Form $\mathbb Z$ solvers in `src/` with automated 8-suite verification (`src/verify_theorems.py`).
+- Generated reproducible benchmark datasets across $\mathcal C_3$–$\mathcal C_{24}$, `CPR4`, `Kari6`, exhaustive $n=3$ binary synchronizing DFAs, and seeded random $n=4,5$ surveys (`experiments/results/`).
 
-- \(F(Q)\le(n-1)^2\);
-- \(F(S)=0\) for singletons;
-- for every reachable non-singleton subset \(S\), some letter \(a\) satisfies \(F(Sa)\le F(S)-1\).
+---
 
-Nonnegativity and strict descent then force a singleton within the bound. The exact shortest reset distance already satisfies the descent condition, so the challenge is a useful independently bounded expression, not mere existence.
+## Round 2 Priorities
 
-A more modest first milestone is a provable upper bound on the shortest compressing or avoid-or-compress word for a class of subsets or automata.
-
-## 3. Test geometric and arithmetic candidates
-
-Use the shared-word counting tensors to investigate observables derived from spectral data, subset geometry, and path multiplicities. Individual transition matrices have field-independent rank; arithmetic information must arise from richer objects, such as counts or combinations of distinct words.
-
-For any use of a placed-tensor or adelic theorem, explicitly verify the required placement, field, norm, admissible operations, and comparison assumptions.
-
-## 4. Computational baselines
-
-- Exact breadth-first search on the nonempty subset automaton.
-- Pair-automaton distances as a low-dimensional baseline.
-- The standard Černý family, checking its exact reset threshold.
-- Exhaustive small complete deterministic automata, with reproducible enumeration and clearly stated symmetry reductions.
-
-Compare candidate observables on equal-cardinality subsets. Record counterexamples to proposed inequalities as well as positive evidence. Distinguish empirical patterns from proved statements.
-
-## 5. Acceptance criteria
-
-A substantive advance must supply at least one of the following: a new provable synchronization or compression estimate, a rigorous structural restriction on extremal automata, or a tensor-geometric invariant with a demonstrable advantage over standard representations.
-
-Before committing to a full formalization, establish the mathematical statement and its proof dependencies. Computational experiments and Lean verification will support specific claims once they are available.
+See [`notes/05_conjectures_and_open_problems.md`](notes/05_conjectures_and_open_problems.md) for detailed problem statements:
+1. **Conic / Completely-Positive Tensor-Krylov Relaxations**: Investigate whether SDP or completely-positive bounds on $K_L^{(2), +}$ yield subcubic or quadratic subset-extension bounds.
+2. **Extremal Classification via $\sigma_{\mathbb Q}(\mathcal A)$**: Test whether $\sigma_{\mathbb Q}(\mathcal A) = 3$ with $\operatorname{rt}(\mathcal A) = (n-1)^2$ characterizes Černý-type cyclic-interval automata, and check Trahtman/Ananichev–Gusev–Volkov slow families.
+3. **Prime-Power Torsion Gaps**: Determine whether $\tau_r^{\mathbb Z} > \max(\tau_r^{\mathbb Q}, \sup_p \tau_r^{\mathbb F_p})$ occurs for some synchronizing DFA.
+4. **Genuinely 3-Site ATG Constructions**: Construct non-uniform or state-compressed 3-site placed tensor networks bypassing `F04`'s word-entropy barrier.
+5. **Analytic Asymptotics of $\rho_2(\mathcal C_n)$**: Determine $\lim_{n\to\infty} n^3(1 - \rho_2(\mathcal C_n))$ rigorously.
