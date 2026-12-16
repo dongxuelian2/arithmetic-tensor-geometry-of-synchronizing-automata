@@ -36,12 +36,26 @@ Every mathematical claim in this repository is explicitly tagged:
 | [`notes/11_arithmetic_lattices_and_padic_torsion.md`](notes/11_arithmetic_lattices_and_padic_torsion.md) | SNF minimal-denominator criterion, infinite degree-1 prime torsion family $\mathcal T_p$, and $n = 5$ Hadamard threshold for pure prime-power torsion. |
 | [`notes/12_information_theory_and_placed_tensors.md`](notes/12_information_theory_and_placed_tensors.md) | Rényi-2 fiber-entropy identity, Jensen $B_2^L$ bound, Shearer/`ENT1–CP1` vs ETG/ATG cone-taps, and state-compressed 3-site tensors. |
 | [`notes/13_bridge_to_prior_cerny_research.md`](notes/13_bridge_to_prior_cerny_research.md) | Rigorous cross-repository bridge to `cerny-direct-attack` (`Problem 4`, `RV26`, `Multiscale Merge Graphs`, `Anchors`, `Figure 3`). |
-| [`failure_logs/`](failure_logs/README.md) | Structured index and 6-part postmortems (`F01`–`F07`) of invalidated routes and structural obstructions. |
-| [`src/`](src/) | Reusable Python modules (`automata.py`, `tensor_krylov.py`, `arithmetic_invariants.py`, `extremal_database.py`, `simplicial_topology.py`, `representation_tropical.py`, `conic_and_torsion.py`) and 16-suite verification (`verify_theorems.py`). |
-| [`experiments/`](experiments/results/SUMMARY_ROUND2.md) | Reproducible experiment runners (`run_all_experiments.py`, `run_round2_experiments.py`) and JSON/Markdown datasets. |
-| [`RESEARCH.md`](RESEARCH.md) | Research programme status across Rounds 1–2 and future priorities. |
+| [`notes/14_unified_incidence_tensor_theory.md`](notes/14_unified_incidence_tensor_theory.md) | **Round 3 Unified Theory**: Filtered Incidence-Transfer System $\mathcal V(\mathcal A; R)$, Pontryagin $\mathbb Q/\mathbb Z$ duality, $\mathfrak S_r$-Stirling decomposition, $t$-adic resolvent $\mathcal G_{\mathcal A}^{(r)}(t)$, & Stanley–Reisner safe-set linearity. |
+| [`notes/15_automaton_arithmetic_tensor_geometry.md`](notes/15_automaton_arithmetic_tensor_geometry.md) | Automaton-native ATG: multi-word orbit tensors $\Delta_{\mathcal A}^{(r)}$, Diagonal Adelic–Rényi-2 Fiber-Entropy Chain, coupled $M_u M_v^T$ rank drops, & Shearer cone taps. |
+| [`notes/16_padic_depth_hierarchy_and_torsion_gaps.md`](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) | **Resolves Open Problem 3**: Exact $n = 6$ pure prime-power threshold (`PurePP_n6`), arbitrary $p$-adic depth $\mathcal P_{p, k}$, $d$-fold phase subdivision $\mathcal T_p^{[d]}$, & support-reduction bound. |
+| [`notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md`](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) | **Resolves Open Problems 6(1) & 8**: Exact $C(n, k)$ sphere-wedge homotopy classification, $\rho_{\text{mix}}(\mathcal C_n)$ two-term asymptotics ($4n$ ratio), nilpotent mixing, & exact $\gamma_2(\mathcal C_n)$. |
+| [`notes/18_extremal_classification_and_cerny_fusion.md`](notes/18_extremal_classification_and_cerny_fusion.md) | Extended Round 3 extremal atlas, cyclic-letter degree-2 Krylov bounds, & `TwoBlock`/`FullCycleSharp` degree-2 safe-set rank separation breaking `Paid-Flag`'s degree-1 barrier. |
+| [`failure_logs/`](failure_logs/README.md) | Structured index and 6-part postmortems (`F01`–`F08`) of invalidated routes and structural obstructions. |
+| [`src/`](src/) | Reusable Python modules (`automata.py`, `tensor_krylov.py`, `arithmetic_invariants.py`, `extremal_database.py`, `simplicial_topology.py`, `representation_tropical.py`, `conic_and_torsion.py`, `unified_incidence.py`, `automaton_atg.py`) and 24-suite verifier (`verify_theorems.py`). |
+| [`experiments/`](experiments/results/SUMMARY_ROUND3.md) | Reproducible experiment runners (`run_all_experiments.py`, `run_round2_experiments.py`, `run_round3_experiments.py`) and JSON/Markdown datasets. |
+| [`RESEARCH.md`](RESEARCH.md) | Research programme status across Rounds 1–3 and future priorities. |
 
 ---
+
+## Round 3 Highlights (Unified Theory & Resolved Problems)
+
+### Key Round 3 Proved Results
+- **Unified Filtered Incidence-Transfer System & $t$-Adic Resolvent** ([Note 14 Thms 14.1–14.5](notes/14_unified_incidence_tensor_theory.md)): Unifies forward/backward Tensor-Krylov via $\mathcal F_{a,\le r}^T = \mathcal M_{a,\le r}^*$ and Pontryagin $\mathbb Q/\mathbb Z$ duality, generalizes $\mathfrak S_2$ factorization to the full $\mathfrak S_r$-Stirling-Wedderburn decomposition of $\chi_{A_r}(\lambda)$ and monotone spectral tower $\rho_2 \ge \rho_3 \ge \cdots \ge \rho_n$, embeds tropical distances (`ord_t`) and Markov reset times ($\operatorname{rt} \le \mathbb E[T_{\text{reset}}] \le \mathbf 1^T N_2 \mathbf 1$) inside $\mathcal G_{\mathcal A}^{(r)}(t) = (I - t\mathcal F_{\Sigma, \le r})^{-1}$, embeds safe-set trajectories inside the Stanley–Reisner subspace $\mathcal L_{h-t}(\mathcal A)$, and proves spectral congruence domination $\rho_r(\mathcal A/\sigma) \le \rho_r(\mathcal A)$.
+- **Automaton-Native ATG & Diagonal Adelic–Rényi-2 Chain** ([Note 15 Thms 15.1–15.4](notes/15_automaton_arithmetic_tensor_geometry.md)): Reverses `F05`'s polarity on $h$-safe sets via $\Delta_S^{(3)}(w_1,w_2,w_3) \cong D_3(s)$ (with fiber-alignment boundary logged in `F08`), establishes the unconditional chain $\mathcal D_{\text{arith}}^{(\alpha)}(w) \le \alpha\log(n/|Qw|) \le \alpha(\log n - \frac{1}{2}H_2(w) - \frac{1}{2}\log|Qw|)$, and constructs genuine coupled rank drops $\operatorname{rank}_{\mathbb F_2}(M_0 M_1^T) = 2 < 3 = \operatorname{rank}_{\mathbb Q}$ (`CoupledRankDrop_n6`).
+- **Complete Resolution of Open Problem 3 (All 3 Parts)** ([Note 16 Thms 16.1–16.4](notes/16_padic_depth_hierarchy_and_torsion_gaps.md)): Proves $n = 6$ is the exact sharp threshold for degree-1 pure prime-power torsion (`PurePP_n6`), builds $\mathcal P_{p,k}$ separating $\mathbb Z/p^k\mathbb Z$ from $\mathbb Z/p^{k+1}\mathbb Z$ globally, constructs unbounded linear prime torsion gaps $\tau_1^{\mathbb F_p} - \tau_1^{\mathbb Q} = d \to \infty$ via $d$-fold phase subdivision $\mathcal T_p^{[d]}$ (plus binary witness `BinaryTorsion_n7`), and proves the support-reduction upper bound $\tau_1^{\mathbb F_p} \le \lfloor n/2 \rfloor \tau_1^{\mathbb Q}$.
+- **Complete Resolution of Open Problems 6(1) & 8** ([Note 17 Thms 17.1–17.3](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md)): Classifies all milestone Černý complexes $C(n,k) \simeq \bigvee^m S^{2q-2}$ ($r=0$) or $S^{2q-1}$ ($r \ge 1$), proves $1 - \rho_{\text{mix}}(\mathcal C_n) = \frac{\pi^2}{2(n-1/2)^2} - \frac{\pi^2}{4(n-1/2)^3} + O(n^{-4})$ (ratio $4n$ to $1-\rho_2(\mathcal C_n)$), characterizes $\rho_{\text{mix}} = 0 \iff P_1|_V$ nilpotent, and proves $\gamma_2(\mathcal C_n) = \frac{n-1}{n}\log(1/\rho_2(\mathcal C_n)) \sim \frac{\pi^2}{8n^3}$.
+- **Bidirectional `TwoBlock` Degree-2 Fusion** ([Note 18 §3](notes/18_extremal_classification_and_cerny_fusion.md)): Lifting `Paid-Flag` to degree $2$ inside $\mathcal L_{h-t}(\mathcal A)$ breaks degree-$1$ rank saturation on `TwoBlock(4, 2, 1)` (`rank_deg1 = 8` vs `rank_deg2 = 19`) and `FullCycleSharp(9, 2, 1)` (`5` vs `6`).
 
 ## Round 1 & Round 2 Highlights
 
@@ -62,12 +76,13 @@ Every mathematical claim in this repository is explicitly tagged:
 Requires Python 3.10+ with `numpy`, `scipy`, `sympy`, and `z3-solver` (`z3`).
 
 ```bash
-# Run the 16-suite exact theorem & identity verification suite
+# Run the 24-suite exact theorem & identity verification suite
 py src/verify_theorems.py
 
-# Regenerate Round 1 and Round 2 experimental datasets & summaries
+# Regenerate Round 1, Round 2, and Round 3 experimental datasets & summaries
 py experiments/run_all_experiments.py
 py experiments/run_round2_experiments.py
+py experiments/run_round3_experiments.py
 ```
 
 ---

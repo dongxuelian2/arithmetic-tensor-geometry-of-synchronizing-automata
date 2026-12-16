@@ -1,6 +1,6 @@
 # Theory Index, Dependency Graph & Literature Provenance
 
-This master index catalogs all theorems, propositions, definitions, failure logs, and computational artifacts across Rounds 1 and 2, maps their logical dependencies, documents the Round 1 errata fixes, and strictly classifies every claim by provenance.
+This master index catalogs all theorems, propositions, definitions, failure logs, and computational artifacts across Rounds 1–3, maps their logical dependencies, documents the Round 1–3 errata audits, and strictly classifies every claim by provenance.
 
 ---
 
@@ -43,6 +43,23 @@ This master index catalogs all theorems, propositions, definitions, failure logs
 | `Thm 11.2` | Infinite degree-1 prime torsion family $\mathcal T_p$ ($\tau_1^{\mathbb F_p} > \tau_1^{\mathbb Q}$) | **[Proved Unconditionally]** | New Result (solves Prob. 3(1)) | `Def 3.1` | [Note 11 §2](notes/11_arithmetic_lattices_and_padic_torsion.md) |
 | `Prop 11.3` | Hadamard/SNF $n=5$ threshold for pure prime-power $\{0,1\}$-matrices | **[Proved Unconditionally]** | Classical + Explicit Witness | `Thm 11.1`, Hadamard | [Note 11 §3](notes/11_arithmetic_lattices_and_padic_torsion.md) |
 | `Thm 12.1` | Exact Rényi-2 fiber-entropy identity & Jensen $B_2^L$ bound | **[Proved Unconditionally]** | New Result | `Thm 4.2`, Jensen | [Note 12 §1](notes/12_information_theory_and_placed_tensors.md) |
+| `Thm 14.1` | Filtered Incidence-Transfer adjunction & Pontryagin $\mathbb Q/\mathbb Z$ duality | **[Proved Unconditionally]** | New Unified Result | `Thm 3.1`, `Thm 11.1` | [Note 14 §1](notes/14_unified_incidence_tensor_theory.md) |
+| `Thm 14.2` | $\operatorname{gr}_r(\mathcal F_\Sigma)=B_r$, $\mathfrak S_r$-Stirling decomposition of $A_r$, & spectral tower | **[Proved Unconditionally]** | New Unified Result | `Thm 4.1`, `Thm 9.1` | [Note 14 §2](notes/14_unified_incidence_tensor_theory.md) |
+| `Thm 14.3` | Non-Archimedean $t$-adic resolvent $\mathcal G_{\mathcal A}^{(r)}(t)$, decay rate $\rho_2$, & reset sandwich | **[Proved Unconditionally]** | New Unified Result | `Thm 4.2`, `Thm 10.3` | [Note 14 §3](notes/14_unified_incidence_tensor_theory.md) |
+| `Thm 14.4` | Safe-set forward linearity & Stanley–Reisner subspace $\mathcal L_{h-t}(\mathcal A)$ | **[Proved Unconditionally]** | New Result | `Thm 6.1`, `Thm 14.1` | [Note 14 §4](notes/14_unified_incidence_tensor_theory.md) |
+| `Thm 14.5` | Double morphism functoriality & spectral congruence domination $\rho_r(\mathcal A/\sigma)\le\rho_r(\mathcal A)$ | **[Proved Unconditionally]** | New Result | `Thm 9.4`, `Thm 14.1` | [Note 14 §5](notes/14_unified_incidence_tensor_theory.md) |
+| `Thm 15.1` | Right-Cayley monotonicity & polarity reversal on $\Delta_S^{(3)}(w_1,w_2,w_3)$ | **[Proved Unconditionally]** + **[Conditional]** | New Result | OpenAI ETG/ATG | [Note 15 §1](notes/15_automaton_arithmetic_tensor_geometry.md) |
+| `Thm 15.2` | Diagonal Adelic–Rényi-2 Fiber-Entropy Chain $\mathcal D_{\text{arith}}^{(\alpha)}(w)$ | **[Proved Unconditionally]** + **[Conditional]** | New Result | `Thm 12.1`, SNF | [Note 15 §2](notes/15_automaton_arithmetic_tensor_geometry.md) |
+| `Thm 15.3` | Bipartite fiber-intersection $M_u M_v^T$ adelic bound & coupled modular rank drop | **[Proved Unconditionally]** | New Result | `Prop 1.1`, SNF | [Note 15 §3](notes/15_automaton_arithmetic_tensor_geometry.md) |
+| `Thm 15.4` | Multi-word Shearer half-perimeter & `ENT1–CP1` entropic cone-tap inequalities | **[Proved Unconditionally]** | Synthesis + New Realization | `Note 12 §2` | [Note 15 §4](notes/15_automaton_arithmetic_tensor_geometry.md) |
+| `Thm 16.1` | Exact $n=6$ threshold for degree-1 pure prime-power torsion (`PurePP_n6`) | **[Proved Unconditionally]** | New Result (solves Prob 3(2)) | `Prop 11.3`, Hadamard | [Note 16 §1](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) |
+| `Lem 16.2` & `Thm 16.2` | Arbitrary $p$-adic depth separation hierarchy $\mathcal P_{p,k}$ ($D_{\min}=p^k$) | **[Proved Unconditionally]** | New Result | `Thm 11.1`, `Thm 16.1` | [Note 16 §2](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) |
+| `Thm 16.3` | $d$-Fold phase subdivision $\mathcal T_p^{[d]}$ (unbounded gap $d$) & `BinaryTorsion_n7` | **[Proved Unconditionally]** | New Result (solves Prob 3(3)) | `Thm 11.2`, `Thm 16.2` | [Note 16 §3](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) |
+| `Thm 16.4` | Unconditional support-reduction upper bound $\tau_1^{\mathbb F_p} \le \lfloor n/2 \rfloor \tau_1^{\mathbb Q}$ | **[Proved Unconditionally]** | New Result | `Thm 14.1(2)` | [Note 16 §3](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) |
+| `Lem 17.1` & `Thm 17.1` | Exact homotopy classification of $I_m(P_N)$ and $\mathcal B_{(k-1)n}(\mathcal C_n, 0) = C(n,k)$ | **[Proved Unconditionally]** + Literature | New Proof + Adamaszek/Kozlov (solves Prob 6(1)) | `Thm 6.2`, `Thm 6.3` | [Note 17 §1](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) |
+| `Thm 17.2` | Exact two-term asymptotics of $\rho_{\text{mix}}(\mathcal C_n)$ & $4n$ gap ratio | **[Proved Unconditionally]** | New Result (solves Prob 8(1)) | `Thm 2.4`, `Thm 10.1` | [Note 17 §2](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) |
+| `Thm 17.3` | Nilpotent mixing ($\rho_{\text{mix}}=0 \iff P_1|_V$ nilp.) & exact $\gamma_2(\mathcal C_n) \sim \frac{\pi^2}{8n^3}$ | **[Proved Unconditionally]** | New Result (solves Prob 8(1)–(2)) | `Thm 4.3`, `Thm 10.1` | [Note 17 §3](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) |
+| `Prop 18.1` | Cyclic-orbit degree-2 Krylov bound & `TwoBlock` degree-2 safe-set rank separation | **[Proved Unconditionally]** + **[Computational]** | New Result + Bridge | `Thm 3.4`, `Thm 14.4` | [Note 18 §2–3](notes/18_extremal_classification_and_cerny_fusion.md) |
 
 ---
 
@@ -88,13 +105,40 @@ flowchart TD
     T102 --> T25["Thm 2.5: Border vs Exact R_{r,L} (F03)"]
     T42 --> T121["Thm 12.1: Renyi-2 Entropy & Jensen"]
     T101 --> T73["Thm 7.3: Tropical vs PF Dichotomy"]
+
+    T31 --> U1["Thm 14.1: Filtered Incidence & Pontryagin Duality"]
+    T41 --> U2["Thm 14.2: S_r Stirling & Spectral Tower"]
+    T91 --> U2
+    T103 --> U3["Thm 14.3: t-Adic Resolvent & Reset Sandwich"]
+    T61 --> U4["Thm 14.4: Safe-Set Linearity in L_{h-t}"]
+    T94 --> U5["Thm 14.5: Spectral Congruence Domination"]
+
+    T121 --> A15["Thm 15.1-15.4: Orbit Tensors & Adelic Fiber Chain"]
+    P11 --> A15
+
+    T112 --> P16["Thm 16.1-16.4: n=6 Threshold, P_{p,k}, T_p^[d]"]
+    P113 --> P16
+    U1 --> P16
+
+    T62 --> H17["Thm 17.1: C(n,k) Homotopy Classification"]
+    T63 --> H17
+    T24 --> M17["Thm 17.2-17.3: rho_mix(C_n) & Exact gamma_2"]
+    T43 --> M17
+    T101 --> M17
+    U4 --> E18["Prop 18.1 & TwoBlock Degree-2 Fusion"]
 ```
 
 ---
 
-## 3. Round 1 Audit & Errata Resolved in Round 2
+## 3. Round 1–3 Audit & Errata Resolved
 
-Every Round 1 theorem and proof was re-audited during Round 2; the following four defects were identified and corrected unconditionally:
+Every Round 1 and Round 2 proof was re-audited during Rounds 2–3; the four Round 1 mathematical corrections were resolved in Round 2, and during Round 3:
+- **Publication-Quality Proof Audit**: Cleaned all informal draft phrasing across Notes 06, 07, 09, 10, 11, 12 and Failure Log `F05`; stated Theorem 9.1's $0 \subset \operatorname{Diag} \subset \operatorname{Sym}^2$ upper-triangular filtration directly, tightened Theorem 10.1–10.2 and Theorem 11.2, and verified Proposition 11.3's exact rational solution $M_5^T x = \mathbf 1$ ($2\cdot \mathbf 1 = r_1 + r_2 + r_3 + r_4$).
+- **Empirical Corrections in Round 3**:
+  - Identified that `CPR4` has $\rho_{\text{mix}} = 0$ via a $3 \times 3$ nilpotent Jordan block $(P_1|_V)^3 = 0$ (not $P_1 = \frac{1}{2}J_4$), requiring the nilpotency-check guard in `mixing_spectral_radius()` (`src/representation_tropical.py`).
+  - Proved $\gamma_2(\mathcal C_n) = \frac{n-1}{n}\log(1/\rho_2(\mathcal C_n)) \sim \frac{\pi^2}{8n^3}$ (`Theorem 17.3(2)`), refuting the heuristic $\Theta(n^{-2})$ guess in Round 2 Problem 8.
+
+*(Round 1 errata retained below for historical completeness:)*
 
 1. **Theorem 3.4 Step 5 (`notes/03_tensor_krylov_hierarchy.md`)**: Corrected $a^{-1}(\{n-1\}) = \varnothing$ (previously stated $a^{-1}(\{q\}) = \{q\}$ for all $q \ge 1$) and replaced the erroneous preimage formula $\{b^{-q}(A) : A = w^{-1}(0)\}$ with the exact preimage decomposition: singletons $\{q - t\}$ ($0 \le t \le \min(q - 1, L)$) plus unshifted $\{u^{-1}(0) : |u| \le L - q\}$ (since $(u b^q)^{-1}(\{q\}) = u^{-1}(\{0\})$).
 2. **Theorem 3.5 (`notes/03_tensor_krylov_hierarchy.md`)**: Added the missing sink-SCC intersection hypothesis when inferring $p^e \nmid |u^{-1}(S)|$ from synchronizability (backed by the explicit 3-state non-strongly-connected counterexample $a = [0, 0, 0], b = [0, 2, 1], S = \{1, 2\}$ where $\nu_2(|S|) = 1 > \nu_2(3)$ yet $2 \mid |w^{-1}(S)|$ for all $w$), and added explicit $p^e \mid \binom{|S|}{r}$ and $n \ge 2$ hypotheses in Parts (2)–(3).
@@ -113,4 +157,5 @@ Every Round 1 theorem and proof was re-audited during Round 2; the following fou
 | `F04` | Triangle / sunflower word filtering on $\Sigma^L$ | Blocked ($\Sigma^L$ entropy barrier) | [F04](failure_logs/F04_triangle_sunflower_filtering.md) |
 | `F05` | State-compressed 3-site triple-merge tensor $T_h^{(3)}$ | Blocked (clique rank-1 polarity) | [F05](failure_logs/F05_state_compressed_3site_tensor.md) |
 | `F06` | Simplicial homology of $\mathcal B_{\operatorname{rt}-1}(\mathcal A, q)$ | Invalidated (`AGV_W4..W6` contractible) | [F06](failure_logs/F06_preimage_complex_homology_obstruction.md) |
-| `F07` | Small-$n$ random search for pure $\mathbb Z_p$ vs $\mathbb F_p$ torsion | Blocked at $n \le 4$; $0$ hits at $n \le 6$ | [F07](failure_logs/F07_small_n_pure_prime_power_torsion.md) |
+| `F07` | Small-$n$ random search for pure $\mathbb Z_p$ vs $\mathbb F_p$ torsion | Blocked at $n \le 4$ ($n \le 5$ DFAs); **resolved at $n = 6$** in Note 16 | [F07](failure_logs/F07_small_n_pure_prime_power_torsion.md) |
+| `F08` | Single-site linear isolation of $\Delta_S^{(3)}$ from $\Delta_{\mathcal A}^{(3)}$ | Obstructed without $w_j$-fiber alignment of $S$ | [F08](failure_logs/F08_non_fiber_aligned_orbit_subrank.md) |

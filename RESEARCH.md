@@ -34,10 +34,25 @@ Establish an interconnected, multi-disciplinary mathematical research infrastruc
 
 ---
 
-## Round 3 / Future Priorities
+## Round 3 Status & Milestones — **Completed**
 
-See [`notes/05_conjectures_and_open_problems.md`](notes/05_conjectures_and_open_problems.md) for updated status:
-1. **Reverse-engineer a $n \ge 5$ DFA realization of Proposition 11.3's pure prime-power torsion matrix** (or $r = 2, n \ge 4$) to resolve Open Problem 3(2).
-2. **Test $\sigma_{\mathbb Q}(\mathcal A)$ on Trahtman and Roman maximal-threshold families** and investigate whether $\tau_2^{\mathbb Q}(\mathcal A) \le \binom{n}{2}$ holds universally (Problem 1).
-3. **Complement/diagonal-filtered 3-site or $(p+2)$-site ATG tensors** reversing `F05`'s polarity (Problem 4) and degree-4 SOS / Plücker–Grassmannian bounds for $m = 6$ Avoid-or-Compress (Problems 2 & 7).
-4. **Full homotopy classification of $\mathcal B_L(\mathcal C_n, 0)$** and relative homology $H_*(\Delta^{n-1}, \mathcal B_{\operatorname{rt}-1})$ for $\operatorname{rt} = (n - 1)^2$ extremals (Problem 6).
+### 1. Unified Filtered Incidence-Transfer Theory (`notes/14_unified_incidence_tensor_theory.md`)
+- Established the master system $\mathcal V(\mathcal A; R) = (V_{\le r}(Q; R), \mathcal F_{\Sigma, \le r}, \varepsilon)$ and $t$-adic resolvent $\mathcal G_{\mathcal A}^{(r)}(t) = (I - t\mathcal F_{\Sigma, \le r})^{-1}$, proving exact forward–backward adjunction, Pontryagin $\mathbb Q/\mathbb Z$ torsion duality (`Thm 14.1`), full $\mathfrak S_r$-isotypic Stirling–Wedderburn factorization of $\chi_{A_r}(\lambda)$ & monotone spectral tower (`Thm 14.2`), $t$-adic valuation recovery & expected reset sandwich $\operatorname{rt} \le \mathbb E[T_{\text{reset}}] \le \mathbf 1^T N_2 \mathbf 1$ (`Thm 14.3`), safe-set forward linearity in $\mathcal L_{h-t}(\mathcal A)$ (`Thm 14.4`), and spectral congruence domination $\rho_r(\mathcal A/\sigma) \le \rho_r(\mathcal A)$ (`Thm 14.5`).
+
+### 2. Automaton-Native ATG, $p$-Adic Depth Hierarchy, and Homotopy/Mixing Resolutions (`notes/15`–`17`)
+- **Automaton ATG (`Note 15`)**: Multi-word orbit tensors $\Delta_{\mathcal A}^{(r)}$, Diagonal Adelic–Rényi-2 Fiber-Entropy Chain (`Thm 15.2`), coupled bipartite $M_u M_v^T$ modular rank drop (`Thm 15.3`), multi-word Shearer bounds (`Thm 15.4`), and fiber-alignment boundary (`F08`).
+- **Complete Resolution of Open Problem 3 (`Note 16`)**: Sharp $n = 6$ threshold for degree-1 pure prime-power torsion (`PurePP_n6`, `Thm 16.1`), infinite arbitrary $p$-adic depth family $\mathcal P_{p, k}$ (`Thm 16.2`), $d$-fold phase subdivision $\mathcal T_p^{[d]}$ achieving linear unbounded torsion gap $d = N/(p+2)$ & binary gap-2 witness `BinaryTorsion_n7` (`Thm 16.3`), and support-reduction upper bound $\tau_1^{\mathbb F_p} \le \lfloor n/2 \rfloor \tau_1^{\mathbb Q}$ (`Thm 16.4`).
+- **Complete Resolution of Open Problems 6(1) & 8 (`Note 17`)**: Exact sphere-wedge homotopy classification of $C(n, k)$ (`Lem 17.1`, `Thm 17.1`), two-term asymptotics of $\rho_{\text{mix}}(\mathcal C_n)$ and $4n$ gap ratio (`Thm 17.2`), nilpotent mixing characterization & exact $\gamma_2(\mathcal C_n) \sim \frac{\pi^2}{8n^3}$ (`Thm 17.3`).
+
+### 3. Bidirectional Černý Fusion, Infrastructure & Verification (`notes/18`, `src/`, `experiments/`)
+- Extended `src/` with `unified_incidence.py`, `automaton_atg.py`, and new constructors in `extremal_database.py` (31-automaton atlas); expanded `src/verify_theorems.py` to **24 exact verification suites**; added `experiments/run_round3_experiments.py`; audited all Round 1–3 proofs for publication quality; and demonstrated degree-2 safe-set rank separation (`rank_deg1 = 8` vs `rank_deg2 = 19`) on `TwoBlock(4, 2, 1)`.
+
+---
+
+## Round 4 / Open Priorities
+
+See [`notes/05_conjectures_and_open_problems.md`](notes/05_conjectures_and_open_problems.md):
+1. **Stanley–Reisner Degree-2 + Plücker–Grassmannian Bounds for Problem 4 ($m \ge 6$)** (`Problems 2 & 7`).
+2. **Complete Extremal Classification via $\sigma_{\mathbb Q}(\mathcal A)$ and Relative Homology $H_*(\Delta^{n-1}, \mathcal B_{\operatorname{rt}-1})$** (`Problems 1 & 6(2)`).
+3. **Closed-form Expected Reset Time $\mathbb E[T_{\text{reset}}(\mathcal C_n)]$ & Universal $(1 - \rho_2)^{-1}$ Spectral-Gap Bounds** (`Problem 9`).
+4. **Entropic Cone-Tap Bounds Without Fiber Alignment (`Note 15` / `F08`) & Binary Pure Prime-Power Torsion (`Problem 3(2)` binary sub-question)**.
