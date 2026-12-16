@@ -79,7 +79,7 @@ $$\log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda} = -\log\left(\frac{1}{q}\sum_{j=1}
 Summing over all primes $p$ and applying the fundamental theorem of arithmetic $\sum_p \operatorname{ord}_p(\Delta)\log p = \log \Delta$ yields
 $$\sum_p \log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda} \le \frac{\lambda}{q}\log \Delta \le \lambda \log \|T\|_F - \frac{\lambda}{2}\log q. \qquad \square$$
 
-*Remark.* For $T = \sqrt{\text{diag}} = I_q$, the LHS is $0$ and the sharpened RHS is $\lambda \log\sqrt{q} - \frac{\lambda}{2}\log q = 0$ (equality!), whereas OpenAI's eq. (1.1) gives $\frac{\lambda}{2}\log q > 0$ slack. Verified numerically in `src/verify_theorems.py`.
+*Remark.* For $T = I_q$, the LHS is $0$ and the sharpened RHS is $\lambda \log\sqrt{q} - \frac{\lambda}{2}\log q = 0$ (equality!), whereas OpenAI's eq. (1.1) gives $\frac{\lambda}{2}\log q > 0$ slack. Verified numerically in `src/verify_theorems.py`.
 
 ---
 
@@ -92,7 +92,7 @@ Let $\mathcal A = (Q, \Sigma, \delta)$ be a complete deterministic finite automa
 | Word-indexed transition tensor $\mathcal T_{\mathcal A}^{(L)}$ | $\sum_{w \in \Sigma^L} M_w \otimes e_w$ | $x_{\text{in}}, x_{\text{out}}, x_{\text{word}}$ (triangle) | Entries in $\{0,1\} \subset \mathbb Z$. Any integral map at $x_{\text{word}}$ forms linear combinations $\sum_w c_w M_w$. |
 | Length-$\le L$ transition tensor $\mathcal T_{\mathcal A}^{(\le L)}$ | $\sum_{|w|\le L} M_w \otimes e_w$ | $x_{\text{in}}, x_{\text{out}}, x_{\text{word}}$ | Integrally projects onto $\mathcal L_{\le L}(\mathcal A) = \mathbb Z\text{-span}\{M_w : |w|\le L\}$. |
 | Shared-word transfer operator $A_r^L$ | $\sum_{w \in \Sigma^L} M_w^{\otimes r}$ | $r$ input sites & $r$ output sites | $2r$-tensor with nonnegative integer entries; $\|A_r^L\|_F \le k^L n^{r/2}$. |
-| Common-word state-output tensor $R_{r, L}$ | $\sum_{w \in \Sigma^L} \mathbf 1^{\otimes r} \dots$? Wait: $\sum_{q_1,\dots,q_r} \sum_w e_{q_1}\otimes\cdots\otimes e_{q_r}\otimes e_{\delta(q_1,w)}\otimes\cdots$ or $R_{r,L} = \sum_{w\in\Sigma^L} (M_w^T \mathbf 1)$? Specifically: $\sum_{w \in \Sigma^L} \sum_{q \in Q} \chi_{w^{-1}(q)}^{\otimes r} \otimes e_q$ | $r$ preimage sites $x_1, \dots, x_r$ and $1$ target site $y$ | Integral $\{0,1\}$-entries; contracting at $y$ with $e_q$ extracts $\sum_{w \in \Sigma^L} \chi_{w^{-1}(q)}^{\otimes r}$. |
+| Common-word state-output tensor $R_{r, L}$ | $\sum_{w \in \Sigma^L} \sum_{q \in Q} \chi_{w^{-1}(q)}^{\otimes r} \otimes e_q$ | $r$ preimage sites $x_1, \dots, x_r$ and $1$ target site $y$ | Integral $\{0,1\}$-entries; contracting at $y$ with $e_q$ extracts $\sum_{w \in \Sigma^L} \chi_{w^{-1}(q)}^{\otimes r}$. |
 | Co-synchronization matrix $C_{2, L}$ | $\sum_{w \in \Sigma^L} M_w^T M_w$ | 2 sites at distance 1 | Symmetric PSD integer matrix; $(C_{2,L})_{ij} = \#\{w \in \Sigma^L : \delta(i,w) = \delta(j,w)\}$. |
 | Exterior-square transfer $\mathcal E_r^L$ | $\sum_{w \in \Sigma^L} (\bigwedge^r M_w)^{\otimes 2}$ | 2 pairs of $\binom{n}{r}$-dim sites | Signs cancel in $(\bigwedge^r M_w)^{\otimes 2}$, yielding a nonnegative diagonal subsystem $B_r^L$ (Note 04). |
 

@@ -26,9 +26,8 @@ Notice why $\tau_2^{\mathbb Q}(\mathcal C_n, 0) = \binom{n}{2}$ falls short of $
 $$K_L^{(r), +}(\mathcal A, q) := \operatorname{cone}\bigl\{\chi_{w^{-1}(q)}^{\otimes r} : |w| \le L\bigr\} \subset \mathbb R_{\ge 0}^{n^r},$$
 or more generally by the **completely positive / sum-of-squares cone**?
 
-**Observation 5.1 [Proved Unconditionally] (Conic Obstruction on $\mathcal C_n$).**
-Even at degree $r = 2$, $\mathbf 1^{\otimes 2} \notin K_L^{(2), +}(\mathcal C_n, 0)$ for ALL $L < (n - 1)^2$! Indeed, for any proper subset $A \subsetneq Q$, the linear functional $\Psi_+(X) := \langle J_n - (n - 1) I_n, X \rangle$? Wait: $\Phi_{n-1}(\chi_A^{\otimes 2}) = |A|(|A| - (n - 1)) \le 0$ for ALL $|A| \le n - 1$ (since $|A| \ge 0$ and $|A| - (n - 1) \le 0$)! Meanwhile $\Phi_{n-1}(\mathbf 1^{\otimes 2}) = n(n - (n - 1)) = n > 0$!
-Wait—that holds for **EVERY** synchronizing automaton on $n$ states, because any $A \subsetneq Q$ has $|A| \le n - 1$, so $\Phi_{n-1}(\chi_A^{\otimes 2}) = |A|(|A| - n + 1) \le 0$, proving $\tau_2^+(\mathcal A, q) = \operatorname{rt}_q(\mathcal A)$ trivially!
+**Observation 5.1 [Proved Unconditionally] (Universal Conic Obstruction).**
+For **every** synchronizing automaton $\mathcal A$ on $n$ states and every $q \in Q$, $\mathbf 1^{\otimes 2} \notin K_L^{(2), +}(\mathcal A, q)$ for all $L < \operatorname{rt}_q(\mathcal A)$. Indeed, for any proper subset $A \subsetneq Q$, $|A| \le n - 1$ implies $\Phi_{n-1}(\chi_A^{\otimes 2}) = |A|(|A| - (n - 1)) \le 0$, whereas $\Phi_{n-1}(\mathbf 1^{\otimes 2}) = n > 0$, forcing $\tau_2^+(\mathcal A, q) = \operatorname{rt}_q(\mathcal A)$.
 *Better question*: Define the **fractional conic hitting time** $\tau_{r, \epsilon}^+(\mathcal A, q)$ to be the smallest $L$ such that $\mathbf 1_{\le r} - \epsilon (\dots)$ lies in $K_L^{(r), +}$, OR study the **SDP / non-negative rank of the dual cone** separated by $\Phi_k$ at intermediate sizes $k$ (extending Theorem 3.5(3)). Can semidefinite / conic relaxations of $K_L^{(2), +}$ prove subcubic upper bounds on subset extension without falling back to the trivial $\binom{n+1}{2} - 1$ dimension bound?
 
 ---
