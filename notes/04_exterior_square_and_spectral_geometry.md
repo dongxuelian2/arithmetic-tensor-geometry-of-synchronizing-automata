@@ -43,25 +43,30 @@ In the standard basis $\{e_S : |S| = r\}$, every column of $\bigwedge^r M_w$ is 
 
 Recall the co-synchronization matrix $C_{2, L} = \sum_{w \in \Sigma^L} M_w^T M_w \in \mathbb Z^{n \times n}$. Notice that $(C_{2, L})_{i, j} = \#\{w \in \Sigma^L : \delta(i, w) = \delta(j, w)\}$ counts words merging $i$ and $j$, so:
 - $\operatorname{Tr}(C_{2, L}) = n k^L$, while $\mathbf 1^T C_{2, L} \mathbf 1 = \sum_{w \in \Sigma^L} \sum_{q \in Q} f_q(w)^2 = n^2 k^L - 2 \mathbf 1^T B_2^L \mathbf 1$.
-- Every off-diagonal entry satisfies $k^L - (C_{2, L})_{i, j} = \mathbf 1^T B_2^L e_{\{i, j\}} \le (\text{const}) (k \rho_2)^L$.
+- Every off-diagonal entry satisfies $k^L - (C_{2, L})_{i, j} = \mathbf 1^T B_2^L e_{\{i, j\}} \le C L^{m - 1} (k \rho_2)^L$, where $m \le \binom{n}{2}$ is the maximal Jordan block size of $B_2$ on the spectral circle $|\lambda| = k\rho_2$ (and $C > 0$ is a constant independent of $L$).
 
 When $\det(C_{2, L}) \ne 0$, the product of the Smith invariant factors $d_1 \mid \cdots \mid d_n$ of $C_{2, L}$ is $|\det C_{2, L}|$, so the arithmetic-geometric comparison between Frobenius norm and determinant (Theorem 1.1 / Proposition 1.1) motivates the **adelic slope gap**:
 $$\gamma_2(\mathcal A) := \liminf_{L \to \infty} \frac{1}{L}\left(\log \|C_{2, L}\|_F - \frac{1}{n}\log |\det C_{2, L}|\right).$$
 
 **Theorem 4.3 [Proved Unconditionally] (Adelic Slope Gap Criterion).**
+Let $\mathcal A = (Q, \Sigma, \delta)$ be a complete DFA on $n \ge 2$ states with $|\Sigma| = k \ge 1$.
 1. If $\mathcal A$ is a permutation automaton (every $a \in \Sigma$ is bijective), then $C_{2, L} = k^L I_n$ for all $L \ge 0$, so $\det(C_{2, L}) = k^{nL}$, $\|C_{2, L}\|_F = \sqrt{n} k^L$, and $\gamma_2(\mathcal A) = 0$.
-2. If $\mathcal A$ is synchronizing and $C_{2, L}$ is nonsingular for sufficiently large $L$ (for instance, whenever $\mathcal A$ has at least one permutation letter, by Theorem 2.5(1)), then
+2. If $\mathcal A$ is synchronizing and $C_{2, L}$ is nonsingular for sufficiently large $L$ (for instance, whenever $\mathcal A$ has at least one permutation letter, by Theorem 2.5(1)), then $\rho_2(\mathcal A) > 0$ and
    $$\gamma_2(\mathcal A) \ge \frac{n - 1}{n}\log\frac{1}{\rho_2(\mathcal A)} > 0.$$
 
 *Proof.*
 1. Immediate from $M_w^T M_w = I_n$ for every $w \in \Sigma^L$.
-2. Write $C_{2, L} = k^L J_n - \Delta_L$, where $J_n = \mathbf 1 \mathbf 1^T$ is the all-ones matrix and $(\Delta_L)_{i, j} = \#\{w \in \Sigma^L : \delta(i, w) \ne \delta(j, w)\}$ for $i \ne j$ (and $0$ on the diagonal). Since $\Delta_L$ has nonnegative entries and $\sum_{i < j} (\Delta_L)_{i, j} = \mathbf 1^T B_2^L \mathbf 1 = O\bigl((k\rho_2)^L\bigr)$, we have $\|\Delta_L\|_2 \le \|\Delta_L\|_F = O\bigl((k\rho_2)^L\bigr)$.
-   Because $k^L J_n$ has one eigenvalue $n k^L$ and $(n - 1)$ eigenvalues equal to $0$, Weyl's eigenvalue perturbation theorem for symmetric matrices bounds the singular values (eigenvalues) $\lambda_1 \ge \cdots \ge \lambda_n > 0$ of $C_{2, L}$ by:
-   $$\lambda_1(C_{2, L}) \le n k^L + \|\Delta_L\|_2 = O(k^L), \qquad \lambda_j(C_{2, L}) \le \|\Delta_L\|_2 = O\bigl((k\rho_2)^L\bigr) \quad (2 \le j \le n).$$
-   Multiplying gives
-   $$|\det C_{2, L}| = \prod_{j=1}^n \lambda_j(C_{2, L}) \le O(1) \cdot k^L \cdot (k\rho_2)^{(n-1)L} = O(1) \cdot k^{nL} \rho_2^{(n-1)L}.$$
-   Meanwhile $\|C_{2, L}\|_F \ge \lambda_1(C_{2, L}) \ge \frac{1}{n}\mathbf 1^T C_{2, L} \mathbf 1 \sim n k^L$. Therefore
-   $$\frac{1}{L}\left(\log \|C_{2, L}\|_F - \frac{1}{n}\log|\det C_{2, L}|\right) \ge \frac{1}{L}\left(\log(n k^L - o(k^L)) - \log(k^L \rho_2^{\frac{n-1}{n}L}) - O(1)\right) \to \frac{n-1}{n}\log\frac{1}{\rho_2(\mathcal A)}. \quad \square$$
+2. First observe that nonsingularity of $C_{2, L}$ for large $L$ forces $\rho_2(\mathcal A) > 0$: if $\rho_2(\mathcal A) = 0$, then the $\binom{n}{2} \times \binom{n}{2}$ matrix $B_2$ is nilpotent, so $B_2^L = 0$ for all $L \ge \binom{n}{2}$. Hence every word of length $L \ge \binom{n}{2}$ merges every pair of states, giving $C_{2, L} = k^L J_n$ of rank $1 < n$, a contradiction.
+   Now write $C_{2, L} = k^L J_n - \Delta_L$, where $J_n = \mathbf 1 \mathbf 1^T$ is the all-ones matrix and $(\Delta_L)_{i, j} = \#\{w \in \Sigma^L : \delta(i, w) \ne \delta(j, w)\}$ for $i \ne j$ (and $0$ on the diagonal). Let $m \le \binom{n}{2}$ be the maximal Jordan block size of $B_2$ associated with eigenvalues of modulus $k\rho_2(\mathcal A) > 0$. By the Jordan normal form of $B_2^L$, there exists a constant $C_1 > 0$ (independent of $L$) such that for all $L \ge 1$,
+   $$\sum_{i < j} (\Delta_L)_{i, j} = \mathbf 1^T B_2^L \mathbf 1 \le C_1 L^{m - 1} (k\rho_2)^L.$$
+   Because $\Delta_L$ is symmetric with zero diagonal and nonnegative entries, $\|\Delta_L\|_2 \le \|\Delta_L\|_F \le \sqrt{2}\sum_{i < j} (\Delta_L)_{i, j} \le \sqrt{2} C_1 L^{m - 1} (k\rho_2)^L$.
+   Since $k^L J_n$ is real symmetric with eigenvalues $(n k^L, 0, \dots, 0)$, Weyl's eigenvalue perturbation theorem for symmetric matrices bounds the eigenvalues $\lambda_1 \ge \cdots \ge \lambda_n > 0$ of $C_{2, L}$ by:
+   $$\lambda_1(C_{2, L}) \le n k^L + \|\Delta_L\|_2 = n k^L \bigl(1 + O(L^{m - 1}\rho_2^L)\bigr), \qquad \lambda_j(C_{2, L}) \le \|\Delta_L\|_2 \le \sqrt{2} C_1 L^{m - 1} (k\rho_2)^L \quad (2 \le j \le n).$$
+   Multiplying gives (for sufficiently large $L$)
+   $$|\det C_{2, L}| = \prod_{j=1}^n \lambda_j(C_{2, L}) \le C_2\, L^{(n - 1)(m - 1)} k^{nL} \rho_2^{(n - 1)L}$$
+   for a constant $C_2 > 0$ independent of $L$. Meanwhile, $\|C_{2, L}\|_F \ge \lambda_1(C_{2, L}) \ge \frac{1}{n}\mathbf 1^T C_{2, L} \mathbf 1 = n k^L - \frac{2}{n}\mathbf 1^T B_2^L \mathbf 1 = n k^L \bigl(1 - O(L^{m - 1}\rho_2^L)\bigr)$. Therefore,
+   $$\frac{1}{L}\left(\log \|C_{2, L}\|_F - \frac{1}{n}\log|\det C_{2, L}|\right) \ge \frac{n - 1}{n}\log\frac{1}{\rho_2(\mathcal A)} - \frac{(n - 1)(m - 1)\log L + O(1)}{n L} \longrightarrow \frac{n - 1}{n}\log\frac{1}{\rho_2(\mathcal A)}$$
+   as $L \to \infty$, since $\frac{\log L}{L} \to 0$ and $\rho_2(\mathcal A) < 1$ (Theorem 4.1(3)). $\square$
 
 ---
 
