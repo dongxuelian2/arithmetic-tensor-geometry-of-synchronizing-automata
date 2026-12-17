@@ -1,0 +1,32 @@
+{
+  "binary_3way_drop_n6": {
+    "rt": 2,
+    "SNF_F1": [
+      1,
+      1,
+      4
+    ],
+    "pair_0_01_SNF": [
+      1,
+      1
+    ]
+  },
+  "quaternary_3way_drop_n4": {
+    "rt": 2,
+    "SNF_F1": [
+      1,
+      1,
+      2
+    ]
+  },
+  "ingleton_violator_n4": {
+    "Ing": -0.12255624891826566,
+    "violated": true,
+    "H_all": 2.0
+  },
+  "renyi2_shearer_slack_n9": -0.34263029867840755,
+  "D_arith_16state": {
+    "D1_a": 0.16251892949777494,
+    "D1_ab": 0.10227884912041825
+  }
+}

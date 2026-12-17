@@ -49,10 +49,22 @@ Establish an interconnected, multi-disciplinary mathematical research infrastruc
 
 ---
 
-## Round 4 / Open Priorities
+## Round 4 Status & Milestones — **Completed**
 
-See [`notes/05_conjectures_and_open_problems.md`](notes/05_conjectures_and_open_problems.md):
-1. **Stanley–Reisner Degree-2 + Plücker–Grassmannian Bounds for Problem 4 ($m \ge 6$)** (`Problems 2 & 7`).
-2. **Complete Extremal Classification via $\sigma_{\mathbb Q}(\mathcal A)$ and Relative Homology $H_*(\Delta^{n-1}, \mathcal B_{\operatorname{rt}-1})$** (`Problems 1 & 6(2)`).
-3. **Closed-form Expected Reset Time $\mathbb E[T_{\text{reset}}(\mathcal C_n)]$ & Universal $(1 - \rho_2)^{-1}$ Spectral-Gap Bounds** (`Problem 9`).
-4. **Entropic Cone-Tap Bounds Without Fiber Alignment (`Note 15` / `F08`) & Binary Pure Prime-Power Torsion (`Problem 3(2)` binary sub-question)**.
+### 1. Parallel Step 5 Research Architecture & Tracked Errata Repair
+- Built [`tools/step5_orchestrator.py`](tools/step5_orchestrator.py) with adaptive concurrency and effort control; executed `128` parallel Step 5 research/audit workers (`48` Wave 1 + `80` Wave 2, `153.3976 / 1000.00 CNY` quota used), independently verified every output via Python/SymPy scripts (catching and discarding `30` hallucinations before promotion), and applied surgical errata fixes across `notes/02, 03, 06–09, 14–18` and `failure_logs/F08`.
+
+### 2. Unified Theorem-Transfer Architecture & Unconditional Breakthroughs (`notes/19`–`24`)
+- **Six Bidirectional Theorem-Transfer Bridges (`Note 19`)**: Augmented rank-drop criterion (`Thm 19.2`), Hochster–Fröberg multigraded Betti transfer (`Thm 19.3`), $t$-adic pair-moment bounds (`Thm 19.4`), and exact pushforward/pullback categorical boundaries (`Thm 19.1`).
+- **Exact Reset Dynamics, Spectral Tower & Control (`Note 20`)**: Resolved **Open Problem 9(1)** unconditionally ($\mathbb E[T_{\text{reset}}(\mathcal C_n)] = \frac{2}{3}(n-1)(n+1)(2n-3)$ via cyclic-gap additivity), proved $\mathrm{AGV}\_W_n$–$\mathcal C_n$ reset duality ($\frac{1}{2}\mathbb E[T^{\mathcal C_n}(S)] + 1 \in \mathbb Z$), upgraded `Thm 17.3(2)` ($-\Delta_*|_V \succ 0$ & exact $\gamma_2(\mathcal C_n)$) to all $n \ge 3$ via Schoenberg CND, resolved **Open Problem 9(2)** via binary SC family $\widehat A_m$ (`(1-rho_2)^{-1} >= 2^{floor((n-1)/2)}`), constructed instantaneous-mixing binary SC family $M_n$ ($\rho_{\mathrm{mix}} = \rho_2 = 0$), and derived the anisotropic Dirichlet PDE $L_r \phi = 16 c_r \phi$ for $\rho_r(\mathcal C_n)$.
+- **Arithmetic Torsion Theory 2.0 (`Note 21`)**: Built global torsion family $\mathcal G_p$ ($n=p+2$), refuted $n_{\min}(p)=p+2$ via $\mathcal A_7$ ($n=7$), realized the $F_7^- \to F_7$ matroid deletion minor, proved $n=4, r=2$ exhaustive impossibility (`8,192` matrices, `0` hits), constructed minimal $n=5, r=2$ global pure $2$-power DFA `deg2_pure_pp_n5` and first binary pure $2$-power DFAs `binary_pure_pp_n7` & SC `binary_pure_pp_n8`, proved $\tau_1^{\mathbb F}(\mathcal A, q) \le n - 1$, and constructed Artinian $\mathbb Q \times \mathbb F_2$ & forward safe-set torsion (`SNF = [1^6, 2]`) examples.
+- **Automaton-Native Multi-Site ATG 2.0 (`Note 22`)**: Proved Frobenius collision monotonicity, three verified linear/difference bypasses of `F08`, first binary SC pure 3-way mod-2 drop `binary_3way_rankdrop_n6`, Rényi-2 Shearer counterexamples, and 4-word Ingleton violation `ingleton_violator_n4`.
+- **Deep Černý Fusion, Complexity & Lean 4 Blueprints (`Notes 23–24`)**: Rank-$n$ constant-size reduction in $\operatorname{Ann}_{\le 2}(R_t)$, Lasserre SOS / Lovász $\vartheta$ separation, fixed-$r$ $\mathrm{PTIME}$ classification, Lean 4 blueprints, `src/theorem_transfer.py`, 45-DFA Round 4 atlas, and **36-suite** exact verifier (`src/verify_theorems.py`).
+
+---
+
+## Round 5 / Next Priorities
+
+1. **Wave 3 Adversarial Audit of Notes 19–24**: Dispatch the planned 24-worker adversarial Step 5 audit over `notes/19`–`24` and patched Round 1–3 notes.
+2. **Formal Compilation & High-Speed Search**: Compile Lean 4 Blueprints 1–4 against Mathlib; add fast C++/SAT/SMT search engines for `Problem 4` ($m \ge 6$), `Problem 1` / `Conjecture 5.1`, and minimal binary degree-2 pure prime-power DFAs.
+3. **Analytic Higher Spectral Tower Law**: Prove $c_r = \binom{r+1}{3}\frac{\pi^2}{8}$ from the Dirichlet operator $L_r$ on $\Delta_{r-1}$ for $r \ge 4$, and close the exact subset variance polynomial $\operatorname{Var}(T_{\text{reset}}(\mathcal C_n))$ for all $n \ge 10$.

@@ -6,7 +6,7 @@
 ---
 
 ## 1. Original Idea & Mathematical Motivation
-In `F05`, state-compressed indicator tensors $T_h^{(3)}$ failed because independent cliques produced rank-1 $\mathbf 1_S^{\otimes 3}$. To reverse polarity, Note 15 introduced the **3-site Multi-Word Orbit Tensor** $\Delta_{\mathcal A}^{(3)}(w_1, w_2, w_3) = \sum_{x \in Q} e_{x w_1} \otimes e_{x w_2} \otimes e_{x w_3}$, whose restriction $\Delta_S^{(3)}(w_1, w_2, w_3)$ to any $h$-safe $s$-set $S \in \Delta_h(\mathcal A)$ ($|w_j| \le h$) is isomorphic to the maximal shared diagonal $D_3(s) = \sum_{j=1}^s e_j^{\otimes 3}$ (`Theorem 15.1(2)`).
+In `F05`, state-compressed indicator tensors $T_h^{(3)}$ failed because independent cliques produced rank-1 $\mathbf 1_S^{\otimes 3}$. To reverse polarity, Note 15 introduced the **3-site Multi-Word Orbit Tensor** $\Delta_{\mathcal A}^{(3)}(w_1, w_2, w_3) = \sum_{x \in Q} e_{x w_1} \otimes e_{x w_2} \otimes e_{x w_3}$, whose restriction $\Delta_S^{(3)}(w_1, w_2, w_3)$ to any $h$-safe $s$-set $S \in \Delta_h(\mathcal A)$ ($|w_j| \le h$) is a **generalized diagonal tensor** of diagonal subrank $s$ (isomorphic to $D_3(s) = \sum_{j=1}^s e_j^{\otimes 3}$ along independent mode bijections $w_j|_S^{-1}$, `Theorem 15.1(2)`).
 
 A natural hope was that **every** $h$-safe $s$-set $S$ inside $\mathcal A$ could therefore be isolated from $\Delta_{\mathcal A}^{(3)}(w_1, w_2, w_3)$ via single-site linear restrictions $f_1 \otimes f_2 \otimes f_3$ to certify geometric price $H(\Delta_{\mathcal A}^{(3)}(w_1, w_2, w_3)) \ge \frac{3}{2}\log s$.
 
@@ -25,5 +25,8 @@ For each state $x \in Q \setminus S$, its images $(x w_1, x w_2, x w_3)$ can col
 ## 5. Diagnosis of Failure & New Mathematical Insights Extracted
 `Theorem 15.1(2)` holds **intrinsically** on $\Delta_S^{(3)}(w_1, w_2, w_3)$, and lifts to $\Delta_{\mathcal A}^{(3)}(w_1, w_2, w_3)$ whenever at least one site $j$ separates $S$ from $Q \setminus S$ ($S w_j \cap (Q \setminus S) w_j = \varnothing$, i.e. $S$ is $w_j$-fiber-aligned—automatic if $w_j$ is a permutation letter, or if $S$ is a preimage union!). Without fiber alignment, $(Q \setminus S)$-contributions interfere with $S$ under single-site linear restrictions.
 
-## 6. Additional Conditions Under Which the Route May Revive
-- Include at least one **permutation / injective-on-$S$ separating** word (or restrict to fiber-aligned unions $S = w_j^{-1}(T)$) when extracting $\Delta_S^{(3)}$ from $\Delta_{\mathcal A}^{(3)}$, or pass to the **entropic cone-tap / Shearer functional** (`Theorem 15.4`), which requires no single-site linear isolation and directly recovers `ENT1–CP1` unconditionally.
+## 6. Additional Conditions Under Which the Route May Revive (Round 4 Bypasses — Note 22)
+- **Three Verified F08 Bypasses (`Note 22 Theorem 22.2`):**
+  1. **Permutation-site fiber-alignment:** Including at least one **permutation / injective-on-$S$ separating** word (or restricting to fiber-aligned preimage unions $S = w_j^{-1}(T)$) isolates $\Delta_S^{(3)}$ cleanly from $\Delta_{\mathcal A}^{(3)}$.
+  2. **Non-fiber-aligned linear isolation via $\mathbb Z$-flattening / complementary-word difference:** Even when $(Q \setminus S)w_j \subseteq S w_j$ holds at every site $j$, replacing coordinate indicators by linear differences across contrasting word triples `(w_1, w_2, w_3)` or mode-$1$ flattenings cancels the $Q \setminus S$ interference directly inside $\mathbb Z$ (verified in `Note 22`!).
+  3. **Entropic Shearer & Rényi-2 Submodularity (`Theorem 15.4` & `Note 22`):** The Shearer/Shannon entropic inequalities bypass single-site linear isolation completely under `ENT1–CP1`, while noting that Rényi-$2$ entropy $H_2$ does **not** obey Shearer/submodularity universally (`Note 22 Theorem 22.3`).

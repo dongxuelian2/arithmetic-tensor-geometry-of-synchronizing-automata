@@ -41,10 +41,25 @@ Every mathematical claim in this repository is explicitly tagged:
 | [`notes/16_padic_depth_hierarchy_and_torsion_gaps.md`](notes/16_padic_depth_hierarchy_and_torsion_gaps.md) | **Resolves Open Problem 3**: Exact $n = 6$ pure prime-power threshold (`PurePP_n6`), arbitrary $p$-adic depth $\mathcal P_{p, k}$, $d$-fold phase subdivision $\mathcal T_p^{[d]}$, & support-reduction bound. |
 | [`notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md`](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) | **Resolves Open Problems 6(1) & 8**: Exact $C(n, k)$ sphere-wedge homotopy classification, $\rho_{\text{mix}}(\mathcal C_n)$ two-term asymptotics ($4n$ ratio), nilpotent mixing, & exact $\gamma_2(\mathcal C_n)$. |
 | [`notes/18_extremal_classification_and_cerny_fusion.md`](notes/18_extremal_classification_and_cerny_fusion.md) | Extended Round 3 extremal atlas, cyclic-letter degree-2 Krylov bounds, & `TwoBlock`/`FullCycleSharp` degree-2 safe-set rank separation breaking `Paid-Flag`'s degree-1 barrier. |
+| [`notes/19_unified_theorem_transfer_theory.md`](notes/19_unified_theorem_transfer_theory.md) | **Round 4 Theorem-Transfer Architecture**: Categorical naturality boundaries, 6 cross-branch bridges, augmented rank-drop criterion, Hochster–Fröberg Betti transfer, & $t$-adic pair moments. |
+| [`notes/20_exact_reset_dynamics_spectral_tower_and_control.md`](notes/20_exact_reset_dynamics_spectral_tower_and_control.md) | **Resolves Problem 9(1)–(2) & `Thm 17.3(2)`**: Universal cyclic-gap $\mathbb E[T_{\text{reset}}(\mathcal C_n)]$, `AGV_W_n` duality, all-$n$ Schoenberg $-\Delta_*\|_V \succ 0$, `W11` binary SC $\Omega(2^{n/2})$ gap, $M_n$ instantaneous mixing, & Dirichlet spectral tower $L_r$. |
+| [`notes/21_arithmetic_torsion_theory_2_0.md`](notes/21_arithmetic_torsion_theory_2_0.md) | **Arithmetic Torsion 2.0**: Global $\mathcal G_p$ & $\mathcal A_7$, $F_7^-\to F_7$ minor, exhaustive $n=4,r=2$ no-go, minimal $n=5,r=2$ & binary `b7`/`b8` pure $2$-power DFAs, $\tau_1^{\mathbb F} \le n-1$, Artinian CE, & Fano forward torsion. |
+| [`notes/22_automaton_native_multi_site_atg_2_0.md`](notes/22_automaton_native_multi_site_atg_2_0.md) | **Multi-Site ATG 2.0**: Frobenius monotonicity fix, 3 `F08` linear bypasses, binary SC 3-way mod-2 drop (`V52`), Rényi-2 Shearer CE, & 4-word Ingleton violation (`V56`). |
+| [`notes/23_cerny_fusion_extremal_and_complexity.md`](notes/23_cerny_fusion_extremal_and_complexity.md) | **Deep Černý Fusion & Complexity**: Rank-$n$ constant-size reduction in $\operatorname{Ann}_{\le 2}(R_t)$, Lasserre SOS / Lovász $\vartheta$, repaired `Prop 18.1`, & fixed-$r$ $\mathrm{PTIME}$ classification. |
+| [`notes/24_lean4_formalization_blueprints_and_round4_audit.md`](notes/24_lean4_formalization_blueprints_and_round4_audit.md) | Lean 4 / Mathlib formalization blueprints & master Round 4 errata / 128-worker catch-and-refute registry. |
 | [`failure_logs/`](failure_logs/README.md) | Structured index and 6-part postmortems (`F01`–`F08`) of invalidated routes and structural obstructions. |
-| [`src/`](src/) | Reusable Python modules (`automata.py`, `tensor_krylov.py`, `arithmetic_invariants.py`, `extremal_database.py`, `simplicial_topology.py`, `representation_tropical.py`, `conic_and_torsion.py`, `unified_incidence.py`, `automaton_atg.py`) and 24-suite verifier (`verify_theorems.py`). |
-| [`experiments/`](experiments/results/SUMMARY_ROUND3.md) | Reproducible experiment runners (`run_all_experiments.py`, `run_round2_experiments.py`, `run_round3_experiments.py`) and JSON/Markdown datasets. |
-| [`RESEARCH.md`](RESEARCH.md) | Research programme status across Rounds 1–3 and future priorities. |
+| [`src/`](src/) | Reusable Python modules (incl. `theorem_transfer.py` & 45-DFA `extremal_database.py`) and **36-suite** exact verifier (`verify_theorems.py`). |
+| [`tools/step5_orchestrator.py`](tools/step5_orchestrator.py) | Asynchronous adaptive-concurrency multi-agent Step 5 research & audit orchestrator (supporting quota guard & truncation fallback). |
+| [`experiments/`](experiments/results/SUMMARY_ROUND4.md) | Reproducible experiment runners (`run_all_experiments.py` through `run_round4_experiments.py`) and JSON/Markdown datasets. |
+| [`RESEARCH.md`](RESEARCH.md) | Research programme status across Rounds 1–4 and Round 5 priorities. |
+
+---
+
+## Round 4 Highlights (Theorem Transfer & Verified Multi-Agent Synthesis)
+
+- **Resolved Problem 9 & Upgraded `Thm 17.3(2)` Unconditionally** ([Note 20](notes/20_exact_reset_dynamics_spectral_tower_and_control.md)): Proved $\mathbb E[T_{\text{reset}}(\mathcal C_n)] = \frac{2}{3}(n-1)(n+1)(2n-3)$ via cyclic-gap additivity, $\mathbb E[T_{\text{reset}}^{\mathrm{AGV}\_W_n}(S)] = \frac{1}{2}\mathbb E[T_{\text{reset}}^{\mathcal C_n}(S)] + 1 \in \mathbb Z$, Schoenberg positive-definiteness $-\Delta_*|_V \succ 0$ on $\mathcal C_n$ for **all** $n \ge 3$, binary SC exponential gap $(1-\rho_2)^{-1} \ge 2^{\lfloor(n-1)/2\rfloor}$ (`ExpGapBin`), and instantaneous mixing $M_n$ ($\rho_{\mathrm{mix}} = \rho_2 = 0$).
+- **Arithmetic Torsion 2.0 & Multi-Site Breakthroughs** ([Notes 21–22](notes/21_arithmetic_torsion_theory_2_0.md)): Constructed global $\mathcal G_p$ & $7$-state $\mathcal A_7$, sharp $n=5,r=2$ global pure $2$-power DFA (`Deg2PurePP_n5`) and first binary pure $2$-power DFAs (`BinaryPurePP_n7`/`n8`), proved $\tau_1^{\mathbb F} \le n-1$, discovered binary SC pure 3-way mod-2 drop (`Binary3WayDrop_n6`) and 4-word Ingleton violation (`IngletonViolator_n4`), and bypassed `F08` cleanly.
+- **Scale & Quality Discipline**: `128` parallel Step 5 research/audit workers independently verified in Python/SymPy (`30` hallucinations rejected, `12` tracked notes audited & repaired), backed by **36 passing verification suites** and a **45-automaton** atlas.
 
 ---
 
@@ -76,13 +91,14 @@ Every mathematical claim in this repository is explicitly tagged:
 Requires Python 3.10+ with `numpy`, `scipy`, `sympy`, and `z3-solver` (`z3`).
 
 ```bash
-# Run the 24-suite exact theorem & identity verification suite
+# Run the 36-suite exact theorem & identity verification suite
 py src/verify_theorems.py
 
-# Regenerate Round 1, Round 2, and Round 3 experimental datasets & summaries
+# Regenerate Round 1 through Round 4 experimental datasets & summaries
 py experiments/run_all_experiments.py
 py experiments/run_round2_experiments.py
 py experiments/run_round3_experiments.py
+py experiments/run_round4_experiments.py
 ```
 
 ---

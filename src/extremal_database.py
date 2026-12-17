@@ -238,12 +238,26 @@ def pure_prime_power_n6() -> TransitionTable:
     return trans
 
 
+def _is_prime(n: int) -> bool:
+    """Return True iff integer n >= 2 is prime."""
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 2
+    return True
+
+
 def padic_depth_family(p: int, k: int) -> TransitionTable:
     """Strongly connected synchronizing DFA P_{p,k} on n = 2*p^k + 3 states
     separating Z/p^k Z from Z/p^{k+1} Z globally: tau_1^{Q} = sup_l tau_1^{F_l} = tau_1^{Z/p^k Z} = 1
     while tau_1^{Z/p^{k+1} Z} = tau_1^{Z_p} = tau_1^{Z} = 2 (Thm 16.2).
     """
-    if p < 2 or k < 1:
+    if not _is_prime(p) or k < 1:
         raise ValueError("Require prime p >= 2 and depth k >= 1.")
     m = p ** k
     size = 2 * m + 2
@@ -304,6 +318,223 @@ def coupled_circulant_rankdrop_n6() -> TransitionTable:
     rank_{F_2}(M_0 M_1^T) = 2 < 3 = rank_Q(M_0 M_1^T) and SNF = [1, 1, 2] (Thm 15.3).
     """
     return [[0, 0, 2, 2, 4, 4], [4, 0, 0, 2, 2, 4], [1, 2, 3, 4, 5, 2]]
+
+
+def roman5() -> TransitionTable:
+    """5-state 3-letter Roman extremal DFA attaining rt = 16 = (5-1)^2 with sigma_Q = 5."""
+    return [[1, 2, 1, 3, 4], [2, 1, 0, 3, 4], [0, 4, 3, 2, 1]]
+
+
+def global_fp_torsion_Gp(p: int) -> TransitionTable:
+    """Strongly connected (p+2)-state synchronizing DFA G_p (rt = 2) with global
+    tau_1^{Q} = sup_{l != p} tau_1^{F_l} = 1 < 2 = tau_1^{F_p} = tau_1^{Z} (Thm 21.1(1)).
+    """
+    if not _is_prime(p):
+        raise ValueError("Require prime p >= 2.")
+    n = p + 2
+    k = p + 1
+    trans: TransitionTable = []
+    for j in range(k):
+        row = [0] * n
+        row[0] = j + 1
+        for s in range(1, n):
+            if s != j + 1:
+                row[s] = 0
+            elif j == 0:
+                row[s] = 1
+            else:
+                row[s] = 1 + ((j + 1) % k)
+        trans.append(row)
+    return trans
+
+
+def global_f7_torsion_n7() -> TransitionTable:
+    """7-state 9-letter SC synchronizing DFA A_7 (rt = 2, n = 7 < 9 = |G_7|)
+    attaining global tau_1^{Q} = 1 < 2 = tau_1^{F_7} (V49, Thm 21.1(2)).
+    """
+    M = (1, 2, 3, 4, 5, 6)
+    pi = {r: (r % 6) + 1 for r in M}
+    specs = [
+        ({4, 5, 6}, 2),
+        ({1, 2, 4, 6}, 1),
+        ({1, 3, 4, 6}, 1),
+        ({2, 3, 4, 6}, 2),
+        ({1, 2, 5, 6}, 1),
+        ({1, 3, 5, 6}, 1),
+        ({2, 3, 5, 6}, 2),
+        ({1, 2, 3, 4, 5}, 1),
+    ]
+    trans: TransitionTable = []
+    for S, s in specs:
+        trans.append([s] + [0 if r in S else pi[r] for r in M])
+    trans.append([0] + [pi[r] for r in M])
+    return trans
+
+
+def fano_deletion_minor_n7() -> TransitionTable:
+    """7-state 11-letter SC synchronizing DFA realizing the non-Fano deletion minor
+    F_7^- -> F_7 at depth 1 (tau_1^{Q}(0) = 1 < 2 = tau_1^{F_2}(0), V76, Thm 21.1(3)).
+    """
+    n = 7
+
+    def a_sub(S: set[int]) -> List[int]:
+        row = [0] * n
+        rem_targets = [1, 2, 3, 4, 5, 6]
+        idx = 0
+        for s in range(n):
+            if s not in S:
+                row[s] = rem_targets[idx]
+                idx += 1
+        return row
+
+    sets = [
+        {0, 1, 3, 4, 6},
+        {0, 2, 3, 5, 6},
+        {1, 2, 4, 5},
+        {1},
+        {2},
+        {3},
+        {1, 2},
+        {1, 3},
+        {2, 3},
+        {1, 2, 3},
+    ]
+    trans = [a_sub(S) for S in sets]
+    trans.append([0, 2, 3, 4, 5, 6, 1])  # cycle (1 2 3 4 5 6) fixing 0
+    return trans
+
+
+def deg2_pure_pp_n5() -> TransitionTable:
+    """Minimal-state (n = 5, k = 13) SC synchronizing DFA (rt = 2) with global
+    degree-2 pure 2-power torsion: tau_2^{Q} = sup_p tau_2^{F_p} = 1 < 2 = tau_2^{Z} (Thm 21.2(5)).
+    """
+    return [
+        [0, 2, 0, 4, 1],
+        [2, 3, 4, 0, 2],
+        [0, 4, 1, 0, 3],
+        [4, 0, 0, 3, 4],
+        [0, 0, 3, 4, 0],
+        [0, 0, 0, 1, 2],
+        [3, 4, 1, 2, 0],
+        [0, 1, 0, 3, 0],
+        [1, 0, 3, 0, 1],
+        [2, 0, 4, 1, 0],
+        [3, 4, 0, 0, 0],
+        [4, 1, 0, 3, 0],
+        [1, 0, 0, 0, 0],
+    ]
+
+
+def binary_pure_pp_n8() -> TransitionTable:
+    """First strongly connected binary DFA (n = 8, rt = 4) with degree-1 pure 2-power
+    torsion at q = 2: tau_1^{Q}(2) = sup_p tau_1^{F_p}(2) = 3 < 4 = tau_1^{Z_2}(2) = tau_1^{Z}(2).
+    """
+    return [[6, 5, 4, 1, 4, 2, 7, 2], [1, 5, 0, 7, 7, 3, 6, 5]]
+
+
+def binary_pure_pp_n7() -> TransitionTable:
+    """7-state binary synchronizing DFA (rt = 5, non-SC) with degree-1 pure 2-power
+    torsion at q = 0: tau_1^{Q}(0) = sup_p tau_1^{F_p}(0) = 3 < 4 = tau_1^{Z_2}(0) = tau_1^{Z}(0).
+    """
+    return [[2, 2, 5, 6, 6, 1, 1], [6, 0, 0, 3, 1, 5, 2]]
+
+
+def binary_3way_rankdrop_n6() -> TransitionTable:
+    """First binary SC synchronizing DFA (n = 6, rt = 2) with pure 3-way mod-2 rank drop
+    on words (0, 01, 0001): SNF(F_1) = [4, 1, 1, 0, 0, 0] while F_2, F_3 & pairwise = [1, 1].
+    """
+    return [[3, 3, 3, 4, 2, 3], [5, 1, 0, 0, 1, 0]]
+
+
+def pure_3way_rankdrop_n4() -> TransitionTable:
+    """4-state 4-letter SC synchronizing DFA (rt = 2) with pure 3-way mod-2 drop
+    on (0, 1, 2): SNF(F_1) = [1, 1, 2] and zero pairwise mod-2 drops (W35).
+    """
+    return [[0, 0, 1, 2], [0, 0, 0, 1], [0, 0, 1, 0], [1, 2, 3, 0]]
+
+
+def sc_wielandt_eq_n3() -> TransitionTable:
+    """3-state 3-letter SC synchronizing DFA attaining rho(E_2^{signed}) = rho(B_2) = (1+sqrt(17))/6 (W16)."""
+    return [[0, 0, 1], [0, 2, 1], [1, 2, 1]]
+
+
+def sc_s3_wielandt_eq_n4() -> TransitionTable:
+    """4-state 5-letter SC synchronizing DFA (rt = 1) attaining exact S_3-isotypic Wielandt
+    equality rho(B_3) = rho(E_3^{sgn}) = rho(E_3^{2,1}) = (1+sqrt(17))/10 (V36).
+    """
+    return [[0, 0, 1, 3], [0, 2, 1, 3], [1, 2, 1, 3], [0, 0, 0, 0], [3, 0, 0, 0]]
+
+
+def instant_mix_binary_Mn(n: int) -> TransitionTable:
+    """Binary SC synchronizing DFA family M_n (n >= 4, rt = 2) achieving simultaneous
+    instantaneous mixing rho_mix = 0 and rho_2 = 0 with non-uniform stationary law (V39).
+    """
+    if n < 4:
+        raise ValueError("instant_mix_binary_Mn requires n >= 4.")
+    if n == 4:
+        return [[0, 2, 0, 2], [1, 3, 1, 3]]
+    a = [0, 2, 4, 2] + list(range(5, n)) + [0]
+    b = [1, 3, 1, 3] + [1] * (n - 4)
+    return [a, b]
+
+
+def ingleton_violator_n4() -> TransitionTable:
+    """4-state 5-letter SC synchronizing DFA (rt = 2) whose 4-word orbit distribution
+    (letters 1, 2, 3, 4) violates Ingleton's inequality: Ing = 1.5*log2(3) - 2.5 < 0 (V56).
+    """
+    return [[1, 2, 3, 0], [0, 1, 1, 1], [0, 0, 0, 1], [0, 0, 1, 1], [0, 1, 0, 1]]
+
+
+def fano_forward_torsion_n7() -> TransitionTable:
+    """7-state cyclic Fano-complement permutation realizing forward safe-set mod-2
+    torsion at depth t = 6 < h = 7: SNF(phi_{<=2}(R_6)) = [1^6, 2] (V50, Thm 21.4(2)).
+    """
+    return [[5, 0, 6, 1, 3, 2, 4]]
+
+
+def exp_spectral_gap_binary(n: int) -> TransitionTable:
+    """Binary SC synchronizing family A_m / Ahat_m (n >= 5, rt <= floor((n-1)/2) + 1)
+    attaining exponential contraction gap (1 - rho_2)^{-1} >= 2^{floor((n-1)/2)} (W11, Thm 20.4(2)).
+    """
+    if n < 5:
+        raise ValueError("exp_spectral_gap_binary requires n >= 5.")
+    if n % 2 == 1:
+        m = (n - 1) // 2
+        z = 2 * m
+        a = [i + 1 for i in range(m - 1)] + [z] + [m + i + 1 for i in range(m - 1)] + [z] + [0]
+        b = [0] * m + [m] * (m + 1)
+        return [a, b]
+    m = (n - 2) // 2
+    z = 2 * m
+    w = 2 * m + 1
+    a = [i + 1 for i in range(m - 1)] + [z] + [m + i + 1 for i in range(m - 1)] + [z, w, w]
+    b = [0] * m + [m] * (m + 1) + [0]
+    return [a, b]
+
+
+def get_round4_extended_atlas() -> List[Dict[str, Any]]:
+    """Return the Round 4 extended atlas combining Round 3 with all verified Round 4 synchronizing DFAs."""
+    entries = get_round3_extended_atlas() + [
+        {"name": "Roman5", "trans": roman5(), "family": "Slow-Ternary"},
+        {"name": "GlobalFp_p2", "trans": global_fp_torsion_Gp(2), "family": "Global-Torsion"},
+        {"name": "GlobalF7_n7", "trans": global_f7_torsion_n7(), "family": "Global-Torsion"},
+        {"name": "FanoMinor_n7", "trans": fano_deletion_minor_n7(), "family": "Matroid-Torsion"},
+        {"name": "Deg2PurePP_n5", "trans": deg2_pure_pp_n5(), "family": "Pure-PrimePower-Torsion"},
+        {"name": "BinaryPurePP_n8", "trans": binary_pure_pp_n8(), "family": "Pure-PrimePower-Torsion"},
+        {"name": "BinaryPurePP_n7", "trans": binary_pure_pp_n7(), "family": "Pure-PrimePower-Torsion"},
+        {"name": "Binary3WayDrop_n6", "trans": binary_3way_rankdrop_n6(), "family": "MultiSite-ATG"},
+        {"name": "Pure3WayDrop_n4", "trans": pure_3way_rankdrop_n4(), "family": "MultiSite-ATG"},
+        {"name": "SCWielandtEq_n3", "trans": sc_wielandt_eq_n3(), "family": "Spectral-Extremal"},
+        {"name": "SCS3WielandtEq_n4", "trans": sc_s3_wielandt_eq_n4(), "family": "Spectral-Extremal"},
+        {"name": "InstantMix_M6", "trans": instant_mix_binary_Mn(6), "family": "Instantaneous-Mixing"},
+        {"name": "IngletonViolator_n4", "trans": ingleton_violator_n4(), "family": "Entropic-ATG"},
+        {"name": "ExpGapBin_n7", "trans": exp_spectral_gap_binary(7), "family": "Exponential-Gap"},
+    ]
+    for e in entries:
+        n = validate_automaton(e["trans"])
+        e["n"] = n
+        e["k"] = len(e["trans"])
+    return entries
 
 
 def get_round3_extended_atlas() -> List[Dict[str, Any]]:

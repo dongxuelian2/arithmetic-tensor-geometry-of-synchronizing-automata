@@ -34,9 +34,9 @@ For the $n$-state Černý automaton $\mathcal C_n$ ($n \ge 3$), define $L_{\math
 $$L_{\mathbb Q}(\mathcal C_n) = L_{\mathbb Z}(\mathcal C_n) = 2n - 3.$$
 Specifically:
 1. *(Upper bound & zero torsion)* $\mathcal L_{\le 2n-3}(\mathcal C_n) = M_n^{\text{col}=c}(\mathbb Z)$ as $\mathbb Z$-modules (no nontrivial Smith invariant factors).
-2. *(Lower bound)* For $n = 3$, $|\mathcal M_{\le 2}(\mathcal C_3)| = 6 < 7 = \dim_{\mathbb Q} M_3^{\text{col}=c}$. For $n \ge 4$, the nonzero linear functional
-   $$\psi_n(M) := M_{n-3, 0} - M_{n-2, 1}$$
-   vanishes on $M_w$ for every word $w$ of length $|w| \le 2n - 4$, so $\operatorname{rank}_{\mathbb Q}\mathcal L_{\le 2n-4}(\mathcal C_n) \le n^2 - n$.
+2. *(Lower bound)* For $n = 3$, $|\mathcal M_{\le 2}(\mathcal C_3)| = 6 < 7 = \dim_{\mathbb Q} M_3^{\text{col}=c}$. For $n \ge 4$, define the linear functional $\psi_n : M_n(\mathbb Z) \to \mathbb Z$ by
+   $$\psi_n(M) := M_{n-3, 0} - M_{n-2, 1}.$$
+   Then $\psi_n(M_w) = 0$ for every word $w$ of length $|w| \le 2n - 4$, while $\psi_n(I + E_{n-3, 0} - E_{n-2, 0}) = 1 \ne 0$ (so $\psi_n|_{M_n^{\text{col}=c}(\mathbb Q)} \ne 0$), whence $\operatorname{rank}_{\mathbb Q}\mathcal L_{\le 2n-4}(\mathcal C_n) \le n^2 - n$.
 
 *Proof.*
 Write $P = M_b$ for the cyclic shift $P e_i = e_{(i+1)\bmod n}$, and $E = M_a - I$. Notice that $E = (e_0 - e_{n-1}) e_{n-1}^T$. Let $E_{r, c} = e_r e_c^T$ be standard matrix units.
@@ -58,8 +58,9 @@ Let $c = \overline{n - 1 - j}$ and $r = \overline{i}$. Consider the collection o
 **Part 2 (Lower bound at $L = 2n - 4$).**
 For $n = 3$, $2n - 4 = 2$, and direct enumeration of words of length $\le 2$ gives only $6$ distinct matrices $\{I, M_a, M_b, M_{ab}, M_{ba}, M_{bb}\}$ (since $M_{aa} = M_a$), whereas $\dim_{\mathbb Q} M_3^{\text{col}=c} = 7$.
 
-For $n \ge 4$, $(M_w)_{r, c} = 1$ if and only if $\delta(c, w) = r$ (and $0$ otherwise). Thus $\psi_n(M_w) = 0$ is equivalent to:
+For $n \ge 4$, $(M_w)_{r, c} = 1$ if and only if $\delta(c, w) = r$ (and $0$ otherwise), so $\psi_n(M_w) = 0$ is equivalent to:
 $$\delta(0, w) = n - 3 \iff \delta(1, w) = n - 2 \qquad \text{for all } |w| \le 2n - 4.$$
+(Notice this holds in particular whenever neither coordinate reaches $\{n - 3, n - 2\}$ outside the $d = 1$ shift regime.)
 Track the cyclic difference $d(w) := (\delta(1, w) - \delta(0, w)) \bmod n \in \{0, 1, \dots, n - 1\}$ as letters are applied one by one.
 - Initially $d(\varepsilon) = 1 - 0 = 1$.
 - Applying $b$ adds $1$ to both states modulo $n$, leaving $d$ invariant.
@@ -72,7 +73,7 @@ Track the cyclic difference $d(w) := (\delta(1, w) - \delta(0, w)) \bmod n \in \
       - Reaching $\delta(1) = n - 2$ from $\delta(1) = 0$ requires $n - 2$ steps of $b$ (total length $\ge (n - 1) + (n - 2) = 2n - 3 > 2n - 4$).
       - Merging later requires first reaching $\{n - 1, 0\}$, which from $(n - 2, 0)$ takes at least $n - 1$ steps, already exceeding $2n - 4$.
   - Therefore, for every word $w$ of length $|w| \le 2n - 4$, $(\delta(0, w), \delta(1, w))$ remains in the unmerged $d = 1$ regime whenever either coordinate lies in $\{n - 3, n - 2\}$. Thus $\delta(0, w) = n - 3 \iff \delta(1, w) = n - 2$, so $\psi_n(M_w) = 0$.
-  - Finally, $\psi_n(I) = 0$, while $\psi_n(E_{n-3, 0}) = 1 \ne 0$, so $\psi_n$ is nonzero on $M_n^{\text{col}=c}$ and annihilates $\mathcal L_{\le 2n-4}(\mathcal C_n)$. $\square$
+  - Finally, $\psi_n(I) = 0$ while $\psi_n(I + E_{n-3, 0} - E_{n-2, 0}) = 1 \ne 0$ (and $I + E_{n-3, 0} - E_{n-2, 0} \in M_n^{\text{col}=c}(\mathbb Z)$), so $\psi_n$ is nonzero on $M_n^{\text{col}=c}(\mathbb Q)$ and annihilates $\mathcal L_{\le 2n-4}(\mathcal C_n)$. $\square$
 
 **Corollary 2.3 [Proved Conditionally on OpenAI ETG/ATG] (Early Saturation of $\mathcal T_{\mathcal C_n}^{(\le L)}$).**
 For every $L \ge 2n - 3$, the placed tensors $\mathcal T_{\mathcal C_n}^{(\le L)}$ and $\mathcal T_{\mathcal C_n}^{(\le 2n-3)}$ are mutually $\mathbb Z$-equivalent under integral linear maps at site $x_{\text{word}}$ (and identity maps at $x_{\text{in}}, x_{\text{out}}$). Hence for every geometric functional $H$ and every local functional $P_\lambda$,
@@ -125,13 +126,13 @@ Let $\mathcal A = (Q, \Sigma, \delta)$ be a complete DFA on $n$ states with $|\S
 1. *(Unconditional full rank)* For every $L \ge 0$, $C_{2, L} \succeq I_n \succ 0$ in the Loewner order, so $\operatorname{rank}_{\mathbb Q}(C_{2, L}) = n$ for all $L \ge 0$.
 2. *(Conditional exact price floor)* Place the $r$ preimage legs of $R_{r, L}$ at sites $x_1, \dots, x_r \in \mathbb R^2$ ($r \ge 2$) and the target leg at $y \in \mathbb R^2$. Then for every $L \ge 0$,
    $$H(R_{r, L}) \ge \max_{1 \le i < j \le r} \|x_i - x_j\| \log n.$$
-3. *(Exponential border collapse)* If $\mathcal A$ is synchronizing, then $k^{-L} R_{r, L} \to \mathbf 1^{\otimes r} \otimes \pi$ in Frobenius norm at rate $O(L^{m'-1} \rho_2(\mathcal A)^L)$ (and hence $O((\rho_2(\mathcal A) + \varepsilon)^L)$ for every $\varepsilon > 0$), where $\rho_2(\mathcal A) < 1$ (Theorem 4.1) and $m' \le \binom{n}{2}$ bounds the maximal Jordan block size of $B_2$ and $k^{-1} A_1$ on their peripheral spectral circles, so $\lim_{L \to \infty} H(k^{-L} R_{r, L}) = 0 \ne H(R_{r, L})$.
+3. *(Exponential border collapse)* If $\mathcal A$ is synchronizing, then $k^{-L} R_{r, L} \to \mathbf 1^{\otimes r} \otimes \pi$ in Frobenius norm at rate $O(L^{m'-1} \rho_2(\mathcal A)^L)$ (and hence $O((\rho_2(\mathcal A) + \varepsilon)^L)$ for every $\varepsilon > 0$), where $\rho_2(\mathcal A) < 1$ (Theorem 4.1) and $m' \le \binom{n}{2}$ bounds the maximal Jordan block size of $B_2$ and $k^{-1} A_1$ on their peripheral spectral circles. Consequently, the rank-$1$ limit $\mathbf 1^{\otimes r} \otimes \pi$ has $H(\mathbf 1^{\otimes r} \otimes \pi) = 0$ while $H(R_{r, L}) \ge \max_{i<j}\|x_i - x_j\|\log n$ for every finite $L \ge 0$ (with the normalized local $p$-adic loss per step governed by the *Adelic Slope Gap* $\gamma_2(\mathcal A)$ in Note 04).
 
 *Proof.*
 1. Since $b \in \Sigma$ is a bijection, $M_{b^L}$ is a permutation matrix, so $M_{b^L}^T M_{b^L} = I_n$. Every other summand $M_w^T M_w$ is positive semidefinite, hence $C_{2, L} = I_n + \sum_{w \ne b^L} M_w^T M_w \succeq I_n \succ 0$.
 2. Fix $1 \le i < j \le r$, and apply the integral linear map $\mathbf 1^T$ at site $y$ and at every preimage site $x_m$ ($m \notin \{i, j\}$). Since $\mathbf 1^T \chi_{w^{-1}(q)} = |w^{-1}(q)|$, this integral single-site restriction produces the symmetric integer matrix
    $$C^{(i, j)}_{2, L} := \sum_{w \in \Sigma^L} \sum_{q \in Q} |w^{-1}(q)|^{r-2} \chi_{w^{-1}(q)} \chi_{w^{-1}(q)}^T$$
-   placed at $\{x_i, x_j\}$. For $w = b^L$, $|(b^L)^{-1}(q)| = 1$ and $\chi_{(b^L)^{-1}(q)} = e_{(b^L)^{-1}(q)}$, contributing $I_n$, while every other $(w, q)$ contributes a positive semidefinite matrix. Hence $C^{(i, j)}_{2, L} \succeq I_n \succ 0$ has rank $n$ over $\mathbb Q$ (and over $\overline{\mathbb Q}$). By monotonicity of $H$ under integral restrictions and trivial-valuation equivalence on $\overline{\mathbb Q}$, $H(R_{r, L}) \ge H(C^{(i, j)}_{2, L}) = \|x_i - x_j\| \log n$. (For $P_\lambda$, $P_\lambda(C^{(i, j)}_{2, L}) = \log \sum_{s=1}^n |d_s|_p^\lambda$ can be strictly smaller than $\|x_i - x_j\|\log n$ when $C^{(i, j)}_{2, L}$ has nontrivial Smith factors, connecting to the *Adelic Slope Gap* in Note 04.)
+   placed at $\{x_i, x_j\}$. For $w = b^L$, $|(b^L)^{-1}(q)| = 1$ and $\chi_{(b^L)^{-1}(q)} = e_{(b^L)^{-1}(q)}$, contributing $I_n$, while every other $(w, q)$ contributes a positive semidefinite matrix. Hence $C^{(i, j)}_{2, L} \succeq I_n \succ 0$ has rank $n$ over $\mathbb Q$ (and over $\overline{\mathbb Q}$). By monotonicity of $H$ under integral restrictions and trivial-valuation equivalence on $\overline{\mathbb Q}$, $H(R_{r, L}) \ge H(C^{(i, j)}_{2, L}) = \|x_i - x_j\| \log n$. (Note that $P_\lambda(C^{(i, j)}_{2, L}) \le \|x_i - x_j\| \log n$ via its Smith invariant factors $d_s$, motivating the *Adelic Slope Gap* in Note 04.)
 3. At word $w$, the summand $\sum_q \chi_{w^{-1}(q)}^{\otimes r} \otimes e_q$ differs from $\mathbf 1^{\otimes r} \otimes e_{q_w}$ only when $w$ is not a synchronizing word. By Theorem 4.1(3), the fraction of non-synchronizing words of length $L$ is bounded by $k^{-L}\mathbf 1^T B_2^L \mathbf 1 = O(L^{m_2 - 1} \rho_2(\mathcal A)^L)$ where $m_2$ is the maximal Jordan block size of $B_2$ on $|\lambda| = k\rho_2(\mathcal A) < k$. Moreover, for a synchronizing DFA, the Markov transition matrix $k^{-1} A_1$ is unichain with stationary distribution $\pi$ and subdominant spectral radius $\rho_{\text{mix}}(k^{-1} A_1) \le \rho_2(\mathcal A)$ (proved unconditionally by the Coupling Spectral-Gap Domination Theorem, Note 10 Theorem 10.2), so the target state distribution of synchronizing words converges to $\pi$ at rate $O(L^{m_1 - 1}\rho_{\text{mix}}^L) = O(L^{m'-1}\rho_2(\mathcal A)^L)$. Thus $k^{-L} R_{r, L} \to \mathbf 1^{\otimes r} \otimes \pi$ in Frobenius norm at rate $O(L^{m'-1}\rho_2(\mathcal A)^L)$, and since $\mathbf 1^{\otimes r} \otimes \pi$ is a rank-$1$ simple tensor, $H(\mathbf 1^{\otimes r} \otimes \pi) = 0$. $\square$
 
 *Takeaway.* The border limit of $k^{-L} R_{r, L}$ has price $0$, while the exact tensor $R_{r, L}$ keeps geometric price $\ge \max\|x_i - x_j\|\log n$ for all $L$. Thus $H(R_{r, L})$ is blind to synchronization unless one tracks the **local $p$-adic / Smith loss** (Note 04) or switches to the **Tensor-Krylov hierarchy** (Note 03). See [Failure Log F03](../failure_logs/F03_border_vs_exact_rank_R_L.md).
