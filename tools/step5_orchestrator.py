@@ -62,7 +62,7 @@ def fetch_quota_used_cny(cost_url: str, api_key: str) -> Optional[Dict[str, Any]
 class AdaptiveGate:
     """Dynamic concurrency controller reacting to rate limits and transient errors."""
 
-    def __init__(self, max_concurrency: int, min_concurrency: int = 8) -> None:
+    def __init__(self, max_concurrency: int, min_concurrency: int = 12) -> None:
         self.max_concurrency = max(1, max_concurrency)
         self.min_concurrency = min(self.max_concurrency, max(1, min_concurrency))
         self.current_limit = self.max_concurrency
@@ -83,8 +83,8 @@ class AdaptiveGate:
     async def record_success(self) -> None:
         async with self._cond:
             self.consecutive_ok += 1
-            if self.consecutive_ok >= 12 and self.current_limit < self.max_concurrency:
-                self.current_limit = min(self.max_concurrency, self.current_limit + 4)
+            if self.consecutive_ok >= 10 and self.current_limit < self.max_concurrency:
+                self.current_limit = min(self.max_concurrency, self.current_limit + 8)
                 self.consecutive_ok = 0
                 self._cond.notify_all()
 
@@ -95,6 +95,17 @@ class AdaptiveGate:
             return self.current_limit
 
 
+EFFORT_FALLBACK_LADDER: List[Optional[str]] = ["max", "xhigh", "high", "medium", None]
+
+
+def _downgrade_effort(current: Optional[str]) -> Optional[str]:
+    if current in EFFORT_FALLBACK_LADDER:
+        idx = EFFORT_FALLBACK_LADDER.index(current)
+        if idx + 1 < len(EFFORT_FALLBACK_LADDER):
+            return EFFORT_FALLBACK_LADDER[idx + 1]
+    return None
+
+
 async def run_worker(
     task: Dict[str, Any],
     client: AsyncOpenAI,
@@ -103,6 +114,7 @@ async def run_worker(
     default_model: str,
     default_max_tokens: int,
     default_reasoning_effort: Optional[str],
+    override_effort: Optional[str],
     max_retries: int,
     force: bool,
     stop_event: asyncio.Event,
@@ -133,13 +145,18 @@ async def run_worker(
 
     model = task.get("model", default_model)
     max_tokens = int(task.get("max_tokens", default_max_tokens))
-    reasoning_effort = task.get("reasoning_effort", default_reasoning_effort)
+    reasoning_effort: Optional[str] = (
+        override_effort if override_effort is not None else task.get("reasoning_effort", default_reasoning_effort)
+    )
+    if isinstance(reasoning_effort, str) and reasoning_effort.lower() in ("none", "default", ""):
+        reasoning_effort = None
     messages: List[Dict[str, str]] = []
     if task.get("system_prompt"):
         messages.append({"role": "system", "content": str(task["system_prompt"])})
     messages.append({"role": "user", "content": str(task["user_prompt"])})
 
     last_err = ""
+    last_truncated = False
     t_start = time.time()
     for attempt in range(1, max_retries + 1):
         if stop_event.is_set():
@@ -172,16 +189,49 @@ async def run_worker(
             usage = resp.usage
             rtok = getattr(getattr(usage, "completion_tokens_details", None), "reasoning_tokens", None)
 
+            if len(content.strip()) == 0:
+                last_truncated = True
+                (wdir / f"reasoning_truncated_attempt{attempt}.txt").write_text(reasoning_content, encoding="utf-8")
+                next_effort = _downgrade_effort(reasoning_effort)
+                print(
+                    f"[{worker_id}] attempt {attempt}/{max_retries} truncated (content_chars=0, effort={reasoning_effort}); "
+                    f"downgrading effort->{next_effort}"
+                )
+                reasoning_effort = next_effort
+                if attempt < max_retries:
+                    await asyncio.sleep(random.uniform(0.3, 1.0))
+                    continue
+
+                resp_path.write_text(content, encoding="utf-8")
+                reas_path.write_text(reasoning_content, encoding="utf-8")
+                meta = {
+                    "worker_id": worker_id,
+                    "squad": task.get("squad", ""),
+                    "title": task.get("title", ""),
+                    "status": "truncated_no_content",
+                    "model": model,
+                    "reasoning_effort": reasoning_effort,
+                    "attempts": attempt,
+                    "elapsed_s": round(time.time() - t_start, 2),
+                    "finish_reason": choice.finish_reason,
+                    "prompt_tokens": getattr(usage, "prompt_tokens", None),
+                    "completion_tokens": getattr(usage, "completion_tokens", None),
+                    "reasoning_tokens": rtok,
+                    "content_chars": 0,
+                    "reasoning_chars": len(reasoning_content),
+                }
+                meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+                return meta
+
             resp_path.write_text(content, encoding="utf-8")
             reas_path.write_text(reasoning_content, encoding="utf-8")
             await gate.record_success()
 
-            status = "ok" if len(content.strip()) > 0 else "truncated_no_content"
             meta = {
                 "worker_id": worker_id,
                 "squad": task.get("squad", ""),
                 "title": task.get("title", ""),
-                "status": status,
+                "status": "ok",
                 "model": model,
                 "reasoning_effort": reasoning_effort,
                 "attempts": attempt,
@@ -209,7 +259,7 @@ async def run_worker(
         "worker_id": worker_id,
         "squad": task.get("squad", ""),
         "title": task.get("title", ""),
-        "status": "failed",
+        "status": "truncated_no_content" if last_truncated else "failed",
         "attempts": max_retries,
         "elapsed_s": round(time.time() - t_start, 2),
         "error": last_err[:500],
@@ -237,7 +287,7 @@ async def orchestrate(args: argparse.Namespace) -> int:
 
     quota_before = fetch_quota_used_cny(cost_url, api_key)
     print(f"Starting Step 5 orchestrator: {len(tasks)} tasks, concurrency={args.concurrency}, "
-          f"max_tokens={args.max_tokens}, reasoning_effort={args.reasoning_effort}")
+          f"max_tokens={args.max_tokens}, reasoning_effort={args.reasoning_effort}, override_effort={args.override_effort}")
     if quota_before:
         print(f"Quota before run: {quota_before['used']:.2f} / {quota_before['total']:.2f} CNY")
         if quota_before["used"] >= QUOTA_HARD_STOP_CNY:
@@ -245,7 +295,7 @@ async def orchestrate(args: argparse.Namespace) -> int:
             return 2
 
     client = AsyncOpenAI(api_key=api_key, base_url=base_url, timeout=600.0, max_retries=0)
-    gate = AdaptiveGate(max_concurrency=args.concurrency, min_concurrency=8)
+    gate = AdaptiveGate(max_concurrency=args.concurrency, min_concurrency=12)
     stop_event = asyncio.Event()
 
     coros = [
@@ -257,6 +307,7 @@ async def orchestrate(args: argparse.Namespace) -> int:
             default_model=args.model,
             default_max_tokens=args.max_tokens,
             default_reasoning_effort=args.reasoning_effort,
+            override_effort=args.override_effort,
             max_retries=args.max_retries,
             force=args.force,
             stop_event=stop_event,
@@ -289,6 +340,7 @@ async def orchestrate(args: argparse.Namespace) -> int:
         "out_dir": str(out_dir),
         "total_tasks": len(tasks),
         "ok_count": sum(1 for r in results if r["status"] == "ok"),
+        "truncated_count": sum(1 for r in results if r["status"] == "truncated_no_content"),
         "failed_count": sum(1 for r in results if r["status"] == "failed"),
         "halted_count": sum(1 for r in results if r["status"] == "halted_quota"),
         "total_prompt_tokens": sum((r.get("prompt_tokens") or 0) for r in results),
@@ -300,11 +352,11 @@ async def orchestrate(args: argparse.Namespace) -> int:
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Finished: {summary['ok_count']}/{summary['total_tasks']} ok, "
-          f"failed={summary['failed_count']}, ctok={summary['total_completion_tokens']}, "
-          f"rtok={summary['total_reasoning_tokens']}")
+          f"truncated={summary['truncated_count']}, failed={summary['failed_count']}, "
+          f"ctok={summary['total_completion_tokens']}, rtok={summary['total_reasoning_tokens']}")
     if quota_after:
         print(f"Quota after run: {quota_after['used']:.2f} / {quota_after['total']:.2f} CNY")
-    return 0 if summary["failed_count"] == 0 else 1
+    return 0 if (summary["failed_count"] == 0 and summary["truncated_count"] == 0) else 1
 
 
 def main() -> None:
@@ -314,7 +366,8 @@ def main() -> None:
     parser.add_argument("--concurrency", type=int, default=48, help="Initial maximum concurrency.")
     parser.add_argument("--model", default="step-5", help="Model name.")
     parser.add_argument("--max-tokens", type=int, default=32768, help="Max output tokens.")
-    parser.add_argument("--reasoning-effort", default=None, help="Optional reasoning_effort parameter.")
+    parser.add_argument("--reasoning-effort", default=None, help="Default reasoning_effort if task omits it.")
+    parser.add_argument("--override-effort", default=None, help="Force reasoning_effort for all tasks (use 'none' to omit).")
     parser.add_argument("--max-retries", type=int, default=5, help="Retries per worker.")
     parser.add_argument("--force", action="store_true", help="Re-run already completed workers.")
     args = parser.parse_args()

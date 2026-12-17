@@ -8,7 +8,7 @@ In Note 02, we proved that degree-$1$ linear transition spaces and $2$-site word
 
 Let $\mathcal A = (Q, \Sigma, \delta)$ be a complete DFA on $Q = \{0, \dots, n-1\}$. For any target state $q \in Q$ and word $w \in \Sigma^*$, let $\chi_{w^{-1}(q)} = M_w^T e_q \in \{0, 1\}^n$ be the characteristic vector of the preimage $w^{-1}(\{q\})$.
 
-Define the $r$-th **Tensor-Krylov subspace/module** over a commutative ring $R$ with $1$:
+Define the $r$-th **Tensor-Krylov subspace/module** over a nontrivial commutative ring $R$ with $1_R \ne 0$:
 $$K_L^{(r)}(\mathcal A, q; R) := R\text{-span}\bigl\{ \chi_{w^{-1}(q)}^{\otimes r} : |w| \le L \bigr\} \subseteq (R^n)^{\otimes r}.$$
 Note that $\chi_A^{\otimes r}$ is symmetric and its coordinate $(\chi_A)_{i_1} \cdots (\chi_A)_{i_r}$ depends **only on the underlying subset** $T = \{i_1, \dots, i_r\} \subseteq Q$ (of cardinality $1 \le |T| \le r$), because $\chi_A(i)^m = \chi_A(i)$ for all $m \ge 1$.
 
@@ -18,7 +18,7 @@ and define the **truncated subset-incidence embedding** $\phi_{\le r} : \{0, 1\}
 $$\bigl(\phi_{\le r}(\chi_A)\bigr)_T := \prod_{i \in T} \chi_A(i) = \mathbf 1_{T \subseteq A} \qquad (1 \le |T| \le r).$$
 
 **Theorem 3.1 [Proved Unconditionally] (Truncated Subset-Incidence Descent).**
-1. The linear projection $\pi_{\le r} : (R^n)^{\otimes r} \to \mathcal I_{\le r}(Q; R)$ taking each basis tuple $(i_1, \dots, i_r)$ (or rather, selecting one representative tuple $(t_1, \dots, t_1, t_2, \dots, t_k)$ for each $T = \{t_1 < \cdots < t_k\}$ with $1 \le k \le r$) restricts to an $R$-module isomorphism between $R\text{-span}\{\chi_A^{\otimes r} : A \subseteq Q\}$ and $\mathcal I_{\le r}(Q; R)$, sending $\chi_A^{\otimes r} \mapsto \phi_{\le r}(\chi_A)$ and $\mathbf 1^{\otimes r} \mapsto \mathbf 1_{\le r}$.
+1. Fix an arbitrary canonical representative section $\iota_r : \mathcal I_{\le r}(Q; R) \hookrightarrow (R^n)^{\otimes r}$ mapping each basis vector $e_T$ ($T = \{t_1 < \cdots < t_k\}$, $1 \le k \le r$) to $e_{t_1} \otimes \cdots \otimes e_{t_{k-1}} \otimes e_{t_k}^{\otimes (r - k + 1)}$, and let $\pi_{\le r} : (R^n)^{\otimes r} \to \mathcal I_{\le r}(Q; R)$ be the dual coordinate-restriction map $(\pi_{\le r}(v))_T := v_{(t_1,\dots,t_k, t_k,\dots,t_k)}$. Then $\pi_{\le r}$ and $\iota_r$ restrict to mutually inverse $R$-module isomorphisms between $R\text{-span}\{\chi_A^{\otimes r} : A \subseteq Q\} \subseteq (R^n)^{\otimes r}$ and the submodule $R\text{-span}\{\phi_{\le r}(\chi_A) : A \subseteq Q\} \subseteq \mathcal I_{\le r}(Q; R)$, sending $\chi_A^{\otimes r} \mapsto \phi_{\le r}(\chi_A)$ and $\mathbf 1^{\otimes r} \mapsto \mathbf 1_{\le r}$.
 2. Each backward letter operator $(M_a^T)^{\otimes r}$ descends to an explicit $\{0, 1\}$-matrix $\mathcal M_{a, \le r}^*$ on $\mathcal I_{\le r}(Q; R)$ defined on basis coordinates $T$ ($1 \le |T| \le r$) by
    $$(\mathcal M_{a, \le r}^* v)_T = v_{\delta(T, a)}, \qquad \text{i.e.} \quad \mathcal M_{a, \le r}^* \phi_{\le r}(\chi_A) = \phi_{\le r}(\chi_{a^{-1}(A)}).$$
 
@@ -31,7 +31,7 @@ $$\bigl(\phi_{\le r}(\chi_A)\bigr)_T := \prod_{i \in T} \chi_A(i) = \mathbf 1_{T
 
 ## 2. The Tensor-Krylov Hitting Time and Synchronization Order
 
-**Definition 3.1.** For a commutative ring $R$ with $1$, integer $1 \le r \le n$, and state $q \in Q$, define the **degree-$r$ Tensor-Krylov hitting time**
+**Definition 3.1.** For a nontrivial commutative ring $R$ with $1_R \ne 0$, integer $1 \le r \le n$, and state $q \in Q$, define the **degree-$r$ Tensor-Krylov hitting time**
 $$\tau_r^R(\mathcal A, q) := \inf\bigl\{ L \ge 0 : \mathbf 1^{\otimes r} \in K_L^{(r)}(\mathcal A, q; R) \bigr\} = \inf\bigl\{ L \ge 0 : \mathbf 1_{\le r} \in R\text{-span}\{\phi_{\le r}(\chi_{w^{-1}(q)}) : |w| \le L\} \bigr\},$$
 with $\inf \varnothing = +\infty$. Define the global hitting time $\tau_r^R(\mathcal A) := \min_{q \in Q} \tau_r^R(\mathcal A, q)$, and the **tensor-synchronization order** (when $\mathcal A$ is synchronizing)
 $$\sigma_R(\mathcal A) := \min\bigl\{ r \in \{1, \dots, n\} : \tau_r^R(\mathcal A) = \operatorname{rt}(\mathcal A) \bigr\}.$$
@@ -86,7 +86,7 @@ $$\sigma_R(\mathcal C_n) = 3 \qquad \forall n \ge 3.$$
 Let $I_{i, k} := \{i, i+1, \dots, i+k-1\} \pmod n$ denote the cyclic interval of length $k$ starting at $i$.
 
 **Step 1: Classification of backward reachable preimages of $\{0\}$.**
-Under $b^{-1}(S) = S - 1 \pmod n$, cyclic intervals shift rigidly. Under $a^{-1}$, $a^{-1}(S) = S \cup \{n - 1\}$ if $0 \in S, n - 1 \notin S$; $a^{-1}(S) = S \setminus \{n - 1\}$ if $0 \notin S, n - 1 \in S$; and $a^{-1}(S) = S$ otherwise. Starting from $\{0\} = I_{0, 1}$, an immediate induction on word length shows that every nonempty preimage $w^{-1}(\{0\})$ is a cyclic interval $I_{i, k}$ ($1 \le k \le n$), and the shortest word lengths reaching $I_{i, k}$ are:
+Under $b^{-1}(S) = S - 1 \pmod n$, cyclic intervals shift rigidly. Under $a^{-1}$, $a^{-1}(S) = S \cup \{n - 1\}$ if $0 \in S, n - 1 \notin S$; $a^{-1}(S) = S \setminus \{n - 1\}$ if $0 \notin S, n - 1 \in S$; and $a^{-1}(S) = S$ otherwise. Define the cyclic-interval potential $h(I_{i, 1}) := (n - i) \bmod n$, $h(I_{i, k}) := (k - 2)n + 1 + ((n - 1 - i) \bmod n)$ ($2 \le k \le n - 1$), and $h(Q) := (n - 1)^2$. Every edge $S \mapsto x^{-1}(S)$ ($x \in \{a, b\}$) changes $h$ by at most $+1$ (specifically, $b^{-1}(I_{i,k}) = I_{i-1, k}$ increases $h$ by $+1$ unless $i = 0$ where $h$ drops by $n - 1$, and $a^{-1}(I_{0, k-1}) = I_{n-1, k}$ increases $h$ from $(k-2)n$ to $(k-2)n + 1$), while the unique transitions strictly increasing $h$ by $+1$ trace a shortest path from $I_{0, 1} = \{0\}$ to every $I_{i, k}$ in exactly $h(I_{i, k})$ steps. Hence every nonempty preimage $w^{-1}(\{0\})$ is a cyclic interval $I_{i, k}$ ($1 \le k \le n$) with exact first-appearance depth $h(I_{i, k})$:
 - For $k = 1$: $I_{i, 1} = \{i\}$ is first reached at depth $(n - i) \bmod n$ (via $b^{-(n-i)}$), finishing at depth $n - 1$ for $\{1\}$.
 - For $2 \le k \le n - 1$: the first interval of size $k$ is $I_{n-1, k} = a^{-1}(I_{0, k-1})$, reached at depth $(k - 2)n + 1$, and $I_{i, k} = b^{-(n-1-i)}(I_{n-1, k})$ is first reached at depth $(k - 2)n + 1 + ((n - 1 - i) \bmod n)$ (ranging from $(k - 2)n + 1$ for $i = n - 1$ to $(k - 1)n$ for $i = 0$).
 - For $k = n$: $Q = a^{-1}(I_{0, n-1})$ is first reached at depth $(n - 2)n + 1 = (n - 1)^2 = \operatorname{rt}_0(\mathcal C_n)$.
@@ -158,7 +158,7 @@ Let $\mathcal A = (Q, \Sigma, \delta)$ be a complete DFA on $n \ge 2$ states, $p
    Then there exists a word $w$ of length
    $$|w| \le e(n - 2) + 1$$
    such that $p^e \nmid |w^{-1}(S)|$ (in particular, since $p^e \mid |S|$, any such word strictly changes the subset cardinality, $|w^{-1}(S)| \ne |S|$).
-2. *(Degree-$r$ polynomial modular bound)* More generally, let $1 \le r \le n$ and suppose $S \subsetneq Q$ is nonempty with $\nu_p(\binom{|S|}{r}) \ge e$, and either:
+2. *(Degree-$r$ polynomial modular bound)* More generally, let $1 \le r \le n$ and suppose $S \subsetneq Q$ is nonempty with $\nu_p(\binom{|S|}{r}) \ge e$ (using the standard convention $\nu_p(0) = +\infty$), and either:
    - *(a)* there exists some word $u \in \Sigma^*$ with $p^e \nmid \binom{|u^{-1}(S)|}{r}$, or
    - *(b)* $\mathcal A$ is synchronizing, $S$ intersects the unique sink strongly connected component of $\mathcal A$, and $e > \nu_p(\binom{n}{r})$.
 

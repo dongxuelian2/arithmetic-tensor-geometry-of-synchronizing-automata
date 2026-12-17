@@ -60,6 +60,12 @@ This master index catalogs all theorems, propositions, definitions, failure logs
 | `Thm 17.2` | Exact two-term asymptotics of $\rho_{\text{mix}}(\mathcal C_n)$ & $4n$ gap ratio | **[Proved Unconditionally]** | New Result (solves Prob 8(1)) | `Thm 2.4`, `Thm 10.1` | [Note 17 §2](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) |
 | `Thm 17.3` | Nilpotent mixing ($\rho_{\text{mix}}=0 \iff P_1|_V$ nilp.) & exact $\gamma_2(\mathcal C_n) \sim \frac{\pi^2}{8n^3}$ | **[Proved Unconditionally]** | New Result (solves Prob 8(1)–(2)) | `Thm 4.3`, `Thm 10.1` | [Note 17 §3](notes/17_homotopy_of_preimage_complexes_and_mixing_asymptotics.md) |
 | `Prop 18.1` | Cyclic-orbit degree-2 Krylov bound & `TwoBlock` degree-2 safe-set rank separation | **[Proved Unconditionally]** + **[Computational]** | New Result + Bridge | `Thm 3.4`, `Thm 14.4` | [Note 18 §2–3](notes/18_extremal_classification_and_cerny_fusion.md) |
+| `Thm 19.1–19.4` | **Round 4**: Six Theorem-Transfer Bridges, Categorical Naturality, Hochster Betti & $t$-Adic Moments | **[Proved Unconditionally]** | New Unified Result | `Thm 6.1`, `Thm 14.1–14.5` | [Note 19](notes/19_unified_theorem_transfer_theory.md) |
+| `Thm 20.1–20.4` | Universal Cyclic-Gap $\mathbb E[T_{\text{reset}}(\mathcal C_n)]$, `AGV_W_n` Duality, Schoenberg $-\Delta_*\|_V \succ 0$, `W11` Exp Gap, & $M_n$ Mixing | **[Proved Unconditionally]** | New Results (solves Prob 9(1)–(2) & `Thm 17.3(2)`) | `Thm 10.1`, `Thm 17.3` | [Note 20](notes/20_exact_reset_dynamics_spectral_tower_and_control.md) |
+| `Thm 21.1–21.4` | Global $\mathcal G_p$ & $\mathcal A_7$, $n=4,r=2$ No-Go, $n=5,r=2$ & Binary `b7`/`b8` Pure $2$-Power, $\tau_1^{\mathbb F} \le n-1$, Artinian CE | **[Proved Unconditionally]** | New Results (solves Prob 3 global & binary $r=1$) | `Thm 14.1`, `Thm 16.1–16.4` | [Note 21](notes/21_arithmetic_torsion_theory_2_0.md) |
+| `Thm 22.1–22.4` | Frobenius/Adelic Deficit, 3 Verified `F08` Bypasses, Binary 3-Way Drop (`V52`), Rényi-2 CE & Ingleton (`V56`) | **[Proved Unconditionally]** | New Results | `Note 15`, `F08` | [Note 22](notes/22_automaton_native_multi_site_atg_2_0.md) |
+| `Thm 23.1–23.3` | Problem 4 $\operatorname{Ann}_{\le 2}(R_t)$ Rank-$n$ Capacity, Lasserre/Lovász $\vartheta$, `Prop 18.1` Repair & Fixed-$r$ $\mathrm{PTIME}$ | **[Proved Unconditionally]** + **[Computational]** | New Results (`V80`, `V13`, `W43`) | `Thm 14.4`, `Note 18` | [Note 23](notes/23_cerny_fusion_extremal_and_complexity.md) |
+| `Blueprints 1–4` | Lean 4 / Mathlib Formalization Blueprints & Master Round 4 Audit / Refutation Registry | **[Proved Unconditionally]** + Audit | Round 4 Infrastructure | `Thm 20.1–21.4` | [Note 24](notes/24_lean4_formalization_blueprints_and_round4_audit.md) |
 
 ---
 
@@ -126,11 +132,21 @@ flowchart TD
     T43 --> M17
     T101 --> M17
     U4 --> E18["Prop 18.1 & TwoBlock Degree-2 Fusion"]
+
+    U1 --> T19["Thm 19.1-19.4: Theorem-Transfer Bridges & Hochster"]
+    M17 --> T20["Thm 20.1-20.4: Cyclic-Gap Reset, AGV, Schoenberg, W11"]
+    P16 --> T21["Thm 21.1-21.4: Global G_p/A_7, Binary b7/b8, tau<=n-1"]
+    A15 --> T22["Thm 22.1-22.4: F08 Bypasses, V52 Binary 3-Way, Ingleton"]
+    E18 --> T23["Thm 23.1-23.3: Ann_{<=2}(R_t) Size, Lasserre, PTIME"]
+    T20 --> B24["Note 24: Lean 4 Blueprints & 128-Worker Step 5 Audit"]
+    T21 --> B24
 ```
 
 ---
 
-## 3. Round 1–3 Audit & Errata Resolved
+## 3. Round 1–4 Audit & Errata Resolved
+
+During Round 4, a 128-worker Step 5 parallel research/audit pipeline (`48` Wave 1 + `80` Wave 2, independently checked in Python/SymPy) audited every tracked note `01`–`18` and `failure_logs/F08`, catching and repairing Tier-1/Tier-2 mathematical gaps (`notes/02, 03, 06–09, 14–18`, `F08`)—notably `Thm 16.2`'s exact depth-2 intersection proof & length-4 reset word `a_{2m+1} a_m a_{2m+1} a_m`, `Thm 14.1(3)`'s full SNF torsion criterion, `Thm 17.3(2)`'s all-$n \ge 3$ Schoenberg proof, `Prop 18.1(2)`'s Hypothesis (H), and `Note 18 §1`'s subset-Markov reset explanation—while blocking all `30` Step 5 hallucinations from entering formal theory. *(See [Note 24 §2–3](notes/24_lean4_formalization_blueprints_and_round4_audit.md) for the complete item-by-item ledger.)*
 
 Every Round 1 and Round 2 proof was re-audited during Rounds 2–3; the four Round 1 mathematical corrections were resolved in Round 2, and during Round 3:
 - **Publication-Quality Proof Audit**: Cleaned all informal draft phrasing across Notes 06, 07, 09, 10, 11, 12 and Failure Log `F05`; stated Theorem 9.1's $0 \subset \operatorname{Diag} \subset \operatorname{Sym}^2$ upper-triangular filtration directly, tightened Theorem 10.1–10.2 and Theorem 11.2, and verified Proposition 11.3's exact rational solution $M_5^T x = \mathbf 1$ ($2\cdot \mathbf 1 = r_1 + r_2 + r_3 + r_4$).
@@ -158,4 +174,4 @@ Every Round 1 and Round 2 proof was re-audited during Rounds 2–3; the four Rou
 | `F05` | State-compressed 3-site triple-merge tensor $T_h^{(3)}$ | Blocked (clique rank-1 polarity) | [F05](failure_logs/F05_state_compressed_3site_tensor.md) |
 | `F06` | Simplicial homology of $\mathcal B_{\operatorname{rt}-1}(\mathcal A, q)$ | Invalidated (`AGV_W4..W6` contractible) | [F06](failure_logs/F06_preimage_complex_homology_obstruction.md) |
 | `F07` | Small-$n$ random search for pure $\mathbb Z_p$ vs $\mathbb F_p$ torsion | Blocked at $n \le 4$ ($n \le 5$ DFAs); **resolved at $n = 6$** in Note 16 | [F07](failure_logs/F07_small_n_pure_prime_power_torsion.md) |
-| `F08` | Single-site linear isolation of $\Delta_S^{(3)}$ from $\Delta_{\mathcal A}^{(3)}$ | Obstructed without $w_j$-fiber alignment of $S$ | [F08](failure_logs/F08_non_fiber_aligned_orbit_subrank.md) |
+| `F08` | Single-site linear isolation of $\Delta_S^{(3)}$ from $\Delta_{\mathcal A}^{(3)}$ | Obstructed without $w_j$-fiber alignment of $S$; **3 bypasses in Note 22** | [F08](failure_logs/F08_non_fiber_aligned_orbit_subrank.md) |

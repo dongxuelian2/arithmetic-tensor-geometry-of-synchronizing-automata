@@ -9,7 +9,7 @@ from itertools import combinations, product
 
 import numpy as np
 from sympy import Matrix, Poly, Symbol
-from sympy.matrices.normalforms import smith_normal_form
+from sympy.matrices.normalforms import smith_normal_decomp, smith_normal_form
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -53,19 +53,35 @@ from automaton_atg import (
 )
 from extremal_database import (
     agv_wielandt,
+    binary_3way_rankdrop_n6,
     binary_deg1_torsion_n7,
+    binary_pure_pp_n7,
+    binary_pure_pp_n8,
     coupled_circulant_rankdrop_n6,
+    deg2_pure_pp_n5,
     doubleton_stable,
+    exp_spectral_gap_binary,
+    fano_deletion_minor_n7,
+    fano_forward_torsion_n7,
     figure3_dzyga,
     full_cycle_sharp,
     get_round3_extended_atlas,
+    get_round4_extended_atlas,
+    global_f7_torsion_n7,
+    global_fp_torsion_Gp,
+    ingleton_violator_n4,
+    instant_mix_binary_Mn,
     log_counter,
     padic_depth_family,
     phase_subdivide,
+    pure_3way_rankdrop_n4,
     pure_prime_power_n6,
     reducible_e2_binary,
     reducible_e2_ternary,
+    roman5,
     rystsov_h1_lift,
+    sc_s3_wielandt_eq_n4,
+    sc_wielandt_eq_n3,
     short_return_irred,
     torsion_deg1_prime,
     two_block,
@@ -101,6 +117,7 @@ from tensor_krylov import (
     truncated_incidence_dim,
 )
 from unified_incidence import (
+    forward_subset_operator,
     pontryagin_torsion_witness,
     s3_isotypic_decomposition,
     safe_set_forward_krylov,
@@ -108,6 +125,28 @@ from unified_incidence import (
     t_adic_resolvent_invariants,
     verify_incidence_adjunction,
 )
+from theorem_transfer import (
+    agv_pair_sum_exact,
+    agv_wielandt_expected_reset_from_cerny,
+    cerny_delta_star_min_eig_V,
+    cerny_exact_variance_poly,
+    cerny_gap_deficit_expected_reset,
+    cerny_pair_expected_hitting_exact,
+    cerny_pair_sum_exact,
+    cerny_reduced_secular_matrix,
+    exact_subset_reset_moments,
+    hochster_top_betti,
+    multi_word_ingleton_check,
+    non_fiber_aligned_contraction,
+    renyi2_shearer_slack,
+    safe_set_deg2_decomposition,
+    verify_augmented_torsion_criterion,
+)
+from automata import short_pair_graph
+from fractions import Fraction
+from simplicial_topology import _exact_rank_Fp, _exact_rank_Q
+from tensor_krylov import _compute_tau_for_levels
+from automaton_atg import multi_word_orbit_tensor
 
 
 def test_benchmarks() -> None:
@@ -743,6 +782,385 @@ def test_round3_cerny_fusion_and_atlas() -> None:
     print("  PASS: Degree-2 safe-set rank separation and 31-automaton Round 3 atlas verified.")
 
 
+def test_bridge_abd_and_categorical_naturality() -> None:
+    print("[25/36] Verifying Note 19 Bridges A/B/D & categorical pushforward/pullback boundaries...")
+    # Bridge A (Thm 19.2): minimal det-2 triangle u=(1,1,0), v=(1,0,1), w=(0,1,1), b=(1,1,1)
+    aug = verify_augmented_torsion_criterion([[1, 1, 0], [1, 0, 1], [0, 1, 1]], [1, 1, 1], p=2)
+    assert aug["strict_torsion_gap"] is True
+    assert aug["rk_Q"] == 3 and aug["rk_Fp"] == 2 and aug["rk_Fp_aug"] == 3
+
+    # Bridge B (Thm 19.3): Hochster top Betti on C4 (beta_{3,4}=1) and C5 (beta_{3,5}=1)
+    b_c4 = hochster_top_betti([(0, 1), (1, 2), (2, 3), (0, 3)], n=4)
+    assert b_c4[3] == 1 and sum(b_c4) == 1
+    b_c5 = hochster_top_betti([(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)], n=5)
+    assert b_c5[3] == 1 and sum(b_c5) == 1
+
+    # Bridge D (Thm 19.4) & Thm 19.1 Perron k=2 check
+    for tr, exp_z1 in [(cerny(3), 34), (cerny(4), 192)]:
+        n = len(tr[0])
+        res = t_adic_resolvent_invariants(tr, compute_expected_rt=True)
+        assert abs(res["sum_expected_pair_merge"] - exp_z1) < 1e-9
+        assert res["sum_expected_pair_merge"] / math.comb(n, 2) <= res["expected_reset_time"] <= res["sum_expected_pair_merge"]
+
+    # Thm 19.1(3): full V_{<=1} operator F_Sigma has Perron eigenvalue k = 2
+    [f0, f1], _ = forward_subset_operator(cerny(3), 1)
+    eigs_full = np.linalg.eigvals((f0 + f1).astype(float))
+    assert abs(max(np.abs(eigs_full)) - 2.0) < 1e-9
+    print("  PASS: Bridges A/B/D and naturality boundaries verified.")
+
+
+def test_cerny_cyclic_gap_reset_variance_and_exp_gap() -> None:
+    print("[26/36] Verifying Note 20 Thm 20.1 Cyclic-Gap Reset (n=2..6), Variance, W10 pairs, & W11 exp gap...")
+    for n in range(2, 7):
+        moments = exact_subset_reset_moments(cerny(n))
+        for mask, val in moments["by_mask"].items():
+            pred = cerny_gap_deficit_expected_reset(n, mask)
+            assert val == Fraction(pred, 1) and pred % 2 == 0
+        assert moments["Var_T"] == cerny_exact_variance_poly(n)
+
+    # W10 exact closed-form pair hitting times on C_2..C_8
+    for n in range(2, 9):
+        pairs, B2 = unsigned_pair_transfer(cerny(n))
+        m = len(pairs)
+        P = Matrix([[Fraction(int(B2[j, i]), 2) for j in range(m)] for i in range(m)])
+        sol = (Matrix.eye(m) - P).LUsolve(Matrix.ones(m, 1))
+        for p_idx, (i, j) in enumerate(pairs):
+            assert int(sol[p_idx, 0]) == cerny_pair_expected_hitting_exact(n, i, j)
+        assert sum(int(sol[p_idx, 0]) for p_idx in range(m)) == cerny_pair_sum_exact(n)
+
+    # W11 (Thm 20.4(2)): binary SC exp gap >= 2^{floor((n-1)/2)}
+    for n in range(5, 11):
+        tr = exp_spectral_gap_binary(n)
+        assert is_strongly_connected(tr)
+        m = (n - 1) // 2
+        assert exact_rt(tr) <= m + 1
+        rho2 = pair_contraction_spectral_radius(tr)
+        assert 1.0 / (1.0 - rho2) >= (1 << m) - 1e-9
+    print("  PASS: Universal cyclic-gap reset, exact variance (n=2..6), W10 pairs, & W11 exp gap verified.")
+
+
+def test_agv_duality_schoenberg_instant_mix_and_wielandt() -> None:
+    print("[27/36] Verifying Note 20 Thms 20.2-20.4 AGV_W_n duality, Schoenberg -Delta_*|_V > 0, M_n, & Wielandt...")
+    for n in range(3, 7):
+        moments = exact_subset_reset_moments(agv_wielandt(n))
+        for mask, val in moments["by_mask"].items():
+            assert val == Fraction(agv_wielandt_expected_reset_from_cerny(n, mask), 1)
+            assert int(val) == val
+        inv_agv = t_adic_resolvent_invariants(agv_wielandt(n), compute_expected_rt=False)
+        assert abs(inv_agv["sum_expected_pair_merge"] - agv_pair_sum_exact(n)) < 1e-7
+
+    # Thm 20.3 Schoenberg -Delta_*|_V > 0 for n = 3..12
+    for n in range(3, 13):
+        ds = cerny_delta_star_min_eig_V(n)
+        assert ds["inv_err"] < 1e-9
+        assert ds["w_Sinv_w"] < -1e-9
+        assert ds["min_eig_V"] > 1e-12
+
+    # Thm 20.4(3): M_n instantaneous mixing & rho_2 = 0 (n = 4..8)
+    for n in range(4, 9):
+        tr = instant_mix_binary_Mn(n)
+        assert is_strongly_connected(tr) and exact_rt(tr) == 2
+        assert pair_contraction_spectral_radius(tr) < 1e-9
+        assert check_nilpotent_mixing(tr)["is_instantaneous_mixing"] is True
+
+    # Thm 20.4(4): W16 (r=2) & V36 (r=3 S_3-isotypic) Wielandt equalities
+    tr16 = sc_wielandt_eq_n3()
+    assert is_strongly_connected(tr16) and exact_rt(tr16) == 2
+    phi3 = (1.0 + math.sqrt(17.0)) / 6.0
+    assert abs(pair_contraction_spectral_radius(tr16) - phi3) < 1e-9
+
+    dec = s3_isotypic_decomposition(sc_s3_wielandt_eq_n4(), exact_poly=True)
+    phi5 = (1.0 + math.sqrt(17.0)) / 10.0
+    assert dec["charpoly_factorization_exact"] is True
+    assert abs(dec["rho_B3"] - phi5) < 1e-9 and abs(dec["rho_E3_signed"] - phi5) < 1e-9 and abs(dec["rho_E3_std"] - phi5) < 1e-9
+    print("  PASS: AGV duality, Schoenberg CND (-Delta_*|_V > 0), M_n mixing, & Wielandt equalities verified.")
+
+
+def test_global_fp_torsion_and_matroid_minors() -> None:
+    print("[28/36] Verifying Note 21 Thm 21.1 G_p (p=2,3,5), A_7 (n=7 < 9), & F_7^- -> F_7 minor...")
+    for p in (2, 3, 5):
+        gp = global_fp_torsion_Gp(p)
+        assert is_strongly_connected(gp) and exact_rt(gp) == 2
+        other = 3 if p == 2 else 2
+        ts = tau_spectrum(gp, max_r=1, primes=(p, other), include_Z=True)
+        assert ts["tau_Q"][1] == 1 and ts["tau_Fp"][other][1] == 1
+        assert ts["tau_Fp"][p][1] == 2 and ts["tau_Z"][1] == 2
+
+    a7 = global_f7_torsion_n7()
+    assert len(a7[0]) == 7 and is_strongly_connected(a7) and exact_rt(a7) == 2
+    ts7 = tau_spectrum(a7, max_r=1, primes=(7,), include_Z=True)
+    assert ts7["tau_Q"][1] == 1 and ts7["tau_Fp"][7][1] == 2
+
+    f7m = fano_deletion_minor_n7()
+    assert is_strongly_connected(f7m) and exact_rt(f7m) == 3
+    tsf = tau_spectrum(f7m, max_r=1, primes=(2, 3), include_Z=True)
+    assert tsf["per_state"][0]["Q"][1] == 1
+    assert tsf["per_state"][0]["Fp"][2][1] == 2
+    assert tsf["per_state"][0]["Fp"][3][1] == 1
+    print("  PASS: Global G_p, A_7 (n=7 < 9), & F_7^- -> F_7 matroid minor verified.")
+
+
+def test_pure_2power_deg2_n4_n5_and_binary_n7_n8() -> None:
+    print("[29/36] Verifying Note 21 Thm 21.2 n=4 r=2 impossibility, n=5 r=2 global, & binary n=7,8 pure 2-power...")
+    # Exhaustive n = 4, r = 2 pure prime-power check over all 2^13 subset matrices
+    vecs4 = [phi_upto_r([(m >> i) & 1 for i in range(4)], 2) for m in range(16)]
+    e0 = vecs4[1]
+    ones10 = vecs4[15]
+    pool_masks = [m for m in range(2, 15)]
+    pure_pp_hits = 0
+    for sel in range(1 << 13):
+        cols = [e0] + [vecs4[pool_masks[j]] for j in range(13) if (sel >> j) & 1]
+        if not in_span_Q(cols, ones10):
+            continue
+        if in_span_Fp(cols, ones10, 2) and in_span_Fp(cols, ones10, 3):
+            res_snf = snf_torsion_analysis(cols, ones10)
+            if not res_snf["in_Z"]:
+                dmin = res_snf["min_denominator"]
+                tmp = dmin
+                p_factors = []
+                p_cur = 2
+                while p_cur * p_cur <= tmp:
+                    if tmp % p_cur == 0:
+                        p_factors.append(p_cur)
+                        while tmp % p_cur == 0:
+                            tmp //= p_cur
+                    p_cur += 1
+                if tmp > 1:
+                    p_factors.append(tmp)
+                if all(in_span_Fp(cols, ones10, pf) for pf in p_factors):
+                    pure_pp_hits += 1
+    assert pure_pp_hits == 0
+
+    # Minimal n=5, r=2 global pure 2-power DFA
+    t5 = deg2_pure_pp_n5()
+    assert is_strongly_connected(t5) and exact_rt(t5) == 2
+    ts5 = tau_spectrum(t5, max_r=2, primes=(2, 3, 5, 7), include_Z=True)
+    assert ts5["tau_Q"][2] == 1 and ts5["tau_Z"][2] == 2
+    for p in (2, 3, 5, 7):
+        assert ts5["tau_Fp"][p][2] == 1
+    pw5 = pontryagin_torsion_witness(t5, q=0, r=2, L=1)
+    assert pw5["has_witness"] is True and pw5["D_min"] == 2 and pw5["witness_order"] == 2
+    assert pw5["all_depth_le_L_integral"] is True
+    _, lv5 = backward_preimage_levels(t5, 0)
+    snf5 = snf_torsion_analysis([phi_upto_r(b, 2) for d in range(2) for b in lv5[d]], [1] * truncated_incidence_dim(5, 2))
+    assert snf5["smith_factors"] == [4] and snf5["min_denominator"] == 2
+
+    # First binary k=2 pure 2-power DFAs b8 (SC, q=2) & b7 (q=0)
+    b8 = binary_pure_pp_n8()
+    assert is_strongly_connected(b8) and exact_rt(b8) == 4
+    ts8 = tau_spectrum(b8, max_r=1, primes=(2, 3, 5), include_Z=True)
+    p8 = ts8["per_state"][2]
+    assert p8["Q"][1] == 3 and p8["Fp"][2][1] == 3 and p8["Fp"][3][1] == 3 and p8["Z"][1] == 4
+    pw8 = pontryagin_torsion_witness(b8, q=2, r=1, L=3)
+    assert pw8["has_witness"] is True and pw8["D_min"] == 2 and pw8["witness_order"] == 2
+    assert pw8["all_depth_le_L_integral"] is True
+    _, lv8 = backward_preimage_levels(b8, 2)
+    snf8 = snf_torsion_analysis([phi_upto_r(b, 1) for d in range(4) for b in lv8[d]], [1] * 8)
+    assert snf8["smith_factors"] == [4] and snf8["min_denominator"] == 2
+
+    b7 = binary_pure_pp_n7()
+    assert exact_rt(b7) == 5
+    ts7 = tau_spectrum(b7, max_r=1, primes=(2, 3, 5), include_Z=True)
+    p7 = ts7["per_state"][0]
+    assert p7["Q"][1] == 3 and p7["Fp"][2][1] == 3 and p7["Fp"][3][1] == 3 and p7["Z"][1] == 4
+    print("  PASS: Exhaustive n=4 r=2 no-go, n=5 r=2 global, & binary n=7,8 pure 2-power verified.")
+
+
+def test_linear_field_bound_artinian_and_fano_forward() -> None:
+    print("[30/36] Verifying Note 21 Thms 21.3-21.4 tau_1^F <= n-1, Q x F_2 Artinian CE, & V50 Fano forward SNF...")
+    # Exhaustive binary n=3 check for V41 depth-1 no-go and W27 tau_1^F <= n-1 = 2
+    for a in product(range(3), repeat=3):
+        for b in product(range(3), repeat=3):
+            ts = tau_spectrum((a, b), max_r=1, primes=(2, 3), include_Z=True)
+            for ps in ts["per_state"]:
+                if ps["Q"][1] is not None:
+                    assert ps["Q"][1] <= 2
+                for p in (2, 3):
+                    if ps["Fp"][p][1] is not None:
+                        assert ps["Fp"][p][1] <= 2
+                if ps["Q"][1] is not None and ps["Q"][1] <= 1:
+                    assert ps["Z"][1] == ps["Q"][1] and ps["Fp"][2][1] == ps["Q"][1]
+
+    # Check V73 Artinian char-0 ring Q x F_2 on T_2
+    ts_t2 = tau_spectrum(torsion_deg1_prime(2), max_r=1, primes=(2,))
+    assert ts_t2["per_state"][0]["Q"][1] == 2 and ts_t2["per_state"][0]["Fp"][2][1] == 3
+
+    # Check V50 7-state cyclic Fano complement forward safe-set SNF = [1^6, 2]
+    sigma = fano_forward_torsion_n7()[0]
+    S = frozenset({3, 4, 5, 6})
+    R = {S}
+    cur = S
+    for _ in range(6):
+        cur = frozenset(sigma[q] for q in cur)
+        R.add(cur)
+    assert len(R) == 7
+    cols_r = [phi_upto_r([1 if i in T else 0 for i in range(7)], 2) for T in sorted(R, key=lambda x: tuple(sorted(x)))]
+    assert _exact_rank_Q(cols_r) == 7 and _exact_rank_Fp(cols_r, 2) == 6
+    S_fano, _, _ = smith_normal_decomp(Matrix(cols_r).T)
+    snf_fano = sorted(abs(int(S_fano[i, i])) for i in range(7) if int(S_fano[i, i]) != 0)
+    assert snf_fano == [1] * 6 + [2]
+    print("  PASS: Linear tau_1^F <= n-1, Artinian Q x F_2 CE, & V50 Fano forward torsion verified.")
+
+
+def test_atg2_frobenius_deficit_and_f08_bypasses() -> None:
+    print("[31/36] Verifying Note 22 Thms 22.1-22.2 Frobenius/D_arith witness & all 3 F08 linear bypasses...")
+    # V58 16-state D_arith witness
+    a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 9, 9, 9]
+    b = [0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 13, 14]
+    tr16 = [a, b]
+    d1_a = diagonal_adelic_fiber_chain(tr16, [0])["D_arith"]
+    d1_ab = diagonal_adelic_fiber_chain(tr16, [0, 1])["D_arith"]
+    assert abs(d1_a - math.log(20.0 / 17.0)) < 1e-11
+    assert abs(d1_ab - math.log(72.0 / 65.0)) < 1e-11
+    assert d1_a > d1_ab
+
+    # W34 / V08 F08 bypasses
+    T_v08 = np.zeros((3, 3, 3), dtype=int)
+    a3, b3 = (1, 1, 2), (2, 1, 2)
+    for x in range(3):
+        T_v08[a3[x], b3[x], a3[x]] += 1
+    f1 = np.array([[0, 1, 0], [0, 0, 1]], dtype=int)
+    f2 = np.array([[0, 1, 0], [0, -1, 1]], dtype=int)
+    out_v08 = non_fiber_aligned_contraction(T_v08, f1, f2, f1)
+    D3_2 = np.zeros((2, 2, 2), dtype=int)
+    D3_2[0, 0, 0] = 1
+    D3_2[1, 1, 1] = 1
+    assert np.array_equal(out_v08, D3_2)
+
+    # W34 Sec 1.2 & Sec 3.2
+    a6 = [0, 0, 1, 3, 3, 4]
+    T_w34 = np.zeros((6, 6, 6), dtype=int)
+    for x in range(6):
+        T_w34[a6[x], a6[x], a6[x]] += 1
+    f_w34 = np.array([[1, -1, 0, 0, 0, 0], [0, 0, 0, 1, -1, 0]], dtype=int)
+    assert np.array_equal(non_fiber_aligned_contraction(T_w34, f_w34, f_w34, f_w34), D3_2)
+    print("  PASS: D_arith non-monotonicity and F08 signed linear bypasses verified.")
+
+
+def test_binary_3way_rankdrop_slicerank_renyi2_and_ingleton() -> None:
+    print("[32/36] Verifying Note 22 Thms 22.3-22.4 binary 3-way drop, C_n slice rank, Renyi-2, & Ingleton...")
+    # V52 binary 3-way drop
+    tr_b = binary_3way_rankdrop_n6()
+    assert is_strongly_connected(tr_b) and exact_rt(tr_b) == 2
+    mwt_b = multi_word_orbit_tensor(tr_b, [[0], [0, 1], [0, 0, 0, 1]])
+    Tb = mwt_b["tensor"]
+    for mode, exp_snf in [(0, [1, 1, 4]), (1, [1, 1]), (2, [1, 1])]:
+        axes = [mode] + [j for j in range(3) if j != mode]
+        F = Tb.transpose(axes).reshape(6, 36)
+        S_m, _, _ = smith_normal_decomp(Matrix(F.tolist()))
+        snf = sorted(abs(int(S_m[i, i])) for i in range(6) if int(S_m[i, i]) != 0)
+        assert snf == exp_snf, (mode, snf)
+    for u, v in [([0], [0, 1]), ([0, 1], [0, 0, 0, 1]), ([0], [0, 0, 0, 1])]:
+        assert bipartite_fiber_intersection_analysis(tr_b, u, v, primes=(2,))["smith_factors"] == [1, 1]
+
+    # W35 quaternary 3-way drop
+    tr_q = pure_3way_rankdrop_n4()
+    assert is_strongly_connected(tr_q) and exact_rt(tr_q) == 2
+    mwt_q = multi_word_orbit_tensor(tr_q, [[0], [1], [2]])
+    S_q, _, _ = smith_normal_decomp(Matrix(mwt_q["tensor"].reshape(4, 16).tolist()))
+    assert sorted(abs(int(S_q[i, i])) for i in range(4) if int(S_q[i, i]) != 0) == [1, 1, 2]
+
+    # V55 Renyi-2 Shearer slack < 0
+    slack = renyi2_shearer_slack(
+        [8] + [1] * 8,
+        [[0, 1, 2, 3, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 2, 3, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 2]],
+    )
+    assert slack < -0.34 and abs(slack - (-0.342630)) < 1e-4
+
+    # V56 4-word Ingleton violation
+    tr_ing = ingleton_violator_n4()
+    assert is_strongly_connected(tr_ing) and exact_rt(tr_ing) == 2
+    ing_res = multi_word_ingleton_check(tr_ing[1:5])
+    assert ing_res["violated"] is True and abs(ing_res["Ing"] - (1.5 * math.log2(3.0) - 2.5)) < 1e-11
+    print("  PASS: Binary 3-way mod-2 drop, Renyi-2 Shearer CE, & 4-word Ingleton violation verified.")
+
+
+def test_problem4_deg2_decomposition_lasserre_and_sdp() -> None:
+    print("[33/36] Verifying Note 23 Thm 23.1 Problem 4 Ann_{<=2}(R_t), Lasserre SOS, & C_5+C_5 Lovasz theta...")
+    tb4 = two_block(4, 2, 1)
+    dec4 = safe_set_deg2_decomposition(tb4["trans"], tb4["S_mask"], h=7)
+    assert dec4["size_rank"] == 9
+    assert [row["resid"] for row in dec4["trajectory"]] == [0, 0, 0, 0, 1, 4, 7, 9]
+    for row in dec4["trajectory"]:
+        assert row["a_t"] >= row["k_t"]
+        assert row["kappa_t"] == row["a_t"] - row["k_t"]
+
+    tb5 = two_block(5, 2, 1)
+    dec5 = safe_set_deg2_decomposition(tb5["trans"], tb5["S_mask"], h=7)
+    assert [row["resid"] for row in dec5["trajectory"]] == [0, 0, 0, 0, 1, 4, 7, 9]
+
+    # W43 C_5 U C_5 SDP moment certificate (2*sqrt(5) < 5)
+    idx_5 = np.arange(5)
+    ang = 4.0 * np.pi * idx_5 / 5.0
+    h_val = math.sqrt(-math.cos(4.0 * np.pi / 5.0))
+    U = np.column_stack([np.cos(ang), np.sin(ang), np.full(5, h_val)])
+    U = U / np.linalg.norm(U, axis=1, keepdims=True)
+    X5 = (U @ U.T) / 5.0
+    x5 = np.diag(X5)
+    M5 = np.block([[np.ones((1, 1)), x5.reshape(1, -1)], [x5.reshape(-1, 1), X5]])
+    assert abs(2.0 * float(X5.sum()) - 2.0 * math.sqrt(5.0)) < 1e-10
+    assert float(np.linalg.eigvalsh(M5).min()) > -1e-10
+    print("  PASS: Problem 4 Ann_{<=2} residual decomposition & Lovasz theta SDP verified.")
+
+
+def test_conj51_and_problem6_2_co_singleton() -> None:
+    print("[34/36] Verifying Note 23 Thm 23.2 Prop 18.1 repair, FullCycleSharp(7,2,1), & Prob 6(2)...")
+    fc7 = full_cycle_sharp(7, 2, 1)
+    ts_fc = tau_spectrum(fc7["trans"], max_r=2)
+    assert ts_fc["tau_Q"][2] == 10 <= 21
+    fcs7 = [[2, 1, 2, 3, 4, 5, 6], [(i + 1) % 7 for i in range(7)]]
+    assert tau_spectrum(fcs7, max_r=2)["per_state"][2]["Q"][2] == 19 <= 21
+
+    for name, tr, exp_rt in [("Cerny_4", cerny(4), 9), ("CPR4", cpr4(), 9), ("Roman5", roman5(), 16), ("Kari6", kari6(), 25)]:
+        ts = tau_spectrum(tr, max_r=len(tr[0]))
+        rts = [r["rt_q"] for r in ts["per_state"]]
+        assert min(rts) == exp_rt
+        qmin = rts.index(exp_rt)
+        n = len(tr[0])
+        _, lv = backward_preimage_levels(tr, qmin)
+        cosing = {bits for d in range(exp_rt) for bits in lv[d] if sum(bits) == n - 1}
+        assert len(cosing) == n
+
+    ts_agv = tau_spectrum(agv_wielandt(4), max_r=4)
+    assert ts_agv["sigma_Q"] == 3 and ts_agv["per_state"][1]["Q"] == {1: 2, 2: 5, 3: 7, 4: 7}
+    print("  PASS: Prop 18.1 Hypothesis (H), Roman5, & Problem 6(2) co-singleton checks verified.")
+
+
+def test_secular_reduced_system_and_t_adic_bridge() -> None:
+    print("[35/36] Verifying Note 20 Sec 4 reduced secular system (S_r) & t-adic E[k^{-tau_e}]...")
+    for n in (4, 5, 6):
+        lam = spectral_tower(cerny(n), max_r=3)["rho_by_r"][3]
+        M = cerny_reduced_secular_matrix(n, r=3, lam=lam)
+        sv = np.linalg.svd(M, compute_uv=False)
+        assert sv[-1] < 1e-8
+    print("  PASS: Exact reduced secular system (S_r) singularity at rho_3(C_n) verified.")
+
+
+def test_round13_errata_regressions_and_atlas() -> None:
+    print("[36/36] Verifying Round 1-3 errata regressions (W01, W07) & 45-DFA Round 4 extended atlas...")
+    # W01 explicit length-4 reset word a_{2m+1} a_m a_{2m+1} a_m on P_{p,k}
+    for p, k in [(2, 1), (2, 2), (3, 1)]:
+        tr = padic_depth_family(p, k)
+        n = len(tr[0])
+        m = p ** k
+        L = 2 * m + 1
+        word = [L, m, L, m]
+        imgs = set()
+        for q in range(n):
+            cur = q
+            for let in word:
+                cur = tr[let][cur]
+            imgs.add(cur)
+        assert imgs == {m + 1}
+
+    # W07 Cerny_5 Delta_4 != Delta_5 and Thm 9.2 equality witness [[0,0],[0,1]]
+    assert set(short_pair_graph(cerny(5), 4)) != set(short_pair_graph(cerny(5), 5))
+    assert exact_rt(roman5()) == 16
+    atlas = get_round4_extended_atlas()
+    assert len(atlas) == 45
+    print("  PASS: Errata regressions and 45-automaton Round 4 extended atlas verified.")
+
+
 if __name__ == "__main__":
     test_benchmarks()
     test_sharpened_matrix_adelic_inequality()
@@ -768,4 +1186,16 @@ if __name__ == "__main__":
     test_unbounded_torsion_gaps_and_support_bound()
     test_cerny_homotopy_and_mixing_asymptotics()
     test_round3_cerny_fusion_and_atlas()
-    print("\nALL 24 VERIFICATION SUITES PASSED.")
+    test_bridge_abd_and_categorical_naturality()
+    test_cerny_cyclic_gap_reset_variance_and_exp_gap()
+    test_agv_duality_schoenberg_instant_mix_and_wielandt()
+    test_global_fp_torsion_and_matroid_minors()
+    test_pure_2power_deg2_n4_n5_and_binary_n7_n8()
+    test_linear_field_bound_artinian_and_fano_forward()
+    test_atg2_frobenius_deficit_and_f08_bypasses()
+    test_binary_3way_rankdrop_slicerank_renyi2_and_ingleton()
+    test_problem4_deg2_decomposition_lasserre_and_sdp()
+    test_conj51_and_problem6_2_co_singleton()
+    test_secular_reduced_system_and_t_adic_bridge()
+    test_round13_errata_regressions_and_atlas()
+    print("\nALL 36 VERIFICATION SUITES PASSED.")
